@@ -1,0 +1,40 @@
+# 매일 아침(한국 시간 9시 17분) 새 측정 주가 있는지 본다 (한 번 부름). 새 주면 하루 900회까지 받고,
+# 다 받은 날 사이트 데이터를 새로 만든다. 다 못 받으면 다음 날 이어 받고, 그동안은 지난 주 데이터를 보여 준다.
+# main 에 올릴 때도 사이트를 다시 만들어 배포한다.
+name: weekly
+on:
+  schedule: [{ cron: '17 0 * * *' }]
+  push: { branches: [main] }
+  workflow_dispatch: {}
+concurrency: { group: pages, cancel-in-progress: false }
+permissions: { contents: write, pages: write, id-token: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/cache@v4
+        with: { path: data/raw, key: raw-${{ github.run_id }}, restore-keys: raw- }
+      - run: node scripts/fetch.mjs --budget 900
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+      - id: s
+        run: echo "update=$(node -p "JSON.parse(require('fs').readFileSync('data/status.json')).update === true")" >> "$GITHUB_OUTPUT"
+      - if: steps.s.outputs.update == 'true'
+        run: node scripts/match.mjs
+      - run: npm test
+      - if: steps.s.outputs.update == 'true'
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/og.mjs
+      - run: node scripts/build.mjs
+        env: { SITE_URL: "${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}" }
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add data/matches.json data/history data/status.json public/og && git diff --cached --quiet || git commit -m "새 측정 주 데이터" && git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps: [{ uses: actions/deploy-pages@v4 }]

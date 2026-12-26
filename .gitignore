@@ -1,0 +1,6 @@
+data/raw/
+dist/
+preview/
+node_modules/
+.env*
+*api_key*

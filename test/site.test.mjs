@@ -1,0 +1,55 @@
+// 만들어진 사이트(dist/)의 모든 페이지를 본다: 제목, 설명, 공유 그림, 출처와 측정 주, 안쪽 링크, 키가 새지 않았는지
+import test from 'node:test'; import assert from 'node:assert/strict';
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
+
+execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, SITE_URL: 'https://example.com' }, stdio: 'ignore' });
+const pages = [];
+const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push(p); } };
+walk('dist');
+
+test('페이지마다 제목, 설명, 주소, 공유 그림', () => {
+  assert.ok(pages.length > 100, `페이지 ${pages.length}쪽`);
+  for (const p of pages) {
+    const h = fs.readFileSync(p, 'utf8');
+    assert.match(h, /<title>[^<]{6,}<\/title>/, p);
+    assert.match(h, /<meta name="description" content="[^"]{20,}">/, p);
+    assert.match(h, /<link rel="canonical" href="https:\/\/example\.com\//, p);
+    const og = h.match(/<meta property="og:image" content="https:\/\/example\.com\/og\/([^"]+)">/);
+    assert.ok(og && fs.existsSync(`dist/og/${og[1]}`), `${p} 공유 그림`);
+  }
+});
+
+test('데이터가 나오는 페이지마다 출처와 측정 주', () => {
+  for (const p of pages.filter((x) => !x.endsWith('404.html'))) {
+    const h = fs.readFileSync(p, 'utf8');
+    assert.ok(h.includes('출처: GenRank.com'), `${p} 출처`);
+    assert.match(h, /\d{4}년 \d+월 \d+일 주 측정/, `${p} 측정 주`);
+  }
+});
+
+test('소개 카드마다 GenRank 링크', () => {
+  for (const p of pages.filter((x) => /dist\/b\//.test(x))) {
+    const h = fs.readFileSync(p, 'utf8'), cards = h.split('<article class="card"').length - 1;
+    assert.ok(cards >= 1, p);
+    assert.equal(h.split('href="https://www.genrank.com/ko-kr/e/').length - 1, cards, `${p} 카드와 GenRank 링크 수`);
+  }
+});
+
+test('안쪽 링크가 모두 있는 페이지로 간다', () => {
+  for (const p of pages) {
+    for (const [, href] of fs.readFileSync(p, 'utf8').matchAll(/href="(\/[^"#]*)"/g)) {
+      const f = path.join('dist', decodeURIComponent(href));
+      assert.ok(fs.existsSync(f.endsWith('/') ? path.join(f, 'index.html') : f), `${p} -> ${href}`);
+    }
+  }
+});
+
+test('API 키가 사이트에 없다', () => {
+  const key = process.env.GENRANK_API_KEY;
+  for (const p of fs.readdirSync('dist', { recursive: true })) {
+    const f = path.join('dist', p); if (!fs.statSync(f).isFile() || f.endsWith('.png')) continue;
+    const s = fs.readFileSync(f, 'utf8');
+    assert.ok(!/grk_[A-Za-z0-9]{8,}/.test(s), f);
+    if (key) assert.ok(!s.includes(key), f);
+  }
+});
