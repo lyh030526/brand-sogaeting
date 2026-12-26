@@ -6,7 +6,20 @@ const css = `body{margin:0;width:1200px;height:630px;background:#e02a40;color:#f
 .t{font-size:40px;font-weight:700}.t b{color:#15131a}.n{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:132px;line-height:1.1;margin:0}.o{font-size:30px;opacity:.9;margin-top:10px}
 .f{display:flex;justify-content:space-between;font-size:26px;font-weight:700}.f span:first-child{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:34px}`;
 const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=block">';
-const pages = [['home', `<div class="t">좋아하는 브랜드를 고르면</div><div><p class="n">AI가 함께 꺼내는<br>브랜드를 소개해요</p></div>`],
+// 첫 화면 공유 그림: 공모전 목록의 썸네일로도 쓰인다. 작게 보여도 읽히게 한 문장 + 소개 카드 한 장
+const hs = d.seeds.find((x) => x.name === '스타벅스' && x.find?.kind === 'beat') ?? d.seeds.find((x) => x.find?.kind === 'beat');
+const hx = hs.dates.find((y) => y.slug === hs.find.date), times = Math.floor((hx.answers / hs.find.vs.answers) * 10) / 10;
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-10A5 5 0 0 1 12 6.2 5 5 0 0 1 21.3 11c-1.8 5.4-9.3 10-9.3 10z" fill="#fff"/></svg>';
+const cross = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#15131a" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const homeCss = `.hm{flex:1;display:flex;align-items:center;gap:40px;margin:10px 0}.hl{flex:1}.hl .q{font-size:36px;font-weight:700;margin:0 0 6px}
+.hl .n{font-size:104px}.hl .x{display:inline-block;margin-top:18px;font-size:34px;font-weight:700;background:#ffe14d;color:#15131a;border-radius:12px;padding:6px 16px}
+.st{position:relative;width:380px;height:430px;flex:none}.gh{position:absolute;inset:0;border-radius:30px;background:#fff}.gh.a{transform:rotate(7deg) translate(18px,6px);opacity:.35}.gh.b{transform:rotate(3.5deg) translate(8px,2px);opacity:.6}
+.cd{position:absolute;inset:0;border-radius:30px;background:#fff;color:#15131a;padding:34px 32px;box-sizing:border-box;display:flex;flex-direction:column;box-shadow:0 30px 50px -24px rgba(60,0,10,.6);transform:rotate(-2deg)}
+.cd .k{font-size:24px;color:#6c6772;font-weight:700}.cd .nm{font-family:'Do Hyeon',sans-serif;font-size:84px;line-height:1.05;margin:6px 0 14px}
+.cd .a{font-size:25px;background:#f4f2f5;border-radius:14px;padding:12px 16px;line-height:1.35}.cd .a b{color:#c8283a}
+.bt{margin-top:auto;display:flex;justify-content:center;gap:26px}.bt span{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #e7e3ea}.bt span.y{background:#e02a40;border-color:#e02a40}.bt svg{width:40px;height:40px}`;
+const pages = [['home', `<style>${homeCss}</style><div class="hm"><div class="hl"><p class="q">${esc(hs.name)} 좋아하세요?</p><p class="n">AI의 짝꿍은<br>${esc(josa(hx.name, '이에요', '예요'))}</p><span class="x">${esc(hs.find.vs.field)} ${hs.find.vs.rank}위 ${esc(hs.find.vs.name)}보다 ${times}배 더 자주</span></div>
+<div class="st"><div class="gh a"></div><div class="gh b"></div><div class="cd"><span class="k">${esc(hx.field)} ${hx.rank}위 · 아직 덜 알려진 곳</span><div class="nm">${esc(hx.name)}</div><div class="a"><b>AI 답변 ${hx.answers}개</b>에서<br>${esc(josa(hs.name, '과', '와'))} 함께 나왔어요</div><div class="bt"><span>${cross}</span><span class="y">${heart}</span></div></div></div></div>`],
   ...d.seeds.map((s) => [`s-${s.id}`, `<div class="t"><b>${esc(josa(s.name, '을', '를'))}</b> 좋아한다면</div><div><p class="n">${esc(s.dates[0].name)}</p><div class="o">그리고 ${esc(s.dates.slice(1, 4).map((x) => x.name).join(', '))}${s.dates.length > 4 ? ` 외 ${s.dates.length - 4}곳` : ''}</div></div>`])];
 fs.mkdirSync('public/og', { recursive: true });
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
