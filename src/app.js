@@ -19,6 +19,65 @@ export function savedAll() {
   return out;
 }
 
+// 가까운 매장 지도 (카카오맵): 기기 위치로 고른 브랜드마다 가장 가까운 매장을 찾아 한 지도에.
+// 카카오 JavaScript 키는 사이트 주소에서만 쓰이게 묶인 공개용 키라 페이지에 싣는다(GenRank 키와 달리 비밀이 아니다).
+// 키가 없거나 지도를 못 불러오면 버튼을 숨기거나 안내하고, 카드의 매장 링크는 그대로 쓸 수 있다.
+const CITY_HALL = { lat: 37.5663, lng: 126.9779 };
+let sdk;
+function loadKakao(key) {
+  sdk ??= new Promise((ok, no) => {
+    const t = setTimeout(() => no(new Error('slow')), 8000), sc = document.createElement('script');
+    sc.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
+    sc.onload = () => window.kakao?.maps ? kakao.maps.load(() => { clearTimeout(t); ok(kakao); }) : no(new Error('no sdk'));
+    sc.onerror = () => { clearTimeout(t); no(new Error('load')); };
+    document.head.append(sc);
+  }).catch((e) => { sdk = null; throw e; });
+  return sdk;
+}
+const here = () => new Promise((ok) => {
+  if (!navigator.geolocation) return ok(null);
+  navigator.geolocation.getCurrentPosition((p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }), () => ok(null), { timeout: 8000, maximumAge: 600000 });
+});
+export const meters = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math.round(m / 10) * 10}m`);
+function mountMap(end, seed, list) {
+  const key = document.querySelector('meta[name="kakao-key"]')?.content, btn = end.querySelector('.mapbtn');
+  if (!key || !btn || !list.length) return;
+  const box = end.querySelector('.kmap'), msg = end.querySelector('.mapmsg'), ol = end.querySelector('.near');
+  const say = (t) => { msg.textContent = t; msg.hidden = !t; };
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; say('위치를 확인하고 매장을 찾고 있어요…');
+    try {
+      const [k, pos] = await Promise.all([loadKakao(key), here()]);
+      const c = pos ?? CITY_HALL, center = new k.maps.LatLng(c.lat, c.lng);
+      box.hidden = false;
+      const map = new k.maps.Map(box, { center, level: 6 }), places = new k.maps.services.Places(), bounds = new k.maps.LatLngBounds();
+      bounds.extend(center);
+      new k.maps.CustomOverlay({ map, position: center, content: '<span class="me-dot" title="내 위치"></span>' });
+      const find = (name) => new Promise((ok) => places.keywordSearch(name, (r, st) => ok(st === k.maps.services.Status.OK ? r[0] : null), { location: center, radius: 20000, sort: k.maps.services.SortBy.DISTANCE }));
+      const rows = await Promise.all(list.map(async (x) => ({ x, p: await find(x.name) })));
+      ol.innerHTML = '';
+      for (const { x, p } of rows) {
+        const li = document.createElement('li');
+        if (p) {
+          const at = new k.maps.LatLng(Number(p.y), Number(p.x)); bounds.extend(at);
+          new k.maps.Marker({ map, position: at, title: p.place_name });
+          li.innerHTML = `<a href="${p.place_url.replace(/^http:/, 'https:')}" target="_blank" rel="noopener"><b></b><span></span></a>`;
+          li.querySelector('b').textContent = p.place_name; li.querySelector('span').textContent = `${meters(Number(p.distance))} · ${p.road_address_name || p.address_name}`;
+        } else { li.innerHTML = '<span class="none2"></span>'; li.querySelector('span').textContent = `${x.name}: 20km 안에 매장을 못 찾았어요`; }
+        ol.append(li);
+      }
+      ol.hidden = false; map.setBounds(bounds);
+      const found = rows.filter((r) => r.p).length;
+      say(`${pos ? '내 위치' : '위치를 허용하지 않아 서울시청'}에서 가까운 매장 ${found}곳을 찾았어요.`);
+      btn.hidden = true;
+    } catch (e) {
+      btn.disabled = false;
+      say(e.message === 'slow' ? '지도가 늦게 오고 있어요. 다시 눌러 보거나, 아래 매장 링크를 써 주세요.' : '지도를 불러오지 못했어요. 아래 매장 링크로 찾아 주세요.');
+    }
+  });
+}
+
 // 다음 할 일을 휴대폰 달력에: 다가오는 토요일 오후 2~4시, 고른 곳과 지도(또는 쇼핑) 링크를 메모로
 export function icsText(seed, list, now = new Date()) {
   const sat = new Date(now); sat.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7 || 7));
@@ -128,6 +187,7 @@ function mountSeed(data, href) {
     end.hidden = false; end.innerHTML = done(seed, picks, opts, href); main.classList.add('fin');
     end.querySelector('.again')?.addEventListener('click', () => { st = { week: seed.week, i: 0, yes: [] }; save(st); history.replaceState(null, '', location.pathname); main.classList.remove('fin'); show(); });
     end.querySelector('.share')?.addEventListener('click', share);
+    mountMap(end, seed, seed.dates.filter((x) => st.yes.includes(x.slug)));
     end.querySelector('.ics')?.addEventListener('click', () => addToCalendar(seed, seed.dates.filter((x) => st.yes.includes(x.slug))));
     end.querySelector('.prev')?.addEventListener('click', () => { main.classList.remove('fin'); undo(); });
     paint(); end.focus({ preventScroll: true });

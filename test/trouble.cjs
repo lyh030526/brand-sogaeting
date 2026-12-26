@@ -1,7 +1,7 @@
 // 안 될 때 화면에 나오는 말을 일부러 문제를 만들어 확인한다. Playwright가 있는 곳에서: node test/trouble.cjs
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
-const build = () => execFileSync('node', ['scripts/build.mjs'], { stdio: 'ignore' });
+const build = (env = {}) => execFileSync('node', ['scripts/build.mjs'], { stdio: 'ignore', env: { ...process.env, ...env } });
 const serve = () => http.createServer((q, r) => {
   let f = path.join('dist', decodeURIComponent(new URL(q.url, 'http://x').pathname));
   if (f.endsWith(path.sep) || !path.extname(f)) f = path.join(f, 'index.html');
@@ -56,6 +56,20 @@ const results = []; const check = (name, ok, got) => results.push({ name, ok: !!
   // 10. 화면 동작 파일을 못 받을 때: 곧바로 알리고 카드를 펼친다
   p = await page(); await p.route('**/app.js', (r) => r.abort()); await p.goto(SEED); await p.waitForTimeout(500);
   check('동작 파일 못 받음', (await p.isVisible('.wait .w2')) && (await p.isVisible('.deck')), await p.textContent('.wait .w2'));
+
+  // 11~12. 가까운 매장 지도: 가짜 카카오맵으로 위치 거부(서울시청 기준)와 지도 못 받음
+  build({ KAKAO_JS_KEY: '0123456789abcdef0123456789abcdef' });
+  const fake = fs.readFileSync('test/fake-kakao.js', 'utf8');
+  const toEnd = async (q) => { await q.goto(SEED); for (let i = 0; i < 8; i++) { await q.click('.act .yes'); await q.waitForTimeout(300); } };
+  p = await page(); await p.route('https://dapi.kakao.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: fake }));
+  await toEnd(p); await p.click('.mapbtn'); await p.waitForSelector('.near:not([hidden])');
+  const m1 = await p.textContent('.mapmsg');
+  check('지도: 위치 거부', m1.includes('서울시청') && (await p.$$eval('.near li', (l) => l.length)) > 0, m1);
+  p = await page(); await p.route('https://dapi.kakao.com/**', (r) => r.abort());
+  await toEnd(p); await p.click('.mapbtn'); await p.waitForTimeout(1500);
+  const m2 = await p.textContent('.mapmsg');
+  check('지도: 못 받음', m2.includes('불러오지 못했어요') && (await p.isEnabled('.mapbtn')), m2);
+  build();
 
   await b.close(); srv.close();
   for (const r of results) console.log(r.ok ? '통과' : '실패', r.name, '|', r.got);

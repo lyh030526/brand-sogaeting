@@ -216,3 +216,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .sh{font:400 24px var(--display);margin:28px 0 8px}
 .ql li a{display:flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line)}
 .qa>li{padding:14px 0;border-bottom:1px solid var(--line)}.pr{margin:0 0 8px;font-weight:700}.pr small{font-weight:400;color:var(--mute);font-size:13px}
+
+/* 가까운 매장 지도 (카카오맵) */
+.mapbtn{border-color:var(--hot)}
+.kmap{height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);color-scheme:light}
+.mapmsg{margin:0;font-size:14px;color:var(--mute)}
+.near{margin:0;padding:0 0 0 20px;display:grid;gap:6px}.near a{display:flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.near b{font-size:15px}.near span{font-size:13px;color:var(--mute)}.near a:hover b{text-decoration:underline}
+.me-dot{display:block;width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}

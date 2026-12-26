@@ -64,7 +64,9 @@ ${q ? `<figure class="say"><figcaption>${esc(q.model)}</figcaption><blockquote>$
 
 export function home(d, href) {
   const groups = [...new Set(d.seeds.map((s) => s.group))];
-  const ex = d.seeds.find((s) => s.name === '헬리녹스') ?? d.seeds[0], x = ex.dates[0];
+  // 첫 화면 예시 카드: 유니클로를 좋아한다면 아디다스 (없으면 첫 브랜드의 첫 짝꿍)
+  const ex = d.seeds.find((s) => s.name === '유니클로' && s.dates.some((y) => y.name === '아디다스')) ?? d.seeds[0];
+  const x = ex.dates.find((y) => y.name === '아디다스') ?? ex.dates[0];
   return `<main class="home">
 <section class="hero"><div class="in">
 <p class="logo">브랜드 소개팅</p>
@@ -207,7 +209,7 @@ export function done(s, picks, { shared = false } = {}, href) {
   const title = shared && !list.length ? '친구가 고른 짝꿍이 이번 주 목록에 없어요' : shared ? `친구가 고른 ${s.name}의 짝꿍` : list.length ? `${list.length}곳과 연결됐어요` : '이번엔 마음에 드는 상대가 없었어요';
   const sub = shared && !list.length ? 'AI 답변이 바뀌어 상대가 달라졌을 수 있어요. 이번 주 소개팅을 직접 해 보세요.' : shared ? `${reul(s.name)} 좋아하는 친구가 만나보고 싶어 한 브랜드예요.` : list.length ? '검색해서 먼저 구경해 보세요.' : '다른 브랜드로 다시 해 보세요.';
   return `<div class="dh"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
-${list.length && !shared ? `<div class="next"><p><b>다음 할 일</b>${hasStores(s) ? '이번 주말에 한 곳 가 보기' : '다음 장 볼 때 하나 담아 보기'}</p><button type="button" class="ics">${I.cal}${hasStores(s) ? '토요일 오후 일정에 넣기' : '토요일 장보기 일정에 넣기'}</button><small>휴대폰 달력에 고른 곳과 ${hasStores(s) ? '매장 지도' : '쇼핑'} 링크가 함께 들어가요</small></div>` : ''}
+${list.length && !shared ? `<div class="next"><p><b>다음 할 일</b>${hasStores(s) ? '이번 주말에 한 곳 가 보기' : '다음 장 볼 때 하나 담아 보기'}</p>${hasStores(s) ? `<button type="button" class="mapbtn" hidden>${I.map}고른 곳 가까운 매장 지도</button><div class="kmap" hidden></div><p class="mapmsg" role="status" hidden></p><ol class="near" hidden></ol>` : ''}<button type="button" class="ics">${I.cal}${hasStores(s) ? '토요일 오후 일정에 넣기' : '토요일 장보기 일정에 넣기'}</button><small>휴대폰 달력에 고른 곳과 ${hasStores(s) ? '매장 지도' : '쇼핑'} 링크가 함께 들어가요</small></div>` : ''}
 ${list.length ? `<ul class="picked">${list.map((x) => `<li><span class="pn"><b>${esc(x.name)}</b><small>${esc(x.field)} ${x.rank}위</small></span><span class="go">${ext(`https://search.naver.com/search.naver?query=${enc(x.name)}`, `${I.search}<span>검색</span>`, 'pill')}${hasStores(s) ? ext(mapUrl(x.name), `${I.map}<span>매장</span>`, 'pill') : ext(shopUrl(x.name), `${I.cart}<span>사기</span>`, 'pill')}${ext(gEntity(x.slug), 'GenRank', 'pill')}</span></li>`).join('')}</ul>` : ''}
 <div class="row">${list.length && !shared ? `<button type="button" class="share">${I.share}친구에게 보내기</button>` : ''}${!shared ? `<button type="button" class="prev">${I.undo}마지막 카드로 돌아가기</button>` : ''}<button type="button" class="again">${shared ? '나도 해 보기' : '처음부터 다시'}</button><a class="btn" href="${esc(href('home'))}">다른 브랜드 고르기</a></div>`;
 }
