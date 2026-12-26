@@ -22,7 +22,9 @@ const ext = (href, text, cls = '') => `<a href="${esc(href)}" target="_blank" re
 export const source = (week) => `${ext(`${GEN}/ko-kr`, '출처: GenRank.com')} · ${esc(weekText(week))} 측정`;
 // 지난 받기가 실패했을 때: 언제, 왜, 지금 보이는 것은 어느 주인지
 const shortDate = (s) => { const [, m, d] = String(s).split('-').map(Number); return m ? `${m}월 ${d}일` : ''; };
-export const stale = (d) => d.status && !d.status.ok ? `<p class="warn" role="status">${esc(shortDate(d.status.date))}에 새 AI 답변을 못 받았어요(${esc(d.status.reason)}). ${esc(weekText(d.week))} 답변으로 보여 드려요.</p>` : '';
+// 지난 측정 주가 10일 넘게 지났는데 새 답변을 못 받았을 때만 알린다 (잠깐의 오류로 겁주지 않게)
+const daysBetween = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
+export const stale = (d) => d.status && !d.status.ok && daysBetween(d.status.date, d.week) > 10 ? `<p class="warn" role="status">${esc(shortDate(d.status.date))}에 새 AI 답변을 못 받았어요(${esc(d.status.reason)}). ${esc(weekText(d.week))} 답변으로 보여 드려요.</p>` : '';
 
 const mapUrl = (name) => `https://map.kakao.com/link/search/${enc(name)}`;
 const STORE_SHELVES = new Set(['패션', '뷰티', '커피', '리빙', '아웃도어']);

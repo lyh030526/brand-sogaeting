@@ -39,7 +39,9 @@ jobs:
       - run: node scripts/readme.mjs
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add data/matches.json data/history data/status.json public/og README.md docs/phone.png && git diff --cached --quiet || git commit -m "새 측정 주 데이터" && git push
+          git add data/matches.json data/history data/status.json public/og README.md docs/phone.png
+          # 바뀐 것이 있을 때만 올리고, 그사이 다른 커밋이 올라왔으면 받아서 위에 얹는다
+          if ! git diff --cached --quiet; then git commit -m "새 측정 주 데이터" && git pull --rebase origin main && git push; fi
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

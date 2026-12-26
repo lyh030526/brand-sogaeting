@@ -42,9 +42,9 @@ const results = []; const check = (name, ok, got) => results.push({ name, ok: !!
   check('지난 주 기록', (await p.textContent('.toast')).includes('새 주') && (await p.textContent('.cnt')).startsWith('1 /'), await p.textContent('.toast'));
   // 8. 새 AI 답변을 못 받았을 때: 지난 주 데이터로 보여 주고 알린다
   const had = fs.existsSync('data/status.json') ? fs.readFileSync('data/status.json') : null;
-  fs.writeFileSync('data/status.json', JSON.stringify({ ok: false, date: '2026-12-28', reason: '한도 초과' })); build();
+  fs.writeFileSync('data/status.json', JSON.stringify({ ok: false, date: '2027-01-02', reason: '한도 초과' })); build();
   p = await page(); await p.goto(B + '/'); const w = await p.textContent('.warn').catch(() => '');
-  check('받기 실패', w.includes('12월 28일에 새 AI 답변을 못 받았어요(한도 초과)'), w);
+  check('받기 실패', w.includes('1월 2일에 새 AI 답변을 못 받았어요(한도 초과)'), w);
   if (had) fs.writeFileSync('data/status.json', had); else fs.rmSync('data/status.json'); build();
 
   await b.close(); srv.close();

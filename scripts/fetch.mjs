@@ -107,4 +107,8 @@ async function main() {
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const why = (e) => /429|quota|limit/i.test(e.message) ? '한도 초과' : /401|403/.test(e.message) ? '열쇠 오류' : /fetch failed|ENOTFOUND|ECONN|timeout/i.test(e.message) ? '연결 실패' : 'API 오류';
 main().then((r) => { fs.writeFileSync('data/status.json', JSON.stringify({ ok: true, ...r })); if (r && !r.update) console.log('이번에는 사이트 데이터를 바꾸지 않습니다'); })
-  .catch((e) => { console.error('받기 실패:', e.message); fs.writeFileSync('data/status.json', JSON.stringify({ ok: false, date: today, reason: why(e) })); });
+  .catch((e) => {
+    // 오늘 한도를 다 썼으면 실패로 적지 않는다: 받은 데이터는 그대로고, 내일 이어서 확인한다
+    if (e instanceof OutOfBudget) { console.log(`오늘 API 한도를 다 써서 내일 다시 확인합니다 (남은 한도 ${left})`); return; }
+    console.error('받기 실패:', e.message || e.name); fs.writeFileSync('data/status.json', JSON.stringify({ ok: false, date: today, reason: why(e) }));
+  });
