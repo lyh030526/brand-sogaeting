@@ -200,7 +200,7 @@ ${findLine(s)}
 <div class="act" hidden><button type="button" class="back" aria-label="이전 카드" disabled><i>${I.undo}</i><span>이전</span></button><button type="button" class="no"><i>${I.x}</i><span>다음</span></button><button type="button" class="yes"><i>${I.yes}</i><span>만나볼래요</span></button></div>
 <p class="hint" hidden>카드를 옆으로 밀어도 돼요</p>
 <section class="done" hidden tabindex="-1"></section>
-<div class="tail">${s.known.length ? `<p class="known"><b>이미 아는 사이라 뺐어요</b>${s.known.map((k) => `<span>${esc(k.name)}</span>`).join('')}</p>` : ''}${rules(s.week, d)}</div>
+<div class="tail">${s.known.length ? `<div class="known"><p><b>이미 아는 사이라 뺐어요</b>유명한 1~10위는 GenRank.com에서 AI가 어떻게 말하는지 볼 수 있어요</p><ul>${[...s.known].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).map((k) => `<li>${ext(gEntity(k.slug), `<b>${esc(k.name)}</b>${k.rank ? `<small>${esc(k.field ?? '')} ${k.rank}위</small>` : ''}${I.out}`)}</li>`).join('')}</ul></div>` : ''}${rules(s.week, d)}</div>
 <p class="toast" role="status" hidden></p>
 </main>`;
 }
