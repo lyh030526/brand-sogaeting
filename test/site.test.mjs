@@ -84,3 +84,12 @@ test('소개팅 화면마다 발견 한 줄과 느린 응답 안내', () => {
   assert.ok(n >= L.length * 0.8, `발견 ${n}/${L.length}`);
   for (const p of L) assert.ok(fs.readFileSync(p, 'utf8').includes('class="wait"'), p);
 });
+
+test('흔한 AI 디자인을 쓰지 않는다', () => {
+  const css = fs.readFileSync('src/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /gradient\(/, '그라데이션');
+  assert.doesNotMatch(css, /backdrop-filter/, '유리 상자');
+  assert.doesNotMatch(css, /border-left\s*:/, '한쪽 색 띠 카드');
+  const html = fs.readFileSync('dist/index.html', 'utf8').replace(/<style>[\s\S]*?<\/style>/, '');
+  assert.doesNotMatch(html, /\p{Extended_Pictographic}/u, '이모지 아이콘');
+});
