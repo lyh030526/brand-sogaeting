@@ -30,12 +30,16 @@ jobs:
       - run: npm test
       - if: steps.s.outputs.update == 'true'
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/og.mjs
+      # 새 데이터로 README 숫자와 맨 위 화면 사진을 다시 만든다
+      - if: steps.s.outputs.update == 'true'
+        run: node scripts/build.mjs --preview && node test/shots.cjs
       - run: node scripts/build.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      - run: node scripts/readme.mjs
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add data/matches.json data/history data/status.json public/og && git diff --cached --quiet || git commit -m "새 측정 주 데이터" && git push
+          git add data/matches.json data/history data/status.json public/og README.md docs/phone.png && git diff --cached --quiet || git commit -m "새 측정 주 데이터" && git push
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
