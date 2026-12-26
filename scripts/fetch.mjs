@@ -7,7 +7,8 @@ import { SHELVES, PER_CAT, PRODUCT_CATS, EXTRA } from '../src/seeds.mjs';
 import { matchSeed, fieldsOf, isBrand } from '../src/match.mjs';
 
 const KEY = process.env.GENRANK_API_KEY;
-if (!KEY) { console.error('GENRANK_API_KEY 환경변수가 필요합니다.'); process.exit(1); }
+// 키가 없으면 받지 않고 끝낸다: 저장소의 data/matches.json 으로 사이트를 만든다 (GitHub 작업에 키를 넣기 전에도 배포되게)
+if (!KEY) { console.log('GENRANK_API_KEY 가 없어 새로 받지 않습니다. 저장된 데이터로 만듭니다.'); process.exit(0); }
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const BUDGET = Number(arg('--budget', 900));
 const RAW = 'data/raw'; fs.mkdirSync(RAW, { recursive: true });
