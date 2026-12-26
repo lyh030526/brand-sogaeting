@@ -31,7 +31,7 @@ test('소개 카드마다 GenRank 링크', () => {
   for (const p of pages.filter((x) => /dist\/b\//.test(x))) {
     const h = fs.readFileSync(p, 'utf8'), cards = h.split('<article class="card"').length - 1;
     assert.ok(cards >= 1, p);
-    assert.equal(h.split('href="https://www.genrank.com/ko-kr/e/').length - 1, cards, `${p} 카드와 GenRank 링크 수`);
+    assert.ok(h.split('href="https://www.genrank.com/ko-kr/e/').length - 1 >= cards, `${p} 카드와 GenRank 링크 수`);
   }
 });
 
@@ -63,4 +63,19 @@ test('API 키가 사이트에 없다', () => {
     assert.ok(!/grk_[A-Za-z0-9]{8,}/.test(s), f);
     if (key) assert.ok(!s.includes(key), f);
   }
+});
+
+test('첫 화면: 데이터마다 GenRank 페이지 링크, 퀴즈, 여는 순간, 스타일이 HTML 안에', () => {
+  const h = fs.readFileSync('dist/index.html', 'utf8');
+  const cat = h.split('href="https://www.genrank.com/ko-kr/c/').length - 1, ent = h.split('href="https://www.genrank.com/ko-kr/e/').length - 1, q = h.split('href="https://www.genrank.com/ko-kr/q/').length - 1;
+  assert.ok(cat >= 10 && ent >= 10 && q >= 1, `분야 ${cat}, 브랜드 ${ent}, 질문 ${q}`);
+  assert.ok((h.match(/<li class="qz"/g) ?? []).length >= 3, '퀴즈 3문제 이상');
+  assert.ok(h.includes('class="moments"'), '여는 순간');
+  for (const p of pages) assert.ok(fs.readFileSync(p, 'utf8').includes('<style>:root{') || fs.readFileSync(p, 'utf8').includes('<style>/*'), `${p} 스타일이 HTML 안에`);
+});
+test('소개팅 화면마다 발견 한 줄과 느린 응답 안내', () => {
+  const L = pages.filter((x) => /dist\/b\/[^/]+\/index\.html$/.test(x));
+  const n = L.filter((p) => fs.readFileSync(p, 'utf8').includes('class="disc"')).length;
+  assert.ok(n >= L.length * 0.8, `발견 ${n}/${L.length}`);
+  for (const p of L) assert.ok(fs.readFileSync(p, 'utf8').includes('class="wait"'), p);
 });

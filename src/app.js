@@ -19,7 +19,38 @@ export function savedAll() {
   return out;
 }
 
+// 이번 주 짝꿍 퀴즈: 고르면 바로 정답을 열고, 다 풀면 점수와 보내기
+function mountQuiz() {
+  const box = document.getElementById('quiz');
+  if (!box) return;
+  const items = [...box.querySelectorAll('.qz')], res = box.querySelector('.qres');
+  let got = 0, seen = 0;
+  for (const li of items) {
+    const btns = [...li.querySelectorAll('.opts button')], ans = li.querySelector('.ans');
+    btns.forEach((b) => (b.hidden = false)); ans.querySelector('summary').hidden = true; li.classList.add('live');
+    for (const b of btns) b.addEventListener('click', () => {
+      const ok = b.dataset.s === li.dataset.a;
+      btns.forEach((x) => { x.disabled = true; x.classList.add(x.dataset.s === li.dataset.a ? 'right' : 'wrong'); });
+      b.classList.add('mine'); li.classList.add(ok ? 'ok' : 'no'); ans.open = true;
+      if (ok) { got++; navigator.vibrate?.(30); }
+      seen++;
+      if (seen === items.length) {
+        res.hidden = false;
+        res.querySelector('p').textContent = `${items.length}문제 중 ${got}개 맞혔어요. ${got === items.length ? 'AI 속을 꿰뚫고 있네요!' : got >= items.length / 2 ? '순위표만 믿으면 틀리기 쉬워요.' : 'AI의 짝은 순위표와 꽤 달라요.'}`;
+        try { localStorage.setItem(`bsq:${box.querySelector('.eye').textContent}`, String(got)); } catch { /* 저장 못 해도 괜찮음 */ }
+      }
+    });
+  }
+  res.querySelector('.qshare').addEventListener('click', async () => {
+    const text = `브랜드 소개팅 이번 주 퀴즈: ${items.length}문제 중 ${got}개 맞혔어요. AI는 누구와 더 자주 함께 말할까요?`, url = `${location.origin}${location.pathname}#quiz`;
+    if (navigator.share) { try { await navigator.share({ title: '브랜드 소개팅 퀴즈', text, url }); } catch { /* 닫음 */ } return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); res.querySelector('p').textContent += ' 결과를 복사했어요.'; } catch { res.querySelector('p').textContent += ` 이 주소를 보내 주세요: ${url}`; }
+  });
+}
+
 function mountHome() {
+  document.querySelector('main.home').classList.add('js');
+  mountQuiz();
   const input = document.getElementById('find'), tabs = [...document.querySelectorAll('.tabs button')];
   const groups = [...document.querySelectorAll('.pick .cat')], none = document.querySelector('.none');
   let g = '';

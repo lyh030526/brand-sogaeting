@@ -74,6 +74,18 @@ export function quoteFor(seedId, cand, results, modelNames) {
   return q;
 }
 
+// 발견: 순위표만 봐서는 모르는 사실.
+// AI가 덜 알려진 짝꿍(소개 1번)을 분야 10위 안의 유명한 브랜드보다 더 자주 함께 말했으면, 그중 순위가 가장 높은 유명 브랜드와 견준다.
+// 유명 브랜드는 답변 3개 이상 함께 나온 것만, 순위가 3계단 이상 차이 날 때만 견준다 (한두 번이나 한두 계단은 우연일 수 있어서)
+export function findOf(dates, known) {
+  const top = dates[0];
+  if (!top) return null;
+  const vs = known.filter((k) => k.answers >= 3 && k.answers < top.answers && top.rank - k.rank >= 3).sort((a, b) => a.rank - b.rank)[0];
+  const rival = known.filter((k) => k.answers >= top.answers).sort((a, b) => b.answers - a.answers)[0];
+  return vs ? { kind: 'beat', date: top.slug, vs: { slug: vs.slug, name: vs.name, rank: vs.rank, field: vs.field, answers: vs.answers } }
+    : rival ? { kind: 'lose', date: top.slug, vs: { slug: rival.slug, name: rival.name, rank: rival.rank, field: rival.field, answers: rival.answers } } : null;
+}
+
 export function matchSeed({ seed, ov, graph, rankings, results, ents = {}, max = MAX }) {
   const fields = fieldsOf(ov);
   const rank = new Map();
@@ -92,7 +104,7 @@ export function matchSeed({ seed, ov, graph, rankings, results, ents = {}, max =
     if (c.id === me.id || isFamily(me, c.name)) continue;
     const r = rank.get(c.id);
     if (!r) continue;
-    if (r.rank <= FAMOUS) { known.push({ id: c.id, slug: c.slug, name: c.name, rank: r.rank, field: r.field }); continue; }
+    if (r.rank <= FAMOUS) { known.push({ id: c.id, slug: c.slug, name: c.name, rank: r.rank, field: r.field, answers: c.answers }); continue; }
     if (c.answers < 2) continue;
     const e = ents[c.id];
     if (e && brandOnly && !isBrand(e)) continue;
@@ -101,6 +113,7 @@ export function matchSeed({ seed, ov, graph, rankings, results, ents = {}, max =
   dates.sort((a, b) => b.answers - a.answers || a.rank - b.rank);
   const picked = dates.slice(0, max).map(({ aliases, ...d }) => ({ ...d, quote: quoteFor(me.id, { ...d, aliases }, results, modelNames) }));
   return {
+    find: findOf(picked, known),
     id: me.id, slug: ov.entity.slug, name: me.name, site: siteOf(ov.entity.website), brandOnly, description: ov.entity.description ?? '',
     fields, week: graph.window?.to_week ?? ov.meta?.week_start, weeks: graph.window?.weeks ?? 4,
     known: known.slice(0, 6), dates: picked,

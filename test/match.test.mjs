@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { matchSeed, isFamily, isBrand, sentenceAbout, fieldsOf, siteOf } from '../src/match.mjs';
+import { matchSeed, isFamily, isBrand, sentenceAbout, fieldsOf, siteOf, findOf } from '../src/match.mjs';
 import { josa } from '../src/render.mjs';
 
 const ov = { meta: {}, entity: { id: 'me', slug: '라운드랩', name: '라운드랩', type: 'brand', aliases: ['Round Lab'] },
@@ -49,4 +49,15 @@ test('공식 사이트 주소에서 도메인만', () => {
   assert.equal(siteOf('https://www.uniqlo.com/kr/ko/'), 'uniqlo.com');
   assert.equal(siteOf('standoil.kr'), 'standoil.kr');
   assert.equal(siteOf(null), null);
+});
+test('발견: 덜 알려진 짝꿍이 유명 브랜드보다 자주 나왔을 때만', () => {
+  const dates = [{ slug: 'paul', rank: 13, answers: 20 }];
+  // 1위(18개)보다 많으면 순위가 가장 높은 유명 브랜드와 견준다
+  assert.deepEqual(findOf(dates, [{ slug: 'sb', name: '스타벅스', rank: 1, field: '커피', answers: 18 }, { slug: 'tr', name: '테라로사', rank: 4, field: '커피', answers: 5 }]).vs.slug, 'sb');
+  assert.equal(findOf(dates, [{ slug: 'sb', name: '스타벅스', rank: 1, field: '커피', answers: 18 }]).kind, 'beat');
+  // 한두 번(3개 미만)이나 한두 계단 차이는 발견으로 치지 않는다
+  assert.equal(findOf(dates, [{ slug: 'a', name: 'A', rank: 1, field: '커피', answers: 2 }]), null);
+  assert.equal(findOf([{ slug: 'c', rank: 11, answers: 15 }], [{ slug: 'o', name: 'O', rank: 10, field: '캠핑', answers: 7 }]), null);
+  // 유명 브랜드가 더 많으면 그대로 알린다
+  assert.equal(findOf(dates, [{ slug: 'sb', name: '스타벅스', rank: 1, field: '커피', answers: 40 }]).kind, 'lose');
 });

@@ -2,6 +2,7 @@
 // - <!--n:이름-->값<!--/n--> : 값 하나
 // - <!-- auto:facts --> ... <!-- /auto:facts --> : "숫자로 본 AI의 짝꿍" 본문 전체
 import fs from 'node:fs'; import path from 'node:path'; import { josa } from '../src/render.mjs';
+const reul = (w) => josa(w, '을', '를');
 
 const d = JSON.parse(fs.readFileSync('data/matches.json')), f = d.facts;
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -14,8 +15,10 @@ if (fs.existsSync('dist')) { pages = 0; const walk = (p) => { for (const x of fs
 
 // 예로 드는 브랜드: 블루보틀 (없으면 그 자리는 그대로 둔다)
 const ex = d.seeds.find((s) => s.name === '블루보틀');
+const fx = ex?.find && ex.find.kind === 'beat' && ex.dates.find((x) => x.slug === ex.find.date);
 const val = {
-  week, avgRank: f.avgRank, seeds: d.seeds.length, pairs: num(f.pairs), introduced: num(f.introduced),
+  ...(fx ? { exFind: `${reul(ex.name)} 말할 때 ${ex.find.vs.field} ${ex.find.vs.rank}위 ${ex.find.vs.name}(답변 ${ex.find.vs.answers}개)보다 ${fx.rank}위 ${fx.name}(${fx.answers}개)` } : {}),
+  week, avgRank: f.avgRank, seeds: d.seeds.length, pairs: num(f.pairs), introduced: num(f.introduced), beat: f.beat,
   ...(pages ? { pages } : {}),
   ...(ex ? { exAnswers: ex.dates[0].answers, exDates: ((n) => [...n.slice(0, -1), josa(n.at(-1), '을', '를')].join(', '))(ex.dates.slice(0, 3).map((x) => x.name)) } : {}),
 };

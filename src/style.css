@@ -1,4 +1,10 @@
-/* 브랜드 소개팅: 흰 바탕, 먹색 글자, 소개팅 분홍 하나, 노랑은 강조에만 */
+/* 브랜드 소개팅 디자인 규칙
+   - 색: 흰 바탕(--bg), 먹색 글자(--ink), 소개팅 분홍(--hot) 하나. 노랑(--sun)은 "새 짝꿍"에만. 대비 4.5:1 이상(test/measure.cjs)
+   - 글꼴: 제목은 Do Hyeon(손글씨 같은 굵은 제목, 소개팅 앱 느낌), 본문은 Noto Sans KR 16px, 가장 작은 글자 13px
+   - 순서: 휴대폰 한 화면에 카드 한 장. 위에서부터 진행 막대 → 카드(이름 → 함께 나온 횟수 → AI가 한 말) → 버튼 셋
+   - 누르는 곳은 높이 44px 이상, 엄지가 닿는 아래쪽에 버튼을 둔다
+   - 여백: 4의 배수(8·12·16·24), 카드 모서리 24px, 작은 상자 12~16px
+   - 어두운 화면은 light-dark()로 같은 규칙을 뒤집는다 */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121016);--soft:light-dark(#f4f2f5,#1d1a22);--ink:light-dark(#15131a,#f4f1f6);--mute:light-dark(#6c6772,#a7a1ad);--line:light-dark(#e7e3ea,#2e2a35);--card:light-dark(#fff,#1b1820);--hot:#e02a40;--hot2:light-dark(#c8283a,#ff6b78);--sun:#ffe14d;--display:'Do Hyeon',sans-serif;--sans:'Noto Sans KR',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}
@@ -155,3 +161,42 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .facts h2 .n{font:800 .92em var(--sans);letter-spacing:-.02em}
 .act::after{content:'';width:50px;flex:none}
 .row{display:grid;grid-template-columns:1fr 1fr}.row .share,.row .prev{grid-column:1/-1}
+
+/* 여는 순간, 퀴즈, 발견 (예선 심사 뒤 보탬) */
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.cta2{font:700 16px var(--sans);min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #fff;color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.moments{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:30em}
+.moments a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.16);text-decoration:none;min-height:44px}
+.moments span{font-size:14px}.moments b{font-size:15px}
+.moments a:hover b{text-decoration:underline}
+.demo-src{grid-column:1/-1;justify-self:end;margin:0;font-size:13px;color:#fff;max-width:520px}
+.demo-src a{color:#fff}
+.cat .gr{align-self:flex-start;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:2px;min-height:44px;text-decoration:none}
+.cat .gr svg{width:14px;height:14px}.cat .gr:hover{color:var(--ink);text-decoration:underline}
+.disc{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:14px;line-height:1.55}
+.disc b{flex:none;padding:2px 8px;border-radius:999px;background:var(--sun);color:#15131a;font-size:13px}
+.disc a{font-weight:700}
+.big{font-size:17px;margin:0 0 6px}.big b{color:var(--hot2)}
+.quiz{max-width:720px;margin:0 auto;padding:40px 16px 8px}
+.quiz h2{font:400 clamp(28px,6vw,38px)/1.12 var(--display);margin:0 0 8px}
+.quiz .sub{color:var(--mute);margin:0 0 18px}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qz{counter-increment:q;border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.qq{margin:0 0 12px;font-size:17px}.qq::before{content:counter(q) '. ';font:400 20px var(--display);color:var(--hot2)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{flex-direction:column;gap:0;border-radius:16px;min-height:72px;padding:8px 10px;border-color:var(--line);text-align:center}
+.opts button b{font-size:17px}.opts small{font-size:13px;font-weight:400;color:var(--mute)}
+.opts .right{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.opts .wrong{opacity:.55}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.ans{margin-top:10px;font-size:15px}.ans summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.ans p{margin:8px 0 0}.ans .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qz.ok .qq::after{content:'  맞았어요';color:var(--hot2);font-weight:700;font-size:14px}
+.qz.no .qq::after{content:'  아쉬워요';color:var(--mute);font-weight:700;font-size:14px}
+.qres{margin:16px 0 0;padding:16px;border-radius:20px;background:var(--soft);display:grid;gap:10px}
+.qres p{margin:0;font-size:17px;font-weight:700}
+/* 느린 응답: 화면 동작(app.js)이 늦으면 먼저 알리고, 5초가 지나면 카드를 모두 펼친다 */
+.wait{display:none;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.j main.seed:not(.js) .wait{display:block}
+.j:not(.slow) main.seed:not(.js) .deck{display:none}
+.wait .w2,.slow .wait .w1{display:none}.slow .wait .w2{display:inline}

@@ -47,6 +47,16 @@ const results = []; const check = (name, ok, got) => results.push({ name, ok: !!
   check('받기 실패', w.includes('1월 2일에 새 AI 답변을 못 받았어요(한도 초과)'), w);
   if (had) fs.writeFileSync('data/status.json', had); else fs.rmSync('data/status.json'); build();
 
+  // 9. 화면 동작이 늦게 올 때: 먼저 알리고, 5초 뒤 카드를 모두 펼친다
+  p = await page(); await p.route('**/app.js', async (r) => { await new Promise((f) => setTimeout(f, 7000)); r.continue().catch(() => {}); });
+  await p.goto(SEED, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(500);
+  const w1 = await p.textContent('.wait .w1'), d1 = await p.isVisible('.deck');
+  await p.waitForTimeout(5000);
+  check('느린 응답', w1.includes('준비하고') && !d1 && (await p.isVisible('.wait .w2')) && (await p.isVisible('.deck')), `${w1} → ${await p.textContent('.wait .w2')}`);
+  // 10. 화면 동작 파일을 못 받을 때: 곧바로 알리고 카드를 펼친다
+  p = await page(); await p.route('**/app.js', (r) => r.abort()); await p.goto(SEED); await p.waitForTimeout(500);
+  check('동작 파일 못 받음', (await p.isVisible('.wait .w2')) && (await p.isVisible('.deck')), await p.textContent('.wait .w2'));
+
   await b.close(); srv.close();
   for (const r of results) console.log(r.ok ? '통과' : '실패', r.name, '|', r.got);
   process.exit(results.every((r) => r.ok) ? 0 : 1);

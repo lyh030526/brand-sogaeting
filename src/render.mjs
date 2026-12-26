@@ -62,26 +62,28 @@ ${q ? `<figure class="say"><figcaption>${esc(q.model)}</figcaption><blockquote>$
 export function home(d, href) {
   const groups = [...new Set(d.seeds.map((s) => s.group))];
   const ex = d.seeds.find((s) => s.name === '헬리녹스') ?? d.seeds[0], x = ex.dates[0];
-  const total = d.seeds.reduce((n, s) => n + s.dates.length, 0);
   return `<main class="home">
 <section class="hero"><div class="in">
 <p class="logo">브랜드 소개팅</p>
 <h1>좋아하는 브랜드의<br>AI 짝꿍을 소개해 드려요</h1>
-<p class="lead">AI 6곳의 답변에서 내 브랜드와 늘 함께 나오는, 아직 덜 알려진 브랜드를 한 곳씩 만나 보세요. 지금 브랜드 ${d.seeds.length}곳, 짝꿍 ${total}곳.</p>
-<a class="cta" href="#pick">브랜드 고르기</a></div>
+<p class="lead">늘 사던 브랜드가 슬슬 질릴 때, 다음에 사 볼 브랜드를 광고 말고 AI 답변으로 찾아 드려요. AI 6곳이 내 브랜드를 말하며 함께 꺼낸, 아직 덜 알려진 곳을 한 장씩 보여 줘요.</p>
+<div class="ctas"><a class="cta" href="#pick">브랜드 고르기</a><a class="cta2" href="#quiz">이번 주 퀴즈</a></div>
+${moments(d, href)}</div>
 <div class="demo" aria-hidden="true"><div class="ghost g2"></div><div class="ghost g1"></div>
 <div class="mini"><p class="tag">${esc(reul(ex.name))} 좋아한다면</p><div class="who"><b>${esc(x.name)}</b></div>
 <p class="met"><span><b>AI 답변 ${x.answers}개</b>에서 함께 나왔어요</span></p>${x.quote ? `<p class="mq"><small>${esc(x.quote.model)}</small><span>${esc(x.quote.text)}</span></p>` : ''}<div class="mb"><span>${I.x}</span><span class="y">${I.yes}</span></div></div></div>
+<p class="demo-src">예시: ${ext(gEntity(ex.slug), esc(ex.name))}의 짝꿍 ${ext(gEntity(x.slug), esc(x.name))}${x.quote ? ` · 답변 출처 ${ext(gQuestion(x.quote.qslug), 'GenRank 질문')}` : ''}</p>
 </section>
 <section class="mine" hidden><h2>이어서 하기</h2><ul></ul><a class="pill" href="${esc(href('me'))}">내 짝꿍 모아 보기</a></section>
 <section class="pick" id="pick"><h2>누구를 좋아하세요?</h2>
 <label class="find" for="find">${I.search}<input id="find" type="search" placeholder="브랜드 이름 찾기" autocomplete="off"></label>
 <div class="tabs" role="tablist" aria-label="분류"><button type="button" role="tab" aria-selected="true" data-g="">전체</button>${d.shelves.map((g) => `<button type="button" role="tab" aria-selected="false" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-${d.cats.map((c) => `<section class="cat" data-g="${esc(c.shelf)}"><h3><span>${esc(c.shelf)}</span>${esc(c.name)}</h3>
+${d.cats.map((c) => `<section class="cat" data-g="${esc(c.shelf)}"><h3><span>${esc(c.shelf)}</span>${esc(c.name)}</h3>${ext(gCategory(c.key), `GenRank ${esc(c.name)} 순위 ${I.out}`, 'gr')}
 <ul class="seeds">${d.seeds.filter((x) => x.cat === c.key).map((x) => `<li data-n="${esc(x.name)}" data-slug="${esc(x.slug)}"><a href="${esc(href('seed', x.slug))}"><b>${esc(x.name)}</b><small>짝꿍 ${x.dates.length}곳${x.isNew ? ' · 새로' : ''}</small></a></li>`).join('')}</ul></section>`).join('')}
 <p class="none" hidden>찾는 브랜드가 아직 없어요. 같은 분야의 다른 브랜드를 골라 보세요. 브랜드는 매주 늘어나요.</p>
 <noscript><p class="note">자바스크립트가 꺼져 있어 찾기와 탭은 안 돼요. 아래 목록에서 바로 고를 수 있어요.</p></noscript>
 </section>
+${quiz(d, href)}
 ${facts(d)}
 <section class="how"><h2>이렇게 골라요</h2><ol>
 <li><b>AI 답변 모으기</b><span>GenRank.com이 매주 AI 6곳에 묻고 답을 모아요.</span></li>
@@ -91,6 +93,60 @@ ${rules(d.week, d)}</section>
 </main>`;
 }
 
+// 이럴 때 열어 보세요: 쓰는 사람이 이 서비스를 여는 순간
+const MOMENTS = [
+  ['블루보틀', '주말에 늘 가던 카페 말고 새로운 곳을 가 보고 싶을 때'],
+  ['라운드랩', '쓰던 스킨케어를 다 써 가는데 다음 걸 못 정했을 때'],
+  ['헬리녹스', '캠핑 장비를 하나 더 사려는데 늘 보던 브랜드만 보일 때'],
+];
+function moments(d, href) {
+  const L = MOMENTS.map(([n, t]) => [d.seeds.find((s) => s.name === n), t]).filter(([s]) => s);
+  return L.length ? `<ul class="moments" aria-label="이럴 때 열어 보세요">${L.map(([s, t]) => `<li><a href="${esc(href('seed', s.slug))}"><span>${esc(t)}</span><b>${esc(s.name)} 짝꿍 보기 →</b></a></li>`).join('')}</ul>` : '';
+}
+
+// 발견 한 줄: 순위표만 봐서는 모르는 사실 (src/match.mjs findOf)
+export function findLine(s) {
+  const f = s.find, x = f && s.dates.find((y) => y.slug === f.date);
+  if (!x) return '';
+  const v = f.vs, me = ext(gEntity(x.slug), `${esc(x.field)} ${x.rank}위 ${esc(reul(x.name))}`), them = ext(gEntity(v.slug), `${esc(v.field)} ${v.rank}위 ${esc(v.name)}`);
+  return f.kind === 'beat'
+    ? `<p class="disc"><b>발견</b><span>AI는 ${esc(reul(s.name))} 말할 때 ${them}보다 ${me} 더 자주 함께 꺼냈어요(최근 4주 답변 ${x.answers}개 대 ${v.answers}개). 순위표만 보면 알 수 없는 사실이에요.</span></p>`
+    : `<p class="disc"><b>발견</b><span>AI가 ${esc(wa(s.name))} 가장 자주 함께 말한 건 ${them}(답변 ${v.answers}개)지만, 덜 알려진 곳 중에선 ${me} 가장 자주 꺼냈어요(${x.answers}개).</span></p>`;
+}
+
+// 이번 주 짝꿍 퀴즈: 덜 알려진 짝꿍과 유명한 브랜드 중 AI가 누구를 더 자주 함께 말했을까
+export function quizItems(d, n = 5) {
+  // 분야 1~3위처럼 누구나 아는 브랜드와 견줄 때 가장 놀랍다
+  const ok = d.seeds.filter((s) => s.find && s.find.vs.answers >= 5 && s.dates.some((x) => x.slug === s.find.date))
+    .sort((a, b) => (a.name === '블루보틀' ? -1 : b.name === '블루보틀' ? 1 : 0) || a.find.vs.rank - b.find.vs.rank || b.find.vs.answers - a.find.vs.answers);
+  const out = [];
+  for (const sh of d.shelves) { const s = ok.find((x) => x.shelf === sh && !out.includes(x)); if (s) out.push(s); }
+  for (const s of ok) if (out.length < n && !out.includes(s)) out.push(s);
+  out.sort((a, b) => (b.name === '블루보틀') - (a.name === '블루보틀'));
+  return out.slice(0, n).map((s, i) => {
+    const x = s.dates.find((y) => y.slug === s.find.date), v = s.find.vs;
+    const a = { slug: x.slug, name: x.name, label: `${x.field} ${x.rank}위`, answers: x.answers }, b = { slug: v.slug, name: v.name, label: `${v.field} ${v.rank}위`, answers: v.answers };
+    const right = a.answers > b.answers ? a : b;
+    return { seed: s, opts: i % 2 ? [a, b] : [b, a], right };
+  });
+}
+export function quiz(d, href) {
+  const Q = quizItems(d);
+  if (Q.length < 3) return '';
+  return `<section class="quiz" id="quiz"><p class="eye">이번 주 짝꿍 퀴즈 · ${esc(weekText(d.week))}</p>
+<h2>AI는 누구와<br>더 자주 함께 말할까요?</h2>
+<p class="sub">순위가 높은 쪽일까요? ${Q.length}문제, AI 답변이 바뀌면 문제도 바뀌어요.</p>
+<ol class="qs">${Q.map(({ seed, opts, right }) => {
+    const wrong = opts.find((o) => o !== right);
+    return `<li class="qz" data-a="${esc(right.slug)}"><p class="qq">AI가 <b>${esc(reul(seed.name))}</b> 말할 때 더 자주 함께 꺼낸 브랜드는?</p>
+<div class="opts">${opts.map((o) => `<button type="button" data-s="${esc(o.slug)}" hidden><b>${esc(o.name)}</b><small>${esc(o.label)}</small></button>`).join('')}</div>
+<details class="ans"><summary>정답 보기</summary><p><b>${esc(right.name)}</b>(${esc(right.label)})예요. 최근 4주 AI 답변 ${right.answers}개에서 ${esc(wa(seed.name))} 함께 나왔고, ${esc(wrong.name)}(${esc(wrong.label)})는 ${wrong.answers}개였어요.</p>
+<p class="go">${ext(gEntity(right.slug), `GenRank에서 ${esc(right.name)} ${I.out}`, 'pill')}<a class="pill" href="${esc(href('seed', seed.slug))}">${esc(seed.name)} 소개팅 하기</a></p></details></li>`;
+  }).join('')}</ol>
+<div class="qres" hidden><p aria-live="polite"></p><button type="button" class="qshare">${I.share}결과 보내기</button></div>
+</section>`;
+}
+
 // 데이터에서 찾은 것: 숫자는 scripts/match.mjs 가 새 주마다 다시 센다
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 export function facts(d) {
@@ -98,10 +154,11 @@ export function facts(d) {
   if (!f) return '';
   const pct = (a, b) => Math.round((a / b) * 100);
   return `<section class="facts"><p class="eye">데이터에서 찾은 것 · ${esc(weekText(d.week))}</p>
-<h2>AI가 함께 말한 <span class="n">${num(f.pairs)}</span>쌍 중<br><span class="n">${num(f.introduced)}</span>쌍만 소개해요</h2>
+<h2>좋아하는 브랜드 <span class="n">${f.seeds}</span>곳 중 <span class="n">${f.beat}</span>곳은<br>순위표와 AI의 짝이 달라요</h2>
+<p class="big">AI는 이 ${f.beat}곳을 말할 때, 분야 10위 안의 유명한 브랜드보다 <b>덜 알려진 짝꿍</b>을 더 자주 함께 꺼냈어요. 순위표만 보면 알 수 없는 관계예요. 그래서 AI가 함께 말한 ${num(f.pairs)}쌍 중 ${num(f.introduced)}쌍만 골라 소개해요.</p>
 <dl class="stats"><div><dt>이미 아는 사이라 뺀 짝</dt><dd>${num(f.known)}<small>쌍</small></dd></div><div><dt>소개하는 짝꿍의 평균 분야 순위</dt><dd>${f.avgRank}<small>위</small></dd></div><div><dt>AI 4곳 이상이 함께 말한 짝</dt><dd>${pct(f.wide, f.introduced)}<small>%</small></dd></div></dl>
 <h3>분야마다 단골 짝꿍이 있어요</h3>
-<ul class="regs">${f.regulars.slice(0, 5).map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r.cat)} 브랜드 ${r.of}곳 중 ${r.n}곳의 짝꿍 3위 안</span></li>`).join('')}</ul>
+<ul class="regs">${f.regulars.slice(0, 5).map((r) => `<li><b>${r.slug ? ext(gEntity(r.slug), esc(r.name)) : esc(r.name)}</b><span>${esc(r.cat)} 브랜드 ${r.of}곳 중 ${r.n}곳의 짝꿍 3위 안</span></li>`).join('')}</ul>
 </section>`;
 }
 
@@ -111,6 +168,8 @@ ${top(href, `<b>${esc(s.name)}</b>의 소개팅`, `<span class="cnt" aria-live="
 <div class="prog" aria-hidden="true">${s.dates.map(() => '<i></i>').join('')}</div>
 <noscript><p class="note">자바스크립트가 꺼져 있어 카드가 한 번에 모두 보여요. 넘기기와 저장은 안 되고, 링크는 모두 열려요.</p></noscript>
 <h1 class="sr">${esc(reul(s.name))} 좋아하는 분께 소개할 브랜드 ${s.dates.length}곳</h1>
+${findLine(s)}
+<p class="wait" role="status"><span class="w1">카드를 준비하고 있어요…</span><span class="w2">생각보다 오래 걸려요. 인터넷이 느리면 새로고침해 보세요. 아래에 카드를 모두 펼쳐 두었어요.</span></p>
 <ol class="deck">${s.dates.map((x, i) => `<li>${card(s, x, i, s.dates.length, href)}</li>`).join('')}</ol>
 <div class="act" hidden><button type="button" class="back" aria-label="이전 카드" disabled><i>${I.undo}</i><span>이전</span></button><button type="button" class="no"><i>${I.x}</i><span>다음</span></button><button type="button" class="yes"><i>${I.yes}</i><span>만나볼래요</span></button></div>
 <p class="hint" hidden>카드를 옆으로 밀어도 돼요</p>

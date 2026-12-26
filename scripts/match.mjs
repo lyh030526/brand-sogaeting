@@ -45,14 +45,16 @@ const facts = (() => {
   const regulars = cats.map((c) => {
     const L = out.filter((m) => m.cat === c.key);
     if (L.length < 3) return null;
-    const cnt = {}; for (const m of L) for (const x of m.dates.slice(0, 3)) cnt[x.name] = (cnt[x.name] ?? 0) + 1;
+    const cnt = {}, slug = {}; for (const m of L) for (const x of m.dates.slice(0, 3)) { cnt[x.name] = (cnt[x.name] ?? 0) + 1; slug[x.name] = x.slug; }
     const [name, n] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-    return { cat: c.name, key: c.key, name, n, of: L.length };
+    return { cat: c.name, key: c.key, name, slug: slug[name], n, of: L.length };
   }).filter((r) => r && r.n >= 2).sort((a, b) => b.n / b.of - a.n / a.of || b.of - a.of);
   return {
     pairs, answers, introduced: D.length, unique: new Set(D.map((x) => x.slug)).size, known: out.reduce((n, m) => n + m.known.length, 0),
     avgRank: Math.round(D.reduce((n, x) => n + x.rank, 0) / D.length), wide: D.filter((x) => x.surfaces >= 4).length,
     quotes: q.length, quotesBoth: q.filter((x) => x.quote.both).length, regulars,
+    // 발견: 덜 알려진 짝꿍을 분야 10위 안의 유명 브랜드보다 더 자주 함께 말한 좋아하는 브랜드 수
+    beat: out.filter((m) => m.find?.kind === 'beat').length, seeds: out.length,
     top: out.flatMap((m) => m.dates.map((x) => ({ seed: m.name, name: x.name, answers: x.answers }))).sort((a, b) => b.answers - a.answers).slice(0, 5),
   };
 })();

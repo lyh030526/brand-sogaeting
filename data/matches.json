@@ -2,13 +2,13 @@
  "week": "2026-12-20",
  "prevWeek": null,
  "facts": {
-  "pairs": 4489,
-  "answers": 26689,
-  "introduced": 437,
-  "unique": 234,
-  "known": 312,
+  "pairs": 4569,
+  "answers": 27130,
+  "introduced": 445,
+  "unique": 239,
+  "known": 318,
   "avgRank": 28,
-  "wide": 244,
+  "wide": 249,
   "quotes": 322,
   "quotesBoth": 272,
   "regulars": [
@@ -16,6 +16,7 @@
     "cat": "핸드백 및 지갑",
     "key": "products-fashion-bags",
     "name": "미우미우",
+    "slug": "미우미우",
     "n": 4,
     "of": 4
    },
@@ -23,6 +24,7 @@
     "cat": "아우터 및 재킷",
     "key": "products-fashion-outerwear",
     "name": "Columbia",
+    "slug": "columbia",
     "n": 3,
     "of": 3
    },
@@ -30,6 +32,7 @@
     "cat": "메이크업",
     "key": "products-beauty-makeup",
     "name": "WAKEMAKE",
+    "slug": "wakemake",
     "n": 3,
     "of": 3
    },
@@ -37,6 +40,7 @@
     "cat": "배스 및 바디케어",
     "key": "products-beauty-bath",
     "name": "로시땅",
+    "slug": "로시땅",
     "n": 3,
     "of": 3
    },
@@ -44,6 +48,7 @@
     "cat": "스킨케어",
     "key": "products-beauty-skincare",
     "name": "Mediheal",
+    "slug": "mediheal",
     "n": 5,
     "of": 6
    },
@@ -51,6 +56,7 @@
     "cat": "커피",
     "key": "products-food-coffee",
     "name": "빽다방",
+    "slug": "빽다방",
     "n": 4,
     "of": 5
    },
@@ -58,6 +64,7 @@
     "cat": "애슬레저 및 운동복",
     "key": "products-fashion-activewear",
     "name": "유니클로",
+    "slug": "유니클로",
     "n": 3,
     "of": 4
    },
@@ -65,6 +72,7 @@
     "cat": "캐주얼 의류",
     "key": "products-fashion-casual",
     "name": "아디다스",
+    "slug": "아디다스",
     "n": 2,
     "of": 3
    },
@@ -72,6 +80,15 @@
     "cat": "스낵 및 과자",
     "key": "products-food-snacks",
     "name": "꼬깔콘",
+    "slug": "꼬깔콘",
+    "n": 2,
+    "of": 3
+   },
+   {
+    "cat": "라면 및 간편식",
+    "key": "products-food-instant",
+    "name": "진라면 매운맛",
+    "slug": "진라면-매운맛",
     "n": 2,
     "of": 3
    },
@@ -79,6 +96,7 @@
     "cat": "수납 및 정리용품",
     "key": "products-home-storage",
     "name": "오늘의집",
+    "slug": "오늘의집",
     "n": 2,
     "of": 3
    },
@@ -86,6 +104,7 @@
     "cat": "홈 데코 및 인테리어 소품",
     "key": "products-home-decor",
     "name": "양키캔들",
+    "slug": "양키캔들",
     "n": 2,
     "of": 3
    },
@@ -93,10 +112,13 @@
     "cat": "캠핑 및 등산 장비",
     "key": "products-sports-camping",
     "name": "Arc'teryx",
+    "slug": "arc-teryx-2",
     "n": 2,
     "of": 4
    }
   ],
+  "beat": 50,
+  "seeds": 57,
   "top": [
    {
     "seed": "쿠쿠",
@@ -232,6 +254,17 @@
  ],
  "seeds": [
   {
+   "find": {
+    "kind": "beat",
+    "date": "나이키",
+    "vs": {
+     "slug": "노스페이스",
+     "name": "노스페이스",
+     "rank": 1,
+     "field": "아우터 및 재킷",
+     "answers": 31
+    }
+   },
    "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
    "slug": "유니클로",
    "name": "유니클로",
@@ -273,42 +306,48 @@
      "slug": "무신사-스탠다드",
      "name": "무신사 스탠다드",
      "rank": 2,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 161
     },
     {
      "id": "fc2e295e-5ce9-421d-9bf6-638e4f91331a",
      "slug": "spao",
      "name": "SPAO",
      "rank": 4,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 103
     },
     {
      "id": "f5d20328-9715-4f4c-9dd1-260276a7652e",
      "slug": "탑텐",
      "name": "탑텐",
      "rank": 6,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 76
     },
     {
      "id": "f42ed6a2-74fd-4ef7-9bfd-3079285b7659",
      "slug": "cos",
      "name": "COS",
      "rank": 5,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 56
     },
     {
      "id": "493f8332-ae77-4514-b123-d1614470e882",
      "slug": "자라",
      "name": "자라",
      "rank": 8,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 51
     },
     {
      "id": "80d94908-0021-4d88-ac88-62e6d993c7bb",
      "slug": "리바이스",
      "name": "리바이스",
      "rank": 1,
-     "field": "청바지 및 데님"
+     "field": "청바지 및 데님",
+     "answers": 42
     }
    ],
    "dates": [
@@ -525,6 +564,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "디스이즈네버댓",
+    "vs": {
+     "slug": "닥스",
+     "name": "닥스",
+     "rank": 1,
+     "field": "패션 잡화",
+     "answers": 6
+    }
+   },
    "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
    "slug": "무신사-스탠다드",
    "name": "무신사 스탠다드",
@@ -566,42 +616,48 @@
      "slug": "유니클로",
      "name": "유니클로",
      "rank": 1,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 161
     },
     {
      "id": "fc2e295e-5ce9-421d-9bf6-638e4f91331a",
      "slug": "spao",
      "name": "SPAO",
      "rank": 4,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 86
     },
     {
      "id": "f5d20328-9715-4f4c-9dd1-260276a7652e",
      "slug": "탑텐",
      "name": "탑텐",
      "rank": 6,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 62
     },
     {
      "id": "f42ed6a2-74fd-4ef7-9bfd-3079285b7659",
      "slug": "cos",
      "name": "COS",
      "rank": 5,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 37
     },
     {
      "id": "80d94908-0021-4d88-ac88-62e6d993c7bb",
      "slug": "리바이스",
      "name": "리바이스",
      "rank": 1,
-     "field": "청바지 및 데님"
+     "field": "청바지 및 데님",
+     "answers": 34
     },
     {
      "id": "62e88826-34c9-4cce-a556-453b812e3d70",
      "slug": "노스페이스",
      "name": "노스페이스",
      "rank": 1,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 33
     }
    ],
    "dates": [
@@ -836,6 +892,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "유니클로",
+    "vs": {
+     "slug": "젝시믹스",
+     "name": "젝시믹스",
+     "rank": 1,
+     "field": "애슬레저 및 운동복",
+     "answers": 30
+    }
+   },
    "id": "b0fa8886-f08b-40b4-b2f4-efe46d98989a",
    "slug": "나이키",
    "name": "나이키",
@@ -867,42 +934,48 @@
      "slug": "아디다스",
      "name": "아디다스",
      "rank": 1,
-     "field": "구기 및 팀 스포츠 장비"
+     "field": "구기 및 팀 스포츠 장비",
+     "answers": 121
     },
     {
      "id": "8c22b204-e764-4520-bca4-af2ec77b58e4",
      "slug": "언더-아머-under-armour",
      "name": "언더 아머 (Under Armour)",
      "rank": 9,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 44
     },
     {
      "id": "d2d482aa-ca63-49a9-ae55-2c9b9939b81d",
      "slug": "폴로-랄프-로렌",
      "name": "폴로 랄프 로렌",
      "rank": 3,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 32
     },
     {
      "id": "7d46c671-6795-4841-8662-08b3f94d0e54",
      "slug": "decathlon",
      "name": "Decathlon",
      "rank": 5,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 31
     },
     {
      "id": "b8a25985-4554-466e-b9e3-7a2b5af31417",
      "slug": "젝시믹스",
      "name": "젝시믹스",
      "rank": 1,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 30
     },
     {
      "id": "3b482d82-f932-4c26-9c39-614a24c97813",
      "slug": "안다르",
      "name": "안다르",
      "rank": 2,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 28
     }
    ],
    "dates": [
@@ -1124,6 +1197,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "asics-2",
+    "vs": {
+     "slug": "hoka-bondi",
+     "name": "HOKA Bondi",
+     "rank": 5,
+     "field": "신발 및 스니커즈",
+     "answers": 7
+    }
+   },
    "id": "4f019b9c-4ea9-4384-8a46-fe8e88e5a851",
    "slug": "뉴발란스",
    "name": "뉴발란스",
@@ -1145,21 +1229,24 @@
      "slug": "hoka-2",
      "name": "Hoka",
      "rank": 6,
-     "field": "신발 및 스니커즈"
+     "field": "신발 및 스니커즈",
+     "answers": 13
     },
     {
      "id": "c4238181-f6d7-4ca4-bfed-318ae705e3c1",
      "slug": "hoka-bondi",
      "name": "HOKA Bondi",
      "rank": 5,
-     "field": "신발 및 스니커즈"
+     "field": "신발 및 스니커즈",
+     "answers": 7
     },
     {
      "id": "a2fefe46-9c73-4fc1-a10c-755b8ee6cbfd",
      "slug": "호카-본디-9",
      "name": "호카 본디 9",
      "rank": 2,
-     "field": "신발 및 스니커즈"
+     "field": "신발 및 스니커즈",
+     "answers": 2
     }
    ],
    "dates": [
@@ -1241,6 +1328,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "columbia",
+    "vs": {
+     "slug": "무신사-스탠다드",
+     "name": "무신사 스탠다드",
+     "rank": 4,
+     "field": "아우터 및 재킷",
+     "answers": 33
+    }
+   },
    "id": "62e88826-34c9-4cce-a556-453b812e3d70",
    "slug": "노스페이스",
    "name": "노스페이스",
@@ -1267,42 +1365,48 @@
      "slug": "arc-teryx-2",
      "name": "Arc'teryx",
      "rank": 2,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 81
     },
     {
      "id": "02811554-7ea9-43fc-bbcb-1f004a0ef2f1",
      "slug": "patagonia-2",
      "name": "Patagonia",
      "rank": 3,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 72
     },
     {
      "id": "a3ce8618-ed26-4931-a653-89d84eb9b3b3",
      "slug": "코오롱스포츠",
      "name": "코오롱스포츠",
      "rank": 6,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 56
     },
     {
      "id": "a53a03e6-3631-4839-8d4c-bc9c7ad25b48",
      "slug": "k2",
      "name": "K2",
      "rank": 7,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 45
     },
     {
      "id": "7b0a70fb-6ad7-4f1a-a420-72ab8123eaf9",
      "slug": "블랙야크",
      "name": "블랙야크",
      "rank": 10,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 42
     },
     {
      "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
      "slug": "무신사-스탠다드",
      "name": "무신사 스탠다드",
      "rank": 4,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 33
     }
    ],
    "dates": [
@@ -1537,6 +1641,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "커버낫",
+    "vs": {
+     "slug": "셀린느",
+     "name": "셀린느",
+     "rank": 1,
+     "field": "핸드백 및 지갑",
+     "answers": 5
+    }
+   },
    "id": "d738b5f2-ccdb-42b0-b45d-1853493729e0",
    "slug": "마뗑킴",
    "name": "마뗑킴",
@@ -1558,42 +1673,48 @@
      "slug": "노스페이스",
      "name": "노스페이스",
      "rank": 6,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 10
     },
     {
      "id": "895cc728-ecbd-45ac-a076-98430709c445",
      "slug": "셀린느",
      "name": "셀린느",
      "rank": 1,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 5
     },
     {
      "id": "24d1ef7f-74eb-4099-85e3-85df4860385a",
      "slug": "잔스포츠",
      "name": "잔스포츠",
      "rank": 7,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 5
     },
     {
      "id": "0e0439bb-adea-4d93-a6d4-e86648053919",
      "slug": "생로랑",
      "name": "생로랑",
      "rank": 5,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 4
     },
     {
      "id": "e069cf0d-2d33-4529-af99-d8326e9720d9",
      "slug": "chanel-2",
      "name": "Chanel",
      "rank": 8,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 4
     },
     {
      "id": "7ac74ba0-7ced-4d3e-a2c5-af9974ac71d0",
      "slug": "루이-비통",
      "name": "루이 비통",
      "rank": 2,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 4
     }
    ],
    "dates": [
@@ -1815,6 +1936,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "mediheal",
+    "vs": {
+     "slug": "우르오스",
+     "name": "우르오스",
+     "rank": 1,
+     "field": "남성 화장품",
+     "answers": 14
+    }
+   },
    "id": "3449edf0-552b-497a-9d43-655b228961d1",
    "slug": "라운드랩",
    "name": "라운드랩",
@@ -1841,42 +1973,48 @@
      "slug": "토리든",
      "name": "토리든",
      "rank": 2,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 57
     },
     {
      "id": "148a7750-abed-4420-bd32-954e25df5e2e",
      "slug": "aestura-2",
      "name": "Aestura",
      "rank": 1,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 47
     },
     {
      "id": "13418e0c-347b-4a5e-8f34-f07ad8d9e95a",
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 36
     },
     {
      "id": "848366a5-346c-448d-b526-9c8a3a6992e3",
      "slug": "아누아",
      "name": "아누아",
      "rank": 8,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 33
     },
     {
      "id": "fa8a8f61-ea48-458d-883b-1857cb7b6d79",
      "slug": "우르오스",
      "name": "우르오스",
      "rank": 1,
-     "field": "남성 화장품"
+     "field": "남성 화장품",
+     "answers": 14
     },
     {
      "id": "ad0e54fb-0349-4edd-9d27-6c382394b2fb",
      "slug": "la-roche-posay-2",
      "name": "La Roche-Posay",
      "rank": 9,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 12
     }
    ],
    "dates": [
@@ -2111,6 +2249,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "mediheal",
+    "vs": {
+     "slug": "설화수",
+     "name": "설화수",
+     "rank": 5,
+     "field": "스킨케어",
+     "answers": 8
+    }
+   },
    "id": "f08974e4-ede2-4afa-aae5-dd077554c5d6",
    "slug": "토리든",
    "name": "토리든",
@@ -2132,42 +2281,48 @@
      "slug": "라운드랩",
      "name": "라운드랩",
      "rank": 3,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 57
     },
     {
      "id": "148a7750-abed-4420-bd32-954e25df5e2e",
      "slug": "aestura-2",
      "name": "Aestura",
      "rank": 1,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 50
     },
     {
      "id": "848366a5-346c-448d-b526-9c8a3a6992e3",
      "slug": "아누아",
      "name": "아누아",
      "rank": 8,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 34
     },
     {
      "id": "13418e0c-347b-4a5e-8f34-f07ad8d9e95a",
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 33
     },
     {
      "id": "ad0e54fb-0349-4edd-9d27-6c382394b2fb",
      "slug": "la-roche-posay-2",
      "name": "La Roche-Posay",
      "rank": 9,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 14
     },
     {
      "id": "db04674e-efeb-404d-b650-9932ddaf7da9",
      "slug": "설화수",
      "name": "설화수",
      "rank": 5,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 8
     }
    ],
    "dates": [
@@ -2402,6 +2557,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "mediheal",
+    "vs": {
+     "slug": "dr-g",
+     "name": "Dr.G",
+     "rank": 4,
+     "field": "스킨케어",
+     "answers": 18
+    }
+   },
    "id": "848366a5-346c-448d-b526-9c8a3a6992e3",
    "slug": "아누아",
    "name": "아누아",
@@ -2423,42 +2589,48 @@
      "slug": "토리든",
      "name": "토리든",
      "rank": 2,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 34
     },
     {
      "id": "3449edf0-552b-497a-9d43-655b228961d1",
      "slug": "라운드랩",
      "name": "라운드랩",
      "rank": 3,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 33
     },
     {
      "id": "148a7750-abed-4420-bd32-954e25df5e2e",
      "slug": "aestura-2",
      "name": "Aestura",
      "rank": 1,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 32
     },
     {
      "id": "13418e0c-347b-4a5e-8f34-f07ad8d9e95a",
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 18
     },
     {
      "id": "ad0e54fb-0349-4edd-9d27-6c382394b2fb",
      "slug": "la-roche-posay-2",
      "name": "La Roche-Posay",
      "rank": 9,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 13
     },
     {
      "id": "db04674e-efeb-404d-b650-9932ddaf7da9",
      "slug": "설화수",
      "name": "설화수",
      "rank": 5,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 12
     }
    ],
    "dates": [
@@ -2693,6 +2865,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "the-history-of-whoo",
+    "vs": {
+     "slug": "aestura-2",
+     "name": "Aestura",
+     "rank": 1,
+     "field": "스킨케어",
+     "answers": 17
+    }
+   },
    "id": "db04674e-efeb-404d-b650-9932ddaf7da9",
    "slug": "설화수",
    "name": "설화수",
@@ -2714,42 +2897,48 @@
      "slug": "iope",
      "name": "IOPE",
      "rank": 6,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 38
     },
     {
      "id": "148a7750-abed-4420-bd32-954e25df5e2e",
      "slug": "aestura-2",
      "name": "Aestura",
      "rank": 1,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 17
     },
     {
      "id": "13418e0c-347b-4a5e-8f34-f07ad8d9e95a",
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 16
     },
     {
      "id": "848366a5-346c-448d-b526-9c8a3a6992e3",
      "slug": "아누아",
      "name": "아누아",
      "rank": 8,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 12
     },
     {
      "id": "3449edf0-552b-497a-9d43-655b228961d1",
      "slug": "라운드랩",
      "name": "라운드랩",
      "rank": 3,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 9
     },
     {
      "id": "f08974e4-ede2-4afa-aae5-dd077554c5d6",
      "slug": "토리든",
      "name": "토리든",
      "rank": 2,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 8
     }
    ],
    "dates": [
@@ -2984,6 +3173,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "mediheal",
+    "vs": {
+     "slug": "설화수",
+     "name": "설화수",
+     "rank": 5,
+     "field": "스킨케어",
+     "answers": 10
+    }
+   },
    "id": "a45fcc66-2569-4a1a-a536-f4ad8ae285a7",
    "slug": "이니스프리",
    "name": "이니스프리",
@@ -3005,42 +3205,48 @@
      "slug": "아누아",
      "name": "아누아",
      "rank": 8,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 18
     },
     {
      "id": "148a7750-abed-4420-bd32-954e25df5e2e",
      "slug": "aestura-2",
      "name": "Aestura",
      "rank": 1,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 17
     },
     {
      "id": "13418e0c-347b-4a5e-8f34-f07ad8d9e95a",
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 15
     },
     {
      "id": "3449edf0-552b-497a-9d43-655b228961d1",
      "slug": "라운드랩",
      "name": "라운드랩",
      "rank": 3,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 15
     },
     {
      "id": "f08974e4-ede2-4afa-aae5-dd077554c5d6",
      "slug": "토리든",
      "name": "토리든",
      "rank": 2,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 15
     },
     {
      "id": "ad0e54fb-0349-4edd-9d27-6c382394b2fb",
      "slug": "la-roche-posay-2",
      "name": "La Roche-Posay",
      "rank": 9,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 10
     }
    ],
    "dates": [
@@ -3275,6 +3481,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "로시땅",
+    "vs": {
+     "slug": "cetaphil-2",
+     "name": "Cetaphil",
+     "rank": 7,
+     "field": "배스 및 바디케어",
+     "answers": 8
+    }
+   },
    "id": "e3e5adee-e91c-4c4a-9222-f6863f2d945d",
    "slug": "이솝",
    "name": "이솝",
@@ -3296,21 +3513,24 @@
      "slug": "일리윤",
      "name": "일리윤",
      "rank": 2,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 10
     },
     {
      "id": "eeefc081-28f9-4ef5-a44c-7721ccbabdf2",
      "slug": "cetaphil-2",
      "name": "Cetaphil",
      "rank": 7,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 8
     },
     {
      "id": "0a64809d-fea8-4004-93c7-1a1fc2d76768",
      "slug": "더마비",
      "name": "더마비",
      "rank": 9,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 5
     }
    ],
    "dates": [
@@ -3545,6 +3765,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "양키캔들",
+    "vs": {
+     "slug": "조말론",
+     "name": "조말론",
+     "rank": 8,
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 17
+    }
+   },
    "id": "6dcc7a15-bf5e-4e08-b4f5-a0bb88107402",
    "slug": "딥티크",
    "name": "딥티크",
@@ -3566,21 +3797,24 @@
      "slug": "조말론",
      "name": "조말론",
      "rank": 8,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 17
     },
     {
      "id": "dba77e92-0ed8-4e82-b4af-75c52349091b",
      "slug": "ferm-living",
      "name": "Ferm Living",
      "rank": 6,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 1
     },
     {
      "id": "1e17d286-7966-4396-bd44-85cecaa1259a",
      "slug": "ilkwang-lighting",
      "name": "Ilkwang Lighting",
      "rank": 7,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 1
     }
    ],
    "dates": [
@@ -3789,6 +4023,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "양키캔들",
+    "vs": {
+     "slug": "딥티크",
+     "name": "딥티크",
+     "rank": 3,
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 17
+    }
+   },
    "id": "5dc75ba8-e9ae-497c-b493-8c54cb0fb2b9",
    "slug": "조말론",
    "name": "조말론",
@@ -3810,21 +4055,24 @@
      "slug": "딥티크",
      "name": "딥티크",
      "rank": 3,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 17
     },
     {
      "id": "1e17d286-7966-4396-bd44-85cecaa1259a",
      "slug": "ilkwang-lighting",
      "name": "Ilkwang Lighting",
      "rank": 7,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 2
     },
     {
      "id": "38f64fe0-82f7-44c9-b50c-577814b2cb1b",
      "slug": "헤이",
      "name": "헤이",
      "rank": 1,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 2
     }
    ],
    "dates": [
@@ -4033,6 +4281,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "nonfiction",
+    "vs": {
+     "slug": "이솝-레저렉션-아로마틱-핸드-밤",
+     "name": "이솝 레저렉션 아로마틱 핸드 밤",
+     "rank": 8,
+     "field": "배스 및 바디케어",
+     "answers": 5
+    }
+   },
    "id": "c078a080-f914-40ba-beee-53cca118ea5f",
    "slug": "탬버린즈",
    "name": "탬버린즈",
@@ -4054,21 +4313,24 @@
      "slug": "이솝-레저렉션-아로마틱-핸드-밤",
      "name": "이솝 레저렉션 아로마틱 핸드 밤",
      "rank": 8,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 5
     },
     {
      "id": "0a64809d-fea8-4004-93c7-1a1fc2d76768",
      "slug": "더마비",
      "name": "더마비",
      "rank": 9,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 1
     },
     {
      "id": "e622954e-ef87-46c8-98f0-081b6dca0f70",
      "slug": "일리윤",
      "name": "일리윤",
      "rank": 2,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 1
     }
    ],
    "dates": [
@@ -4163,6 +4425,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "꼬깔콘",
+    "vs": {
+     "slug": "빈츠",
+     "name": "빈츠",
+     "rank": 1,
+     "field": "스낵 및 과자",
+     "answers": 3
+    }
+   },
    "id": "108f28ed-859f-49e7-a5e8-83dc79cb96db",
    "slug": "포카칩",
    "name": "포카칩",
@@ -4184,42 +4457,48 @@
      "slug": "새우깡",
      "name": "새우깡",
      "rank": 2,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 8
     },
     {
      "id": "2ac37776-be31-4919-aa2d-7e3e24fc78b2",
      "slug": "빈츠",
      "name": "빈츠",
      "rank": 1,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 3
     },
     {
      "id": "21d62bc7-85f8-4f28-a685-a35fdbbc23be",
      "slug": "오징어땅콩",
      "name": "오징어땅콩",
      "rank": 10,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 3
     },
     {
      "id": "809b9346-7116-4258-b057-bf80665b2897",
      "slug": "orion-pocachip-original",
      "name": "Orion Pocachip Original",
      "rank": 4,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 2
     },
     {
      "id": "2ebfa288-ea06-4640-95c1-22bd0b4cb837",
      "slug": "허니버터칩",
      "name": "허니버터칩",
      "rank": 7,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 2
     },
     {
      "id": "8ce10468-1c9b-45f4-9b33-5307f26c48cc",
      "slug": "초코하임",
      "name": "초코하임",
      "rank": 6,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 1
     }
    ],
    "dates": [
@@ -4449,6 +4728,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "먹태깡",
+    "vs": {
+     "slug": "빈츠",
+     "name": "빈츠",
+     "rank": 1,
+     "field": "스낵 및 과자",
+     "answers": 4
+    }
+   },
    "id": "b2544c49-4515-498d-b358-749a41aed5ff",
    "slug": "새우깡",
    "name": "새우깡",
@@ -4470,42 +4760,48 @@
      "slug": "오징어땅콩",
      "name": "오징어땅콩",
      "rank": 10,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 11
     },
     {
      "id": "108f28ed-859f-49e7-a5e8-83dc79cb96db",
      "slug": "포카칩",
      "name": "포카칩",
      "rank": 3,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 8
     },
     {
      "id": "2ebfa288-ea06-4640-95c1-22bd0b4cb837",
      "slug": "허니버터칩",
      "name": "허니버터칩",
      "rank": 7,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 6
     },
     {
      "id": "2ac37776-be31-4919-aa2d-7e3e24fc78b2",
      "slug": "빈츠",
      "name": "빈츠",
      "rank": 1,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 4
     },
     {
      "id": "809b9346-7116-4258-b057-bf80665b2897",
      "slug": "orion-pocachip-original",
      "name": "Orion Pocachip Original",
      "rank": 4,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 4
     },
     {
      "id": "8ce10468-1c9b-45f4-9b33-5307f26c48cc",
      "slug": "초코하임",
      "name": "초코하임",
      "rank": 6,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 2
     }
    ],
    "dates": [
@@ -4727,6 +5023,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "진라면-매운맛",
+    "vs": {
+     "slug": "팔도-틈새라면-빨계떡",
+     "name": "팔도 틈새라면 빨계떡",
+     "rank": 8,
+     "field": "라면 및 간편식",
+     "answers": 6
+    }
+   },
    "id": "2513eb23-c109-4abb-b959-1a336b721d1c",
    "slug": "농심-신라면",
    "name": "농심 신라면",
@@ -4748,42 +5055,48 @@
      "slug": "불닭볶음면",
      "name": "불닭볶음면",
      "rank": 2,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 30
     },
     {
      "id": "b6a01197-a567-4315-8679-bc81aec7f5c9",
      "slug": "짜파게티",
      "name": "짜파게티",
      "rank": 10,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 20
     },
     {
      "id": "5302a7cb-7f3e-491b-ab8d-3a890cbc2adf",
      "slug": "팔도-틈새라면-빨계떡",
      "name": "팔도 틈새라면 빨계떡",
      "rank": 8,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 6
     },
     {
      "id": "c3fad8e1-0f46-46f3-b20e-f41173c7c243",
      "slug": "cj제일제당",
      "name": "CJ제일제당",
      "rank": 6,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 2
     },
     {
      "id": "d1de9c49-c6d0-46ef-9a55-003bc66c473f",
      "slug": "햇반",
      "name": "햇반",
      "rank": 4,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 2
     },
     {
      "id": "3c641b27-5918-4f6a-8fee-54f319c906d6",
      "slug": "gs25",
      "name": "GS25",
      "rank": 7,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 1
     }
    ],
    "dates": [
@@ -4995,6 +5308,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "투썸",
+    "vs": {
+     "slug": "모모스커피",
+     "name": "모모스커피",
+     "rank": 2,
+     "field": "커피",
+     "answers": 10
+    }
+   },
    "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
    "slug": "스타벅스",
    "name": "스타벅스",
@@ -5016,42 +5340,48 @@
      "slug": "컴포즈커피",
      "name": "컴포즈커피",
      "rank": 7,
-     "field": "커피"
+     "field": "커피",
+     "answers": 39
     },
     {
      "id": "b557293f-367b-434c-88a3-cf06f963bd3d",
      "slug": "메가커피",
      "name": "메가커피",
      "rank": 6,
-     "field": "커피"
+     "field": "커피",
+     "answers": 30
     },
     {
      "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
      "slug": "블루보틀",
      "name": "블루보틀",
      "rank": 5,
-     "field": "커피"
+     "field": "커피",
+     "answers": 18
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 15
     },
     {
      "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 14
     },
     {
      "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
      "slug": "모모스커피",
      "name": "모모스커피",
      "rank": 2,
-     "field": "커피"
+     "field": "커피",
+     "answers": 10
     }
    ],
    "dates": [
@@ -5286,6 +5616,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "빽다방",
+    "vs": {
+     "slug": "테라로사",
+     "name": "테라로사",
+     "rank": 4,
+     "field": "커피",
+     "answers": 8
+    }
+   },
    "id": "8c70ec1f-7452-4020-bce1-5a6d659dd5f2",
    "slug": "투썸",
    "name": "투썸",
@@ -5307,42 +5648,48 @@
      "slug": "컴포즈커피",
      "name": "컴포즈커피",
      "rank": 7,
-     "field": "커피"
+     "field": "커피",
+     "answers": 50
     },
     {
      "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
      "slug": "스타벅스",
      "name": "스타벅스",
      "rank": 1,
-     "field": "커피"
+     "field": "커피",
+     "answers": 46
     },
     {
      "id": "b557293f-367b-434c-88a3-cf06f963bd3d",
      "slug": "메가커피",
      "name": "메가커피",
      "rank": 6,
-     "field": "커피"
+     "field": "커피",
+     "answers": 31
     },
     {
      "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
      "slug": "블루보틀",
      "name": "블루보틀",
      "rank": 5,
-     "field": "커피"
+     "field": "커피",
+     "answers": 14
     },
     {
      "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 8
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 5
     }
    ],
    "dates": [
@@ -5536,6 +5883,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "빽다방",
+    "vs": {
+     "slug": "스타벅스",
+     "name": "스타벅스",
+     "rank": 1,
+     "field": "커피",
+     "answers": 30
+    }
+   },
    "id": "b557293f-367b-434c-88a3-cf06f963bd3d",
    "slug": "메가커피",
    "name": "메가커피",
@@ -5557,42 +5915,48 @@
      "slug": "컴포즈커피",
      "name": "컴포즈커피",
      "rank": 7,
-     "field": "커피"
+     "field": "커피",
+     "answers": 68
     },
     {
      "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
      "slug": "스타벅스",
      "name": "스타벅스",
      "rank": 1,
-     "field": "커피"
+     "field": "커피",
+     "answers": 30
     },
     {
      "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
      "slug": "블루보틀",
      "name": "블루보틀",
      "rank": 5,
-     "field": "커피"
+     "field": "커피",
+     "answers": 12
     },
     {
      "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 6
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 5
     },
     {
      "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
      "slug": "모모스커피",
      "name": "모모스커피",
      "rank": 2,
-     "field": "커피"
+     "field": "커피",
+     "answers": 2
     }
    ],
    "dates": [
@@ -5814,6 +6178,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "폴바셋",
+    "vs": {
+     "slug": "스타벅스",
+     "name": "스타벅스",
+     "rank": 1,
+     "field": "커피",
+     "answers": 18
+    }
+   },
    "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
    "slug": "블루보틀",
    "name": "블루보틀",
@@ -5835,42 +6210,48 @@
      "slug": "스타벅스",
      "name": "스타벅스",
      "rank": 1,
-     "field": "커피"
+     "field": "커피",
+     "answers": 18
     },
     {
      "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 16
     },
     {
      "id": "2c441e63-29f9-4098-ad0e-30a228c02e07",
      "slug": "컴포즈커피",
      "name": "컴포즈커피",
      "rank": 7,
-     "field": "커피"
+     "field": "커피",
+     "answers": 13
     },
     {
      "id": "b557293f-367b-434c-88a3-cf06f963bd3d",
      "slug": "메가커피",
      "name": "메가커피",
      "rank": 6,
-     "field": "커피"
+     "field": "커피",
+     "answers": 12
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 7
     },
     {
      "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
      "slug": "모모스커피",
      "name": "모모스커피",
      "rank": 2,
-     "field": "커피"
+     "field": "커피",
+     "answers": 6
     }
    ],
    "dates": [
@@ -6105,6 +6486,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "arc-teryx-2",
+    "vs": {
+     "slug": "네이처하이크",
+     "name": "네이처하이크",
+     "rank": 2,
+     "field": "캠핑 및 등산 장비",
+     "answers": 12
+    }
+   },
    "id": "3333db0a-556f-4746-a72f-3059f4730310",
    "slug": "헬리녹스",
    "name": "헬리녹스",
@@ -6126,42 +6518,48 @@
      "slug": "스노우피크",
      "name": "스노우피크",
      "rank": 3,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 21
     },
     {
      "id": "7b0c90db-6b64-4340-838b-d99ee85eaad0",
      "slug": "코베아",
      "name": "코베아",
      "rank": 1,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 19
     },
     {
      "id": "0516ee37-c20e-4e54-a96f-5f7dafd57c80",
      "slug": "msr-2",
      "name": "MSR",
      "rank": 4,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 16
     },
     {
      "id": "eab8800a-596b-4fcb-9fb9-d0aba4f18f64",
      "slug": "네이처하이크",
      "name": "네이처하이크",
      "rank": 2,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 12
     },
     {
      "id": "8dee4be4-fb4e-4819-ae3c-d1fde4374047",
      "slug": "osprey-2",
      "name": "Osprey",
      "rank": 10,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 11
     },
     {
      "id": "da20cfb1-551c-45da-a4d6-7e1af53e975e",
      "slug": "스노우라인",
      "name": "스노우라인",
      "rank": 5,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 7
     }
    ],
    "dates": [
@@ -6396,6 +6794,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "arc-teryx-2",
+    "vs": {
+     "slug": "스노우라인",
+     "name": "스노우라인",
+     "rank": 5,
+     "field": "캠핑 및 등산 장비",
+     "answers": 14
+    }
+   },
    "id": "c871dbee-7600-419e-ab8c-2b557b9c1def",
    "slug": "스노우피크",
    "name": "스노우피크",
@@ -6417,42 +6826,48 @@
      "slug": "코베아",
      "name": "코베아",
      "rank": 1,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 37
     },
     {
      "id": "eab8800a-596b-4fcb-9fb9-d0aba4f18f64",
      "slug": "네이처하이크",
      "name": "네이처하이크",
      "rank": 2,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 23
     },
     {
      "id": "0516ee37-c20e-4e54-a96f-5f7dafd57c80",
      "slug": "msr-2",
      "name": "MSR",
      "rank": 4,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 22
     },
     {
      "id": "3333db0a-556f-4746-a72f-3059f4730310",
      "slug": "헬리녹스",
      "name": "헬리녹스",
      "rank": 8,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 21
     },
     {
      "id": "ca97488b-0920-4c67-943e-cc259562ba0b",
      "slug": "hilleberg-2",
      "name": "Hilleberg",
      "rank": 7,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 15
     },
     {
      "id": "da20cfb1-551c-45da-a4d6-7e1af53e975e",
      "slug": "스노우라인",
      "name": "스노우라인",
      "rank": 5,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 14
     }
    ],
    "dates": [
@@ -6687,6 +7102,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "콜맨",
+    "vs": {
+     "slug": "네이처하이크",
+     "name": "네이처하이크",
+     "rank": 2,
+     "field": "캠핑 및 등산 장비",
+     "answers": 43
+    }
+   },
    "id": "7b0c90db-6b64-4340-838b-d99ee85eaad0",
    "slug": "코베아",
    "name": "코베아",
@@ -6708,42 +7134,48 @@
      "slug": "네이처하이크",
      "name": "네이처하이크",
      "rank": 2,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 43
     },
     {
      "id": "c871dbee-7600-419e-ab8c-2b557b9c1def",
      "slug": "스노우피크",
      "name": "스노우피크",
      "rank": 3,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 37
     },
     {
      "id": "da20cfb1-551c-45da-a4d6-7e1af53e975e",
      "slug": "스노우라인",
      "name": "스노우라인",
      "rank": 5,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 29
     },
     {
      "id": "9aae24e6-9c5d-487e-bf97-edd879963add",
      "slug": "카즈미",
      "name": "카즈미",
      "rank": 6,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 25
     },
     {
      "id": "0516ee37-c20e-4e54-a96f-5f7dafd57c80",
      "slug": "msr-2",
      "name": "MSR",
      "rank": 4,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 20
     },
     {
      "id": "3333db0a-556f-4746-a72f-3059f4730310",
      "slug": "헬리녹스",
      "name": "헬리녹스",
      "rank": 8,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 19
     }
    ],
    "dates": [
@@ -6978,6 +7410,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "마켓비",
+    "vs": {
+     "slug": "goodnotes-2",
+     "name": "GoodNotes",
+     "rank": 2,
+     "field": "노트 및 다이어리",
+     "answers": 3
+    }
+   },
    "id": "fed61b4f-55cd-40ac-a7ba-a833d9764680",
    "slug": "무인양품",
    "name": "무인양품",
@@ -7009,42 +7452,48 @@
      "slug": "이케아",
      "name": "이케아",
      "rank": 1,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 47
     },
     {
      "id": "482b4141-201f-4304-850e-e4f6bdf3ae72",
      "slug": "다이소",
      "name": "다이소",
      "rank": 2,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 32
     },
     {
      "id": "38f64fe0-82f7-44c9-b50c-577814b2cb1b",
      "slug": "헤이",
      "name": "헤이",
      "rank": 1,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 14
     },
     {
      "id": "223ada39-58fe-44bd-93a1-41eab7e80f93",
      "slug": "oimoo",
      "name": "Oimoo",
      "rank": 9,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 8
     },
     {
      "id": "4a0b4dab-fa89-4f4b-a54c-f0cd5d6a2ebd",
      "slug": "아이리스",
      "name": "아이리스",
      "rank": 4,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 8
     },
     {
      "id": "858b9120-0264-40fa-b940-da33dfc70d7b",
      "slug": "코멧-홈",
      "name": "코멧 홈",
      "rank": 6,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 5
     }
    ],
    "dates": [
@@ -7240,6 +7689,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "오늘의집",
+    "vs": {
+     "slug": "헤이",
+     "name": "헤이",
+     "rank": 1,
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 24
+    }
+   },
    "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
    "slug": "이케아",
    "name": "이케아",
@@ -7286,42 +7746,48 @@
      "slug": "한샘",
      "name": "한샘",
      "rank": 1,
-     "field": "가구"
+     "field": "가구",
+     "answers": 86
     },
     {
      "id": "660ef683-25f3-496d-97d2-69edddb6b851",
      "slug": "일룸",
      "name": "일룸",
      "rank": 4,
-     "field": "가구"
+     "field": "가구",
+     "answers": 54
     },
     {
      "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
      "slug": "마켓비",
      "name": "마켓비",
      "rank": 5,
-     "field": "가구"
+     "field": "가구",
+     "answers": 53
     },
     {
      "id": "b91d8f53-4cdd-430f-8727-311d032c1a78",
      "slug": "리바트",
      "name": "리바트",
      "rank": 3,
-     "field": "가구"
+     "field": "가구",
+     "answers": 53
     },
     {
      "id": "fed61b4f-55cd-40ac-a7ba-a833d9764680",
      "slug": "무인양품",
      "name": "무인양품",
      "rank": 3,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 47
     },
     {
      "id": "482b4141-201f-4304-850e-e4f6bdf3ae72",
      "slug": "다이소",
      "name": "다이소",
      "rank": 2,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 45
     }
    ],
    "dates": [
@@ -7538,6 +8004,7 @@
    "isNew": false
   },
   {
+   "find": null,
    "id": "0d39f8cb-608e-4e96-ab5b-e7bf857edc70",
    "slug": "락포트-rockport",
    "name": "락포트 (Rockport)",
@@ -7559,14 +8026,16 @@
      "slug": "hoka-2",
      "name": "Hoka",
      "rank": 6,
-     "field": "신발 및 스니커즈"
+     "field": "신발 및 스니커즈",
+     "answers": 1
     },
     {
      "id": "c4238181-f6d7-4ca4-bfed-318ae705e3c1",
      "slug": "hoka-bondi",
      "name": "HOKA Bondi",
      "rank": 5,
-     "field": "신발 및 스니커즈"
+     "field": "신발 및 스니커즈",
+     "answers": 1
     }
    ],
    "dates": [
@@ -7697,6 +8166,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "뮬라웨어",
+    "vs": {
+     "slug": "언더-아머-under-armour",
+     "name": "언더 아머 (Under Armour)",
+     "rank": 9,
+     "field": "애슬레저 및 운동복",
+     "answers": 15
+    }
+   },
    "id": "b8a25985-4554-466e-b9e3-7a2b5af31417",
    "slug": "젝시믹스",
    "name": "젝시믹스",
@@ -7718,42 +8198,48 @@
      "slug": "안다르",
      "name": "안다르",
      "rank": 2,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 89
     },
     {
      "id": "8256dd54-1ba7-4dbd-bc43-7a5ea9f4bf6c",
      "slug": "룰루레몬",
      "name": "룰루레몬",
      "rank": 3,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 50
     },
     {
      "id": "7d46c671-6795-4841-8662-08b3f94d0e54",
      "slug": "decathlon",
      "name": "Decathlon",
      "rank": 5,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 34
     },
     {
      "id": "9dcd657c-4909-4847-8ddc-d68940ad59c2",
      "slug": "알로-요가-alo-yoga",
      "name": "알로 요가 (Alo Yoga)",
      "rank": 7,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 31
     },
     {
      "id": "b0fa8886-f08b-40b4-b2f4-efe46d98989a",
      "slug": "나이키",
      "name": "나이키",
      "rank": 4,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 30
     },
     {
      "id": "f9c031d6-7964-4a13-a576-34a5c1cf63e8",
      "slug": "아디다스",
      "name": "아디다스",
      "rank": 6,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 29
     }
    ],
    "dates": [
@@ -7975,6 +8461,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "dior",
+    "vs": {
+     "slug": "oakley-2",
+     "name": "Oakley",
+     "rank": 1,
+     "field": "선글라스 및 안경",
+     "answers": 16
+    }
+   },
    "id": "895cc728-ecbd-45ac-a076-98430709c445",
    "slug": "셀린느",
    "name": "셀린느",
@@ -8001,42 +8498,48 @@
      "slug": "프라다",
      "name": "프라다",
      "rank": 3,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 51
     },
     {
      "id": "7b877a53-ab9e-4c0f-b391-40e6b27debb8",
      "slug": "gucci-2",
      "name": "Gucci",
      "rank": 6,
-     "field": "선글라스 및 안경"
+     "field": "선글라스 및 안경",
+     "answers": 42
     },
     {
      "id": "e069cf0d-2d33-4529-af99-d8326e9720d9",
      "slug": "chanel-2",
      "name": "Chanel",
      "rank": 8,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 37
     },
     {
      "id": "7ac74ba0-7ced-4d3e-a2c5-af9974ac71d0",
      "slug": "루이-비통",
      "name": "루이 비통",
      "rank": 2,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 35
     },
     {
      "id": "0e0439bb-adea-4d93-a6d4-e86648053919",
      "slug": "생로랑",
      "name": "생로랑",
      "rank": 5,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 33
     },
     {
      "id": "dee97821-6883-4816-b48a-229b913ad4c4",
      "slug": "ray-ban-2",
      "name": "Ray-Ban",
      "rank": 2,
-     "field": "선글라스 및 안경"
+     "field": "선글라스 및 안경",
+     "answers": 21
     }
    ],
    "dates": [
@@ -8245,6 +8748,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "일리윤",
+    "vs": {
+     "slug": "설화수",
+     "name": "설화수",
+     "rank": 5,
+     "field": "스킨케어",
+     "answers": 17
+    }
+   },
    "id": "148a7750-abed-4420-bd32-954e25df5e2e",
    "slug": "aestura-2",
    "name": "Aestura",
@@ -8271,42 +8785,48 @@
      "slug": "dr-g",
      "name": "Dr.G",
      "rank": 4,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 54
     },
     {
      "id": "f08974e4-ede2-4afa-aae5-dd077554c5d6",
      "slug": "토리든",
      "name": "토리든",
      "rank": 2,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 50
     },
     {
      "id": "3449edf0-552b-497a-9d43-655b228961d1",
      "slug": "라운드랩",
      "name": "라운드랩",
      "rank": 3,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 47
     },
     {
      "id": "ad0e54fb-0349-4edd-9d27-6c382394b2fb",
      "slug": "la-roche-posay-2",
      "name": "La Roche-Posay",
      "rank": 6,
-     "field": "더마 및 트러블 케어"
+     "field": "더마 및 트러블 케어",
+     "answers": 36
     },
     {
      "id": "848366a5-346c-448d-b526-9c8a3a6992e3",
      "slug": "아누아",
      "name": "아누아",
      "rank": 8,
-     "field": "스킨케어"
+     "field": "스킨케어",
+     "answers": 32
     },
     {
      "id": "4d737846-f309-4796-a475-289c2c24cb7e",
      "slug": "피지오겔",
      "name": "피지오겔",
      "rank": 8,
-     "field": "더마 및 트러블 케어"
+     "field": "더마 및 트러블 케어",
+     "answers": 23
     }
    ],
    "dates": [
@@ -8541,6 +9061,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "wakemake",
+    "vs": {
+     "slug": "the-saem",
+     "name": "The Saem",
+     "rank": 5,
+     "field": "메이크업",
+     "answers": 15
+    }
+   },
    "id": "55d36026-8034-4100-943f-785c1bec62b5",
    "slug": "romand",
    "name": "Romand",
@@ -8567,42 +9098,48 @@
      "slug": "클리오",
      "name": "클리오",
      "rank": 2,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 50
     },
     {
      "id": "9dbbee1b-c20c-464b-9a5a-3f3377adbd7e",
      "slug": "페리페라",
      "name": "페리페라",
      "rank": 3,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 42
     },
     {
      "id": "3152e636-d0d6-4017-ab42-f1d8ff6b560e",
      "slug": "에뛰드하우스",
      "name": "에뛰드하우스",
      "rank": 4,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 29
     },
     {
      "id": "c3fe85ad-38d5-44ca-a1cb-ef4812c96ace",
      "slug": "맥",
      "name": "맥",
      "rank": 2,
-     "field": "립 메이크업"
+     "field": "립 메이크업",
+     "answers": 25
     },
     {
      "id": "44c66546-7e83-46cf-ba86-d7aa9fd04ca0",
      "slug": "3ce",
      "name": "3CE",
      "rank": 6,
-     "field": "립 메이크업"
+     "field": "립 메이크업",
+     "answers": 24
     },
     {
      "id": "53cc7def-9fcc-49f0-bd05-bb37c7c92cd4",
      "slug": "hera",
      "name": "헤라",
      "rank": 8,
-     "field": "립 메이크업"
+     "field": "립 메이크업",
+     "answers": 17
     }
    ],
    "dates": [
@@ -8811,6 +9348,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "마가렛트",
+    "vs": {
+     "slug": "새우깡",
+     "name": "새우깡",
+     "rank": 2,
+     "field": "스낵 및 과자",
+     "answers": 4
+    }
+   },
    "id": "2ac37776-be31-4919-aa2d-7e3e24fc78b2",
    "slug": "빈츠",
    "name": "빈츠",
@@ -8832,42 +9380,48 @@
      "slug": "쿠크다스",
      "name": "쿠크다스",
      "rank": 8,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 15
     },
     {
      "id": "8ce10468-1c9b-45f4-9b33-5307f26c48cc",
      "slug": "초코하임",
      "name": "초코하임",
      "rank": 6,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 14
     },
     {
      "id": "2ebfa288-ea06-4640-95c1-22bd0b4cb837",
      "slug": "허니버터칩",
      "name": "허니버터칩",
      "rank": 7,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 5
     },
     {
      "id": "b2544c49-4515-498d-b358-749a41aed5ff",
      "slug": "새우깡",
      "name": "새우깡",
      "rank": 2,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 4
     },
     {
      "id": "108f28ed-859f-49e7-a5e8-83dc79cb96db",
      "slug": "포카칩",
      "name": "포카칩",
      "rank": 3,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 3
     },
     {
      "id": "21d62bc7-85f8-4f28-a685-a35fdbbc23be",
      "slug": "오징어땅콩",
      "name": "오징어땅콩",
      "rank": 10,
-     "field": "스낵 및 과자"
+     "field": "스낵 및 과자",
+     "answers": 2
     }
    ],
    "dates": [
@@ -9089,6 +9643,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "neuhaus-2",
+    "vs": {
+     "slug": "김보람-초콜릿",
+     "name": "김보람 초콜릿",
+     "rank": 4,
+     "field": "초콜릿 및 캔디",
+     "answers": 11
+    }
+   },
    "id": "6f7a9572-000e-4c68-8f8a-46cb8a8f74fb",
    "slug": "godiva-2",
    "name": "Godiva",
@@ -9110,42 +9675,48 @@
      "slug": "린트",
      "name": "린트",
      "rank": 3,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 28
     },
     {
      "id": "fbc21df5-ca88-414c-a2c7-f0f09df90b25",
      "slug": "페레로-로쉐",
      "name": "페레로 로쉐",
      "rank": 2,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 23
     },
     {
      "id": "79ae3d3e-1f2f-49ee-aa12-82cb048295f9",
      "slug": "la-maison-du-chocolat-2",
      "name": "La Maison du Chocolat",
      "rank": 7,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 14
     },
     {
      "id": "30801f62-6619-42e9-ad0a-d2d814c42648",
      "slug": "삐아프",
      "name": "삐아프",
      "rank": 5,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 12
     },
     {
      "id": "e9404623-4f95-4d9c-9ac7-2207000e572e",
      "slug": "김보람-초콜릿",
      "name": "김보람 초콜릿",
      "rank": 4,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 11
     },
     {
      "id": "71049ef8-36db-4fcb-9300-172a319beb2b",
      "slug": "피에르-마르콜리니",
      "name": "피에르 마르콜리니",
      "rank": 6,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 10
     }
    ],
    "dates": [
@@ -9276,6 +9847,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "초록매실-스파클링-제로",
+    "vs": {
+     "slug": "닥터페퍼",
+     "name": "닥터페퍼",
+     "rank": 9,
+     "field": "탄산음료 및 주스",
+     "answers": 3
+    }
+   },
    "id": "91c6c9b9-b700-4ebf-926a-b5cd872d9379",
    "slug": "나랑드-사이다-제로",
    "name": "나랑드 사이다 제로",
@@ -9297,42 +9879,48 @@
      "slug": "펩시-제로슈거-라임향",
      "name": "펩시 제로슈거 라임향",
      "rank": 2,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 23
     },
     {
      "id": "30619b62-6205-45a1-864a-7289fa75837b",
      "slug": "코카콜라-제로슈거",
      "name": "코카콜라 제로슈거",
      "rank": 7,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 13
     },
     {
      "id": "fe370102-c261-4228-aee5-deb474f98648",
      "slug": "칠성사이다-제로",
      "name": "칠성사이다 제로",
      "rank": 8,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 13
     },
     {
      "id": "047230ec-90df-4954-80e2-0a628e9999bf",
      "slug": "닥터페퍼",
      "name": "닥터페퍼",
      "rank": 9,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 3
     },
     {
      "id": "fa99df3e-1930-4d28-87a3-508a3d054b29",
      "slug": "노브랜드",
      "name": "노브랜드",
      "rank": 10,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 2
     },
     {
      "id": "aebf8b07-5d77-4fb3-b34b-bfd2e6c34d92",
      "slug": "빅토리아",
      "name": "빅토리아",
      "rank": 3,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 2
     }
    ],
    "dates": [
@@ -9463,6 +10051,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "빽다방",
+    "vs": {
+     "slug": "스타벅스",
+     "name": "스타벅스",
+     "rank": 1,
+     "field": "커피",
+     "answers": 39
+    }
+   },
    "id": "2c441e63-29f9-4098-ad0e-30a228c02e07",
    "slug": "컴포즈커피",
    "name": "컴포즈커피",
@@ -9484,42 +10083,48 @@
      "slug": "메가커피",
      "name": "메가커피",
      "rank": 6,
-     "field": "커피"
+     "field": "커피",
+     "answers": 68
     },
     {
      "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
      "slug": "스타벅스",
      "name": "스타벅스",
      "rank": 1,
-     "field": "커피"
+     "field": "커피",
+     "answers": 39
     },
     {
      "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
      "slug": "블루보틀",
      "name": "블루보틀",
      "rank": 5,
-     "field": "커피"
+     "field": "커피",
+     "answers": 13
     },
     {
      "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 6
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 5
     },
     {
      "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
      "slug": "모모스커피",
      "name": "모모스커피",
      "rank": 2,
-     "field": "커피"
+     "field": "커피",
+     "answers": 2
     }
    ],
    "dates": [
@@ -9741,6 +10346,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "zara-home",
+    "vs": {
+     "slug": "뚜누-tounou",
+     "name": "뚜누 (TOUNOU)",
+     "rank": 4,
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 5
+    }
+   },
    "id": "38f64fe0-82f7-44c9-b50c-577814b2cb1b",
    "slug": "헤이",
    "name": "헤이",
@@ -9762,42 +10378,48 @@
      "slug": "이케아",
      "name": "이케아",
      "rank": 2,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 24
     },
     {
      "id": "fed61b4f-55cd-40ac-a7ba-a833d9764680",
      "slug": "무인양품",
      "name": "무인양품",
      "rank": 5,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 14
     },
     {
      "id": "dba77e92-0ed8-4e82-b4af-75c52349091b",
      "slug": "ferm-living",
      "name": "Ferm Living",
      "rank": 6,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 11
     },
     {
      "id": "223ada39-58fe-44bd-93a1-41eab7e80f93",
      "slug": "oimoo",
      "name": "Oimoo",
      "rank": 9,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 9
     },
     {
      "id": "1e17d286-7966-4396-bd44-85cecaa1259a",
      "slug": "ilkwang-lighting",
      "name": "Ilkwang Lighting",
      "rank": 7,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 8
     },
     {
      "id": "acbcfb01-dac6-4865-9941-43452c0826c3",
      "slug": "뚜누-tounou",
      "name": "뚜누 (TOUNOU)",
      "rank": 4,
-     "field": "홈 데코 및 인테리어 소품"
+     "field": "홈 데코 및 인테리어 소품",
+     "answers": 5
     }
    ],
    "dates": [
@@ -10014,6 +10636,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "아망떼",
+    "vs": {
+     "slug": "호무로",
+     "name": "호무로",
+     "rank": 10,
+     "field": "침구 및 타월",
+     "answers": 6
+    }
+   },
    "id": "0a288a24-a1d6-47b1-8927-a6b427d3772d",
    "slug": "알레르망",
    "name": "알레르망",
@@ -10035,42 +10668,48 @@
      "slug": "크라운구스",
      "name": "크라운구스",
      "rank": 2,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 27
     },
     {
      "id": "87979dc9-3551-4622-ac4d-9cbd9b119fce",
      "slug": "이브자리",
      "name": "이브자리",
      "rank": 5,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 22
     },
     {
      "id": "32225a11-369e-4192-8cf9-8ca045c92447",
      "slug": "헬렌스타인",
      "name": "헬렌스타인",
      "rank": 4,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 20
     },
     {
      "id": "a579627d-0573-43b1-884b-775b05b3dd39",
      "slug": "마틸라",
      "name": "마틸라",
      "rank": 7,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 17
     },
     {
      "id": "3ec532a2-9cde-4392-a35b-c0263fe3b297",
      "slug": "소프라움",
      "name": "소프라움",
      "rank": 3,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 17
     },
     {
      "id": "e56f2601-a51a-4e67-9c89-0f6a84cd83f0",
      "slug": "세사리빙",
      "name": "세사리빙",
      "rank": 8,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 14
     }
    ],
    "dates": [
@@ -10201,6 +10840,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "뮬라웨어",
+    "vs": {
+     "slug": "언더-아머-under-armour",
+     "name": "언더 아머 (Under Armour)",
+     "rank": 9,
+     "field": "애슬레저 및 운동복",
+     "answers": 14
+    }
+   },
    "id": "3b482d82-f932-4c26-9c39-614a24c97813",
    "slug": "안다르",
    "name": "안다르",
@@ -10222,42 +10872,48 @@
      "slug": "젝시믹스",
      "name": "젝시믹스",
      "rank": 1,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 89
     },
     {
      "id": "8256dd54-1ba7-4dbd-bc43-7a5ea9f4bf6c",
      "slug": "룰루레몬",
      "name": "룰루레몬",
      "rank": 3,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 48
     },
     {
      "id": "7d46c671-6795-4841-8662-08b3f94d0e54",
      "slug": "decathlon",
      "name": "Decathlon",
      "rank": 5,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 33
     },
     {
      "id": "9dcd657c-4909-4847-8ddc-d68940ad59c2",
      "slug": "알로-요가-alo-yoga",
      "name": "알로 요가 (Alo Yoga)",
      "rank": 7,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 29
     },
     {
      "id": "b0fa8886-f08b-40b4-b2f4-efe46d98989a",
      "slug": "나이키",
      "name": "나이키",
      "rank": 4,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 28
     },
     {
      "id": "f9c031d6-7964-4a13-a576-34a5c1cf63e8",
      "slug": "아디다스",
      "name": "아디다스",
      "rank": 6,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 26
     }
    ],
    "dates": [
@@ -10479,6 +11135,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "columbia",
+    "vs": {
+     "slug": "무신사-스탠다드",
+     "name": "무신사 스탠다드",
+     "rank": 4,
+     "field": "아우터 및 재킷",
+     "answers": 19
+    }
+   },
    "id": "faf71569-96a2-4352-b15d-37e6e9cfeddf",
    "slug": "arc-teryx-2",
    "name": "Arc'teryx",
@@ -10500,42 +11167,48 @@
      "slug": "노스페이스",
      "name": "노스페이스",
      "rank": 1,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 81
     },
     {
      "id": "02811554-7ea9-43fc-bbcb-1f004a0ef2f1",
      "slug": "patagonia-2",
      "name": "Patagonia",
      "rank": 3,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 77
     },
     {
      "id": "a3ce8618-ed26-4931-a653-89d84eb9b3b3",
      "slug": "코오롱스포츠",
      "name": "코오롱스포츠",
      "rank": 6,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 36
     },
     {
      "id": "7b0a70fb-6ad7-4f1a-a420-72ab8123eaf9",
      "slug": "블랙야크",
      "name": "블랙야크",
      "rank": 10,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 32
     },
     {
      "id": "a53a03e6-3631-4839-8d4c-bc9c7ad25b48",
      "slug": "k2",
      "name": "K2",
      "rank": 7,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 27
     },
     {
      "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
      "slug": "무신사-스탠다드",
      "name": "무신사 스탠다드",
      "rank": 4,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 19
     }
    ],
    "dates": [
@@ -10770,6 +11443,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "보테가-베네타-bottega-veneta",
+    "vs": {
+     "slug": "닥스",
+     "name": "닥스",
+     "rank": 1,
+     "field": "패션 잡화",
+     "answers": 16
+    }
+   },
    "id": "7ac74ba0-7ced-4d3e-a2c5-af9974ac71d0",
    "slug": "루이-비통",
    "name": "루이 비통",
@@ -10796,42 +11480,48 @@
      "slug": "gucci-2",
      "name": "Gucci",
      "rank": 5,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 48
     },
     {
      "id": "6134c4c7-f5ca-4b61-b66f-e1a7268397a8",
      "slug": "dior",
      "name": "Dior",
      "rank": 8,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 46
     },
     {
      "id": "0d207767-aa54-476b-be76-b903303f01be",
      "slug": "프라다",
      "name": "프라다",
      "rank": 3,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 45
     },
     {
      "id": "e069cf0d-2d33-4529-af99-d8326e9720d9",
      "slug": "chanel-2",
      "name": "Chanel",
      "rank": 8,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 43
     },
     {
      "id": "f61bd680-68d3-4b66-a356-66ff330ba079",
      "slug": "hermès",
      "name": "Hermès",
      "rank": 2,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 37
     },
     {
      "id": "895cc728-ecbd-45ac-a076-98430709c445",
      "slug": "셀린느",
      "name": "셀린느",
      "rank": 1,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 35
     }
    ],
    "dates": [
@@ -11014,6 +11704,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "dior-beauty-2",
+    "vs": {
+     "slug": "e-l-f-cosmetics",
+     "name": "e.l.f. Cosmetics",
+     "rank": 6,
+     "field": "메이크업",
+     "answers": 11
+    }
+   },
    "id": "4c28fc8c-ce7a-4bd0-a173-616b1847d488",
    "slug": "클리오",
    "name": "클리오",
@@ -11035,42 +11736,48 @@
      "slug": "romand",
      "name": "Romand",
      "rank": 1,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 50
     },
     {
      "id": "9dbbee1b-c20c-464b-9a5a-3f3377adbd7e",
      "slug": "페리페라",
      "name": "페리페라",
      "rank": 3,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 41
     },
     {
      "id": "3152e636-d0d6-4017-ab42-f1d8ff6b560e",
      "slug": "에뛰드하우스",
      "name": "에뛰드하우스",
      "rank": 4,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 32
     },
     {
      "id": "835d49ed-b696-4438-9f4c-2af4ddb9884b",
      "slug": "the-saem",
      "name": "The Saem",
      "rank": 5,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 15
     },
     {
      "id": "5aded129-2a81-4f29-926d-81c394abc7cc",
      "slug": "올리브영",
      "name": "올리브영",
      "rank": 7,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 14
     },
     {
      "id": "f6bedbfc-1708-4eb1-a605-61a462bfde41",
      "slug": "미샤",
      "name": "미샤",
      "rank": 8,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 12
     }
    ],
    "dates": [
@@ -11266,6 +11973,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "aestura-2",
+    "vs": {
+     "slug": "cetaphil-2",
+     "name": "Cetaphil",
+     "rank": 7,
+     "field": "배스 및 바디케어",
+     "answers": 19
+    }
+   },
    "id": "e622954e-ef87-46c8-98f0-081b6dca0f70",
    "slug": "일리윤",
    "name": "일리윤",
@@ -11287,21 +12005,24 @@
      "slug": "cetaphil-2",
      "name": "Cetaphil",
      "rank": 7,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 19
     },
     {
      "id": "0a64809d-fea8-4004-93c7-1a1fc2d76768",
      "slug": "더마비",
      "name": "더마비",
      "rank": 9,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 13
     },
     {
      "id": "723fb861-298d-49a0-81f7-a08508c88c33",
      "slug": "cetaphil-모이스춰라이징-로션",
      "name": "Cetaphil 모이스춰라이징 로션",
      "rank": 10,
-     "field": "배스 및 바디케어"
+     "field": "배스 및 바디케어",
+     "answers": 1
     }
    ],
    "dates": [
@@ -11536,6 +12257,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "오뚜기-진라면",
+    "vs": {
+     "slug": "농심-신라면",
+     "name": "농심 신라면",
+     "rank": 1,
+     "field": "라면 및 간편식",
+     "answers": 30
+    }
+   },
    "id": "fb23615b-0ffa-4c64-92f0-a4e2890b5804",
    "slug": "불닭볶음면",
    "name": "불닭볶음면",
@@ -11557,35 +12289,40 @@
      "slug": "농심-신라면",
      "name": "농심 신라면",
      "rank": 1,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 30
     },
     {
      "id": "7a38800c-36d8-4ec1-8caf-b9da97396d23",
      "slug": "신라면-더-레드",
      "name": "신라면 더 레드",
      "rank": 9,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 15
     },
     {
      "id": "b6a01197-a567-4315-8679-bc81aec7f5c9",
      "slug": "짜파게티",
      "name": "짜파게티",
      "rank": 10,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 15
     },
     {
      "id": "5302a7cb-7f3e-491b-ab8d-3a890cbc2adf",
      "slug": "팔도-틈새라면-빨계떡",
      "name": "팔도 틈새라면 빨계떡",
      "rank": 8,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 15
     },
     {
      "id": "3c641b27-5918-4f6a-8fee-54f319c906d6",
      "slug": "gs25",
      "name": "GS25",
      "rank": 7,
-     "field": "라면 및 간편식"
+     "field": "라면 및 간편식",
+     "answers": 1
     }
    ],
    "dates": [
@@ -11815,6 +12552,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "로이스",
+    "vs": {
+     "slug": "김보람-초콜릿",
+     "name": "김보람 초콜릿",
+     "rank": 4,
+     "field": "초콜릿 및 캔디",
+     "answers": 4
+    }
+   },
    "id": "fbc21df5-ca88-414c-a2c7-f0f09df90b25",
    "slug": "페레로-로쉐",
    "name": "페레로 로쉐",
@@ -11836,42 +12584,48 @@
      "slug": "godiva-2",
      "name": "Godiva",
      "rank": 1,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 23
     },
     {
      "id": "a27a0f04-714c-4251-8368-3514ffcc5502",
      "slug": "린트",
      "name": "린트",
      "rank": 3,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 19
     },
     {
      "id": "e9404623-4f95-4d9c-9ac7-2207000e572e",
      "slug": "김보람-초콜릿",
      "name": "김보람 초콜릿",
      "rank": 4,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 4
     },
     {
      "id": "71049ef8-36db-4fcb-9300-172a319beb2b",
      "slug": "피에르-마르콜리니",
      "name": "피에르 마르콜리니",
      "rank": 6,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 4
     },
     {
      "id": "79ae3d3e-1f2f-49ee-aa12-82cb048295f9",
      "slug": "la-maison-du-chocolat-2",
      "name": "La Maison du Chocolat",
      "rank": 7,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 4
     },
     {
      "id": "30801f62-6619-42e9-ad0a-d2d814c42648",
      "slug": "삐아프",
      "name": "삐아프",
      "rank": 5,
-     "field": "초콜릿 및 캔디"
+     "field": "초콜릿 및 캔디",
+     "answers": 3
     }
    ],
    "dates": [
@@ -12002,6 +12756,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "밀키스-제로",
+    "vs": {
+     "slug": "나랑드-사이다-제로",
+     "name": "나랑드 사이다 제로",
+     "rank": 1,
+     "field": "탄산음료 및 주스",
+     "answers": 23
+    }
+   },
    "id": "19b94014-1e7b-4db9-8fe6-8018bde4cfbd",
    "slug": "펩시-제로슈거-라임향",
    "name": "펩시 제로슈거 라임향",
@@ -12023,42 +12788,48 @@
      "slug": "나랑드-사이다-제로",
      "name": "나랑드 사이다 제로",
      "rank": 1,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 23
     },
     {
      "id": "30619b62-6205-45a1-864a-7289fa75837b",
      "slug": "코카콜라-제로슈거",
      "name": "코카콜라 제로슈거",
      "rank": 7,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 16
     },
     {
      "id": "fe370102-c261-4228-aee5-deb474f98648",
      "slug": "칠성사이다-제로",
      "name": "칠성사이다 제로",
      "rank": 8,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 14
     },
     {
      "id": "047230ec-90df-4954-80e2-0a628e9999bf",
      "slug": "닥터페퍼",
      "name": "닥터페퍼",
      "rank": 9,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 7
     },
     {
      "id": "fa99df3e-1930-4d28-87a3-508a3d054b29",
      "slug": "노브랜드",
      "name": "노브랜드",
      "rank": 10,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 1
     },
     {
      "id": "f56ef039-339d-47b1-b18a-af704086d87b",
      "slug": "돈시몬",
      "name": "돈시몬",
      "rank": 6,
-     "field": "탄산음료 및 주스"
+     "field": "탄산음료 및 주스",
+     "answers": 1
     }
    ],
    "dates": [
@@ -12189,6 +12960,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "bacha-coffee",
+    "vs": {
+     "slug": "스타벅스",
+     "name": "스타벅스",
+     "rank": 1,
+     "field": "커피",
+     "answers": 10
+    }
+   },
    "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
    "slug": "모모스커피",
    "name": "모모스커피",
@@ -12210,42 +12992,48 @@
      "slug": "테라로사",
      "name": "테라로사",
      "rank": 4,
-     "field": "커피"
+     "field": "커피",
+     "answers": 18
     },
     {
      "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
      "slug": "스타벅스",
      "name": "스타벅스",
      "rank": 1,
-     "field": "커피"
+     "field": "커피",
+     "answers": 10
     },
     {
      "id": "7670f0b1-24a9-4863-8d9c-f62c06471549",
      "slug": "프릳츠",
      "name": "프릳츠",
      "rank": 3,
-     "field": "커피"
+     "field": "커피",
+     "answers": 10
     },
     {
      "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
      "slug": "illy-coffee-brand",
      "name": "illy",
      "rank": 10,
-     "field": "커피"
+     "field": "커피",
+     "answers": 6
     },
     {
      "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
      "slug": "블루보틀",
      "name": "블루보틀",
      "rank": 5,
-     "field": "커피"
+     "field": "커피",
+     "answers": 6
     },
     {
      "id": "95b567ab-34d1-4b2f-b2a5-2f2cd18cb6da",
      "slug": "brazil-cerrado-coffee-bean",
      "name": "Brazil Cerrado coffee bean",
      "rank": 8,
-     "field": "커피"
+     "field": "커피",
+     "answers": 2
     }
    ],
    "dates": [
@@ -12441,6 +13229,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "올리브영",
+    "vs": {
+     "slug": "미도리-md-노트",
+     "name": "미도리 MD 노트",
+     "rank": 1,
+     "field": "노트 및 다이어리",
+     "answers": 3
+    }
+   },
    "id": "482b4141-201f-4304-850e-e4f6bdf3ae72",
    "slug": "다이소",
    "name": "다이소",
@@ -12492,42 +13291,48 @@
      "slug": "이케아",
      "name": "이케아",
      "rank": 1,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 45
     },
     {
      "id": "fed61b4f-55cd-40ac-a7ba-a833d9764680",
      "slug": "무인양품",
      "name": "무인양품",
      "rank": 3,
-     "field": "수납 및 정리용품"
+     "field": "수납 및 정리용품",
+     "answers": 32
     },
     {
      "id": "c0222944-8e60-4f9e-a027-d722cd95df9c",
      "slug": "fiskars-원예-도구-브랜드",
      "name": "Fiskars (원예 도구 브랜드)",
      "rank": 4,
-     "field": "정원 및 원예용품"
+     "field": "정원 및 원예용품",
+     "answers": 7
     },
     {
      "id": "10ed4b9c-cce0-4af7-a4b4-2e8c50d65920",
      "slug": "가디나",
      "name": "가디나",
      "rank": 3,
-     "field": "정원 및 원예용품"
+     "field": "정원 및 원예용품",
+     "answers": 6
     },
     {
      "id": "88fd8725-831f-4b53-9393-e4c94661f4c9",
      "slug": "액츠-퍼펙트-실내건조",
      "name": "액츠 퍼펙트 실내건조",
      "rank": 3,
-     "field": "세제 및 청소용품"
+     "field": "세제 및 청소용품",
+     "answers": 5
     },
     {
      "id": "fe878610-469f-4190-80c1-158391f1e65b",
      "slug": "위드샨-60초-매니큐어",
      "name": "위드샨 60초 매니큐어",
      "rank": 2,
-     "field": "네일 케어"
+     "field": "네일 케어",
+     "answers": 4
     }
    ],
    "dates": [
@@ -12684,6 +13489,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "도아드림",
+    "vs": {
+     "slug": "이브자리",
+     "name": "이브자리",
+     "rank": 5,
+     "field": "침구 및 타월",
+     "answers": 9
+    }
+   },
    "id": "0f8c2bce-b7b2-4b43-8be6-ab8d8840efd8",
    "slug": "크라운구스",
    "name": "크라운구스",
@@ -12705,42 +13521,48 @@
      "slug": "알레르망",
      "name": "알레르망",
      "rank": 1,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 27
     },
     {
      "id": "3ec532a2-9cde-4392-a35b-c0263fe3b297",
      "slug": "소프라움",
      "name": "소프라움",
      "rank": 3,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 22
     },
     {
      "id": "32225a11-369e-4192-8cf9-8ca045c92447",
      "slug": "헬렌스타인",
      "name": "헬렌스타인",
      "rank": 4,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 16
     },
     {
      "id": "a579627d-0573-43b1-884b-775b05b3dd39",
      "slug": "마틸라",
      "name": "마틸라",
      "rank": 7,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 10
     },
     {
      "id": "b547783d-528c-4178-93bc-1c86a22832f9",
      "slug": "더-조선호텔-침구-브랜드",
      "name": "더 조선호텔 침구 브랜드",
      "rank": 6,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 9
     },
     {
      "id": "87979dc9-3551-4622-ac4d-9cbd9b119fce",
      "slug": "이브자리",
      "name": "이브자리",
      "rank": 5,
-     "field": "침구 및 타월"
+     "field": "침구 및 타월",
+     "answers": 9
     }
    ],
    "dates": [
@@ -12871,6 +13693,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "코웨이",
+    "vs": {
+     "slug": "삼성전자-서비스",
+     "name": "삼성전자 서비스",
+     "rank": 1,
+     "field": "가전 및 전자기기 수리업체",
+     "answers": 7
+    }
+   },
    "id": "5ce2e4b5-0d63-413e-89ea-cefd44ab039c",
    "slug": "쿠쿠",
    "name": "쿠쿠",
@@ -12897,42 +13730,48 @@
      "slug": "lg전자",
      "name": "LG전자",
      "rank": 4,
-     "field": "가전 및 전자기기 수리업체"
+     "field": "가전 및 전자기기 수리업체",
+     "answers": 70
     },
     {
      "id": "58450610-bf24-4c63-89c4-f89a7a6217c2",
      "slug": "필립스",
      "name": "필립스",
      "rank": 5,
-     "field": "소형 주방가전"
+     "field": "소형 주방가전",
+     "answers": 17
     },
     {
      "id": "1e8343f9-f234-4770-baad-be5e1a9661f1",
      "slug": "삼성",
      "name": "삼성",
      "rank": 9,
-     "field": "가전 및 전자기기 수리업체"
+     "field": "가전 및 전자기기 수리업체",
+     "answers": 13
     },
     {
      "id": "227c0dfc-f160-4b8b-96b6-08a0fce65176",
      "slug": "테팔",
      "name": "테팔",
      "rank": 6,
-     "field": "소형 주방가전"
+     "field": "소형 주방가전",
+     "answers": 12
     },
     {
      "id": "204ee294-a810-4262-8441-93d0f3c65722",
      "slug": "미소",
      "name": "미소",
      "rank": 7,
-     "field": "가전 및 전자기기 수리업체"
+     "field": "가전 및 전자기기 수리업체",
+     "answers": 10
     },
     {
      "id": "7a7a58a1-0571-46ed-925e-77f6f94d76bb",
      "slug": "닌자",
      "name": "닌자",
      "rank": 8,
-     "field": "소형 주방가전"
+     "field": "소형 주방가전",
+     "answers": 10
     }
    ],
    "dates": [
@@ -13063,6 +13902,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "노르디스크",
+    "vs": {
+     "slug": "msr-2",
+     "name": "MSR",
+     "rank": 4,
+     "field": "캠핑 및 등산 장비",
+     "answers": 10
+    }
+   },
    "id": "eab8800a-596b-4fcb-9fb9-d0aba4f18f64",
    "slug": "네이처하이크",
    "name": "네이처하이크",
@@ -13084,42 +13934,48 @@
      "slug": "코베아",
      "name": "코베아",
      "rank": 1,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 43
     },
     {
      "id": "c871dbee-7600-419e-ab8c-2b557b9c1def",
      "slug": "스노우피크",
      "name": "스노우피크",
      "rank": 3,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 23
     },
     {
      "id": "9aae24e6-9c5d-487e-bf97-edd879963add",
      "slug": "카즈미",
      "name": "카즈미",
      "rank": 6,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 21
     },
     {
      "id": "da20cfb1-551c-45da-a4d6-7e1af53e975e",
      "slug": "스노우라인",
      "name": "스노우라인",
      "rank": 5,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 19
     },
     {
      "id": "3333db0a-556f-4746-a72f-3059f4730310",
      "slug": "헬리녹스",
      "name": "헬리녹스",
      "rank": 8,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 12
     },
     {
      "id": "0516ee37-c20e-4e54-a96f-5f7dafd57c80",
      "slug": "msr-2",
      "name": "MSR",
      "rank": 4,
-     "field": "캠핑 및 등산 장비"
+     "field": "캠핑 및 등산 장비",
+     "answers": 10
     }
    ],
    "dates": [
@@ -13354,6 +14210,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "헤지스",
+    "vs": {
+     "slug": "닥스",
+     "name": "닥스",
+     "rank": 1,
+     "field": "패션 잡화",
+     "answers": 12
+    }
+   },
    "id": "d2d482aa-ca63-49a9-ae55-2c9b9939b81d",
    "slug": "폴로-랄프-로렌",
    "name": "폴로 랄프 로렌",
@@ -13380,42 +14247,48 @@
      "slug": "나이키",
      "name": "나이키",
      "rank": 9,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 32
     },
     {
      "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
      "slug": "유니클로",
      "name": "유니클로",
      "rank": 1,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 32
     },
     {
      "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
      "slug": "무신사-스탠다드",
      "name": "무신사 스탠다드",
      "rank": 2,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 24
     },
     {
      "id": "761a984b-5816-4114-b99a-84ccd8dfe8e0",
      "slug": "뉴에라",
      "name": "뉴에라",
      "rank": 7,
-     "field": "패션 잡화"
+     "field": "패션 잡화",
+     "answers": 18
     },
     {
      "id": "e3d1a04a-41e8-406e-92b7-9f05ee5f1b4c",
      "slug": "지오다노",
      "name": "지오다노",
      "rank": 10,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 16
     },
     {
      "id": "f42ed6a2-74fd-4ef7-9bfd-3079285b7659",
      "slug": "cos",
      "name": "COS",
      "rank": 5,
-     "field": "캐주얼 의류"
+     "field": "캐주얼 의류",
+     "answers": 14
     }
    ],
    "dates": [
@@ -13637,6 +14510,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "뮬라웨어",
+    "vs": {
+     "slug": "decathlon",
+     "name": "Decathlon",
+     "rank": 5,
+     "field": "애슬레저 및 운동복",
+     "answers": 9
+    }
+   },
    "id": "8256dd54-1ba7-4dbd-bc43-7a5ea9f4bf6c",
    "slug": "룰루레몬",
    "name": "룰루레몬",
@@ -13658,42 +14542,48 @@
      "slug": "젝시믹스",
      "name": "젝시믹스",
      "rank": 1,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 50
     },
     {
      "id": "3b482d82-f932-4c26-9c39-614a24c97813",
      "slug": "안다르",
      "name": "안다르",
      "rank": 2,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 48
     },
     {
      "id": "9dcd657c-4909-4847-8ddc-d68940ad59c2",
      "slug": "알로-요가-alo-yoga",
      "name": "알로 요가 (Alo Yoga)",
      "rank": 7,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 32
     },
     {
      "id": "b0fa8886-f08b-40b4-b2f4-efe46d98989a",
      "slug": "나이키",
      "name": "나이키",
      "rank": 4,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 24
     },
     {
      "id": "0c175cf2-1ef5-409f-bba8-7b6842891ef5",
      "slug": "vuori-2",
      "name": "Vuori",
      "rank": 10,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 22
     },
     {
      "id": "f9c031d6-7964-4a13-a576-34a5c1cf63e8",
      "slug": "아디다스",
      "name": "아디다스",
      "rank": 6,
-     "field": "애슬레저 및 운동복"
+     "field": "애슬레저 및 운동복",
+     "answers": 16
     }
    ],
    "dates": [
@@ -13884,6 +14774,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "columbia",
+    "vs": {
+     "slug": "무신사-스탠다드",
+     "name": "무신사 스탠다드",
+     "rank": 4,
+     "field": "아우터 및 재킷",
+     "answers": 15
+    }
+   },
    "id": "02811554-7ea9-43fc-bbcb-1f004a0ef2f1",
    "slug": "patagonia-2",
    "name": "Patagonia",
@@ -13905,42 +14806,48 @@
      "slug": "arc-teryx-2",
      "name": "Arc'teryx",
      "rank": 2,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 77
     },
     {
      "id": "62e88826-34c9-4cce-a556-453b812e3d70",
      "slug": "노스페이스",
      "name": "노스페이스",
      "rank": 1,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 72
     },
     {
      "id": "a3ce8618-ed26-4931-a653-89d84eb9b3b3",
      "slug": "코오롱스포츠",
      "name": "코오롱스포츠",
      "rank": 6,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 32
     },
     {
      "id": "7b0a70fb-6ad7-4f1a-a420-72ab8123eaf9",
      "slug": "블랙야크",
      "name": "블랙야크",
      "rank": 10,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 30
     },
     {
      "id": "a53a03e6-3631-4839-8d4c-bc9c7ad25b48",
      "slug": "k2",
      "name": "K2",
      "rank": 7,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 24
     },
     {
      "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
      "slug": "유니클로",
      "name": "유니클로",
      "rank": 5,
-     "field": "아우터 및 재킷"
+     "field": "아우터 및 재킷",
+     "answers": 16
     }
    ],
    "dates": [
@@ -14175,6 +15082,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "beat",
+    "date": "gucci-2",
+    "vs": {
+     "slug": "루이-비통",
+     "name": "루이 비통",
+     "rank": 2,
+     "field": "핸드백 및 지갑",
+     "answers": 45
+    }
+   },
    "id": "0d207767-aa54-476b-be76-b903303f01be",
    "slug": "프라다",
    "name": "프라다",
@@ -14196,35 +15114,40 @@
      "slug": "셀린느",
      "name": "셀린느",
      "rank": 1,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 51
     },
     {
      "id": "7ac74ba0-7ced-4d3e-a2c5-af9974ac71d0",
      "slug": "루이-비통",
      "name": "루이 비통",
      "rank": 2,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 45
     },
     {
      "id": "e069cf0d-2d33-4529-af99-d8326e9720d9",
      "slug": "chanel-2",
      "name": "Chanel",
      "rank": 8,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 42
     },
     {
      "id": "0e0439bb-adea-4d93-a6d4-e86648053919",
      "slug": "생로랑",
      "name": "생로랑",
      "rank": 5,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 35
     },
     {
      "id": "c757171b-137b-440d-b2b1-67265f284e5e",
      "slug": "coach",
      "name": "Coach",
      "rank": 10,
-     "field": "핸드백 및 지갑"
+     "field": "핸드백 및 지갑",
+     "answers": 13
     }
    ],
    "dates": [
@@ -14420,6 +15343,17 @@
    "isNew": false
   },
   {
+   "find": {
+    "kind": "lose",
+    "date": "에스쁘아",
+    "vs": {
+     "slug": "romand",
+     "name": "Romand",
+     "rank": 1,
+     "field": "메이크업",
+     "answers": 42
+    }
+   },
    "id": "9dbbee1b-c20c-464b-9a5a-3f3377adbd7e",
    "slug": "페리페라",
    "name": "페리페라",
@@ -14441,42 +15375,48 @@
      "slug": "romand",
      "name": "Romand",
      "rank": 1,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 42
     },
     {
      "id": "4c28fc8c-ce7a-4bd0-a173-616b1847d488",
      "slug": "클리오",
      "name": "클리오",
      "rank": 2,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 41
     },
     {
      "id": "3152e636-d0d6-4017-ab42-f1d8ff6b560e",
      "slug": "에뛰드하우스",
      "name": "에뛰드하우스",
      "rank": 4,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 33
     },
     {
      "id": "835d49ed-b696-4438-9f4c-2af4ddb9884b",
      "slug": "the-saem",
      "name": "The Saem",
      "rank": 5,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 21
     },
     {
      "id": "5aded129-2a81-4f29-926d-81c394abc7cc",
      "slug": "올리브영",
      "name": "올리브영",
      "rank": 7,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 15
     },
     {
      "id": "f6bedbfc-1708-4eb1-a605-61a462bfde41",
      "slug": "미샤",
      "name": "미샤",
      "rank": 8,
-     "field": "메이크업"
+     "field": "메이크업",
+     "answers": 12
     }
    ],
    "dates": [
@@ -14669,6 +15609,225 @@
    "cat": "products-beauty-makeup",
    "catName": "메이크업",
    "shelf": "뷰티",
+   "isNew": false
+  },
+  {
+   "find": {
+    "kind": "beat",
+    "date": "costco-2",
+    "vs": {
+     "slug": "서울우유-브랜드",
+     "name": "서울우유 브랜드",
+     "rank": 1,
+     "field": "유제품 및 대체유",
+     "answers": 8
+    }
+   },
+   "id": "fa99df3e-1930-4d28-87a3-508a3d054b29",
+   "slug": "노브랜드",
+   "name": "노브랜드",
+   "site": null,
+   "brandOnly": true,
+   "description": "이마트의 자체 브랜드로, 합리적인 가격과 실용적인 제품을 추구하며 다양한 식품 및 생활용품을 판매합니다.",
+   "fields": [
+    {
+     "key": "products-food-instant",
+     "name": "라면 및 간편식",
+     "rank": 3
+    },
+    {
+     "key": "products-home-paper",
+     "name": "화장지 및 키친타월",
+     "rank": 3
+    },
+    {
+     "key": "products-food-dairy",
+     "name": "유제품 및 대체유",
+     "rank": 7
+    },
+    {
+     "key": "products-food-softdrinks",
+     "name": "탄산음료 및 주스",
+     "rank": 10
+    }
+   ],
+   "week": "2026-12-20",
+   "weeks": 4,
+   "known": [
+    {
+     "id": "c3fad8e1-0f46-46f3-b20e-f41173c7c243",
+     "slug": "cj제일제당",
+     "name": "CJ제일제당",
+     "rank": 6,
+     "field": "라면 및 간편식",
+     "answers": 17
+    },
+    {
+     "id": "1c1c0dcf-9af1-46de-8945-3e4d75261318",
+     "slug": "깨끗한나라",
+     "name": "깨끗한나라",
+     "rank": 4,
+     "field": "화장지 및 키친타월",
+     "answers": 10
+    },
+    {
+     "id": "c69c55b3-162a-4226-8a84-1de808262a6d",
+     "slug": "코멧",
+     "name": "코멧",
+     "rank": 2,
+     "field": "화장지 및 키친타월",
+     "answers": 9
+    },
+    {
+     "id": "b58fc77a-57f9-4168-8302-d6c11f0d4c70",
+     "slug": "서울우유-브랜드",
+     "name": "서울우유 브랜드",
+     "rank": 1,
+     "field": "유제품 및 대체유",
+     "answers": 8
+    },
+    {
+     "id": "d1de9c49-c6d0-46ef-9a55-003bc66c473f",
+     "slug": "햇반",
+     "name": "햇반",
+     "rank": 4,
+     "field": "라면 및 간편식",
+     "answers": 7
+    },
+    {
+     "id": "d7327e62-7005-4118-85d0-e511bb8df4b4",
+     "slug": "오뚜기밥",
+     "name": "오뚜기밥",
+     "rank": 5,
+     "field": "라면 및 간편식",
+     "answers": 7
+    }
+   ],
+   "dates": [
+    {
+     "id": "c83a86dd-bf92-4bf4-a378-86f37b009d3b",
+     "slug": "costco-2",
+     "name": "Costco",
+     "answers": 21,
+     "questions": 11,
+     "surfaces": 4,
+     "rank": 36,
+     "field": "탄산음료 및 주스",
+     "fieldKey": "products-food-softdrinks",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "7c7d0fd0-87b5-41fb-91ea-ae41cc165e31",
+     "slug": "하림-식품-기업",
+     "name": "하림 (식품 기업)",
+     "answers": 15,
+     "questions": 2,
+     "surfaces": 5,
+     "rank": 13,
+     "field": "라면 및 간편식",
+     "fieldKey": "products-food-instant",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+     "slug": "쿠팡",
+     "name": "쿠팡",
+     "answers": 14,
+     "questions": 11,
+     "surfaces": 2,
+     "rank": 29,
+     "field": "화장지 및 키친타월",
+     "fieldKey": "products-home-paper",
+     "about": "2010년 설립된 대한민국의 대표적인 전자상거래 기업으로, 로켓배송 등 혁신적인 배송 서비스를 제공합니다.",
+     "site": "coupang.com",
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "bac7a4c8-fe3f-4d56-b7ec-c808182c4ab9",
+     "slug": "cj-고메",
+     "name": "CJ 고메",
+     "answers": 13,
+     "questions": 2,
+     "surfaces": 5,
+     "rank": 16,
+     "field": "라면 및 간편식",
+     "fieldKey": "products-food-instant",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "871ca9b2-0e93-44a0-a11e-4e7bc4fc5eed",
+     "slug": "오뚜기",
+     "name": "오뚜기",
+     "answers": 12,
+     "questions": 4,
+     "surfaces": 4,
+     "rank": 18,
+     "field": "라면 및 간편식",
+     "fieldKey": "products-food-instant",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "1abbb0bc-8043-4ecf-98d9-f4d0ea14659f",
+     "slug": "쿠팡-곰곰",
+     "name": "쿠팡 곰곰",
+     "answers": 12,
+     "questions": 5,
+     "surfaces": 2,
+     "rank": 24,
+     "field": "라면 및 간편식",
+     "fieldKey": "products-food-instant",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "7b7c88ac-438b-4d99-b7c5-36d7f0bad55c",
+     "slug": "피코크",
+     "name": "피코크",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 3,
+     "rank": 47,
+     "field": "유제품 및 대체유",
+     "fieldKey": "products-food-dairy",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    },
+    {
+     "id": "9ee873c9-b2bf-4ab1-962d-d5d4e32fdda8",
+     "slug": "풀무원",
+     "name": "풀무원",
+     "answers": 11,
+     "questions": 3,
+     "surfaces": 6,
+     "rank": 37,
+     "field": "라면 및 간편식",
+     "fieldKey": "products-food-instant",
+     "about": "",
+     "site": null,
+     "quote": null,
+     "isNew": false
+    }
+   ],
+   "cat": "products-food-instant",
+   "catName": "라면 및 간편식",
+   "shelf": "먹거리",
    "isNew": false
   }
  ]
