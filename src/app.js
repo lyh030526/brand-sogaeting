@@ -57,6 +57,8 @@ function mountMap(end, seed, list) {
       const find = (name) => new Promise((ok) => places.keywordSearch(name, (r, st) => ok(st === k.maps.services.Status.OK ? r[0] : null), { location: center, radius: 20000, sort: k.maps.services.SortBy.DISTANCE }));
       const rows = await Promise.all(list.map(async (x) => ({ x, p: await find(x.name) })));
       ol.innerHTML = '';
+      // 가까운 순서로, 못 찾은 곳은 맨 뒤에
+      rows.sort((a, b) => (a.p ? Number(a.p.distance) : Infinity) - (b.p ? Number(b.p.distance) : Infinity));
       for (const { x, p } of rows) {
         const li = document.createElement('li');
         if (p) {
