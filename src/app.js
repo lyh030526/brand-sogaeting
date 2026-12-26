@@ -42,9 +42,9 @@ export const meters = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math
 function mountMap(end, seed, list) {
   const key = document.querySelector('meta[name="kakao-key"]')?.content, btn = end.querySelector('.mapbtn');
   if (!key || !btn || !list.length) return;
+  btn.closest('.next').hidden = false;
   const box = end.querySelector('.kmap'), msg = end.querySelector('.mapmsg'), ol = end.querySelector('.near');
   const say = (t) => { msg.textContent = t; msg.hidden = !t; };
-  btn.hidden = false;
   btn.addEventListener('click', async () => {
     btn.disabled = true; say('위치를 확인하고 매장을 찾고 있어요…');
     try {
@@ -139,8 +139,18 @@ function mountHome() {
 }
 
 function mountMe(data, href) {
-  const html = meList(data, savedAll(), href);
-  if (html) document.querySelector('.melist').innerHTML = html;
+  const box = document.querySelector('.melist'), empty = box.innerHTML;
+  const paint = () => { const html = meList(data, savedAll(), href); box.innerHTML = html || empty; };
+  paint();
+  // 빼기: 이 기기 기록에서 그 짝꿍만 지운다
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.del'), li = b?.closest('li');
+    if (!li) return;
+    const key = `bs:${li.dataset.seed}`;
+    try { const v = JSON.parse(localStorage.getItem(key)); if (v) { v.yes = v.yes.filter((x) => x !== li.dataset.slug); localStorage.setItem(key, JSON.stringify(v)); } } catch { /* 저장소를 못 쓰면 화면에서만 */ }
+    paint();
+    box.querySelector('.del, a')?.focus();
+  });
 }
 
 function mountSeed(data, href) {
@@ -170,6 +180,12 @@ function mountSeed(data, href) {
     end.hidden = false; end.innerHTML = done(seed, picks, opts, href); main.classList.add('fin');
     end.querySelector('.again')?.addEventListener('click', () => { st = { week: seed.week, i: 0, yes: [] }; save(st); history.replaceState(null, '', location.pathname); main.classList.remove('fin'); show(); });
     end.querySelector('.share')?.addEventListener('click', share);
+    // 빼기: 고른 짝꿍에서 지우고 끝 화면을 다시 그린다
+    end.querySelectorAll('.del').forEach((b) => b.addEventListener('click', () => {
+      const li = b.closest('li'), name = li.querySelector('b').textContent;
+      st.yes = st.yes.filter((x) => x !== li.dataset.slug); save(st);
+      showEnd(st.yes, opts); say(`${josa(name, '을', '를')} 뺐어요`);
+    }));
     mountMap(end, seed, seed.dates.filter((x) => st.yes.includes(x.slug)));
     end.querySelector('.prev')?.addEventListener('click', () => { main.classList.remove('fin'); undo(); });
     paint(); end.focus({ preventScroll: true });

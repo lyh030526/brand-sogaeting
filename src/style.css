@@ -224,3 +224,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .near{margin:0;padding:0 0 0 20px;display:grid;gap:6px}.near a{display:flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
 .near b{font-size:15px}.near span{font-size:13px;color:var(--mute)}.near a:hover b{text-decoration:underline}
 .me-dot{display:block;width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+
+/* 고른 짝꿍 빼기 */
+.ph{display:flex;align-items:flex-start;gap:10px}
+.del{min-height:44px;padding:0 14px;font-size:14px;border-color:var(--line);color:var(--mute);flex:none}
+.del:hover{color:var(--ink);border-color:var(--ink)}

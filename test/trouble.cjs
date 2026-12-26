@@ -48,13 +48,13 @@ const results = []; const check = (name, ok, got) => results.push({ name, ok: !!
   if (had) fs.writeFileSync('data/status.json', had); else fs.rmSync('data/status.json'); build();
 
   // 9. 화면 동작이 늦게 올 때: 먼저 알리고, 5초 뒤 카드를 모두 펼친다
-  p = await page(); await p.route('**/app.js', async (r) => { await new Promise((f) => setTimeout(f, 7000)); r.continue().catch(() => {}); });
+  p = await page(); await p.route('**/app.js*', async (r) => { await new Promise((f) => setTimeout(f, 7000)); r.continue().catch(() => {}); });
   await p.goto(SEED, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(500);
   const w1 = await p.textContent('.wait .w1'), d1 = await p.isVisible('.deck');
   await p.waitForTimeout(5000);
   check('느린 응답', w1.includes('준비하고') && !d1 && (await p.isVisible('.wait .w2')) && (await p.isVisible('.deck')), `${w1} → ${await p.textContent('.wait .w2')}`);
   // 10. 화면 동작 파일을 못 받을 때: 곧바로 알리고 카드를 펼친다
-  p = await page(); await p.route('**/app.js', (r) => r.abort()); await p.goto(SEED); await p.waitForTimeout(500);
+  p = await page(); await p.route('**/app.js*', (r) => r.abort()); await p.goto(SEED); await p.waitForTimeout(500);
   check('동작 파일 못 받음', (await p.isVisible('.wait .w2')) && (await p.isVisible('.deck')), await p.textContent('.wait .w2'));
 
   // 11~12. 가까운 매장 지도: 가짜 카카오맵으로 위치 거부(서울시청 기준)와 지도 못 받음
@@ -70,6 +70,12 @@ const results = []; const check = (name, ok, got) => results.push({ name, ok: !!
   const m2 = await p.textContent('.mapmsg');
   check('지도: 못 받음', m2.includes('불러오지 못했어요') && (await p.isEnabled('.mapbtn')), m2);
   build();
+  // 13. 고른 짝꿍 빼기: 끝 화면에서 빼면 내 짝꿍에서도 빠진다
+  p = await page(); await p.goto(SEED); for (let i = 0; i < 8; i++) { await p.click(i < 2 ? '.act .yes' : '.act .no'); await p.waitForTimeout(300); }
+  await p.click('.picked li .del'); await p.waitForTimeout(200);
+  const left = await p.$$eval('.picked li', (l) => l.length);
+  await p.goto(B + '/me/'); await p.waitForTimeout(200); const me = await p.$$eval('.picked li', (l) => l.length);
+  check('짝꿍 빼기', left === 1 && me === 1 && (await p.isHidden('.next').catch(() => true)), `끝 화면 ${left}곳, 내 짝꿍 ${me}곳`);
 
   await b.close(); srv.close();
   for (const r of results) console.log(r.ok ? '통과' : '실패', r.name, '|', r.got);
