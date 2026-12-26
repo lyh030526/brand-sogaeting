@@ -37,7 +37,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           # 카카오맵 JavaScript 키 (사이트 주소로 묶인 공개용 키). 없으면 지도 버튼 없이 매장 링크만
-          KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY }}
+          KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY || vars.KAKAO_JS_KEY }}
       - run: node scripts/readme.mjs
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
