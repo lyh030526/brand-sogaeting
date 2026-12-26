@@ -4,7 +4,7 @@
 
 좋아하는 브랜드 하나를 고르면, AI 6곳이 그 브랜드를 말할 때 **같은 답변에 함께 꺼낸 덜 알려진 브랜드**를 소개팅 상대처럼 한 장씩 보여 드립니다. 마음에 들면 하트, 아니면 넘기기.
 
-**[사이트 열기](https://lyh030526.github.io/brand-sogaeting/)** · 시연 영상 (올린 뒤 적기) · 데이터 [GenRank.com](https://www.genrank.com)
+**[사이트 열기](https://lyh030526.github.io/brand-sogaeting/)** · **[시연 영상 30초](https://youtube.com/shorts/um1armE0vAk)** · 데이터 [GenRank.com](https://www.genrank.com)
 
 ### 1분 요약
 
