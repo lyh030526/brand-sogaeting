@@ -125,10 +125,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .cat{margin-top:26px}
 .cat h3{margin:0;font-size:19px;display:flex;flex-direction:column}.cat h3 span{font-size:13px;color:var(--mute);font-weight:400}
 /* 브랜드 타일: 폰에서 두 칸 */
-.seeds{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.seeds a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:68px;padding:12px 14px;border-radius:16px;background:var(--soft);text-decoration:none;transition:background .15s}
-.seeds a:hover,.seeds a:focus-visible{background:light-dark(#ffe9ec,#3a1d24)}
-.seeds b{font-size:16px;line-height:1.3}.seeds small{color:var(--mute);font-size:13px}
+.seeds{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.seeds li{border-bottom:1px solid var(--line)}.seeds a{display:grid;grid-template-columns:7.6em 1fr;align-items:baseline;gap:4px 14px;min-height:52px;padding:13px 2px;text-decoration:none;transition:color .15s}
+.seeds a:hover b,.seeds a:focus-visible b{color:var(--hot2)}
+.seeds b{font-size:17px;line-height:1.3}.seeds .to{color:var(--mute);font-size:14px;line-height:1.4}.seeds .to::before{content:'→ ';color:var(--hot2)}
 .mep{max-width:720px;margin:0 auto;padding:0 16px}
 .mep h1{font:400 clamp(28px,6vw,40px)/1.1 var(--display);margin:4px 0 8px}
 .mep .lead{color:var(--mute);margin:0 0 16px}

@@ -85,7 +85,7 @@ ${moments(d, href)}</div>
 <label class="find" for="find">${I.search}<input id="find" type="search" placeholder="브랜드 이름 찾기" autocomplete="off"></label>
 <div class="tabs" role="tablist" aria-label="분류"><button type="button" role="tab" aria-selected="true" data-g="">전체</button>${d.shelves.map((g) => `<button type="button" role="tab" aria-selected="false" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
 ${d.cats.map((c) => `<section class="cat" data-g="${esc(c.shelf)}"><h3><span>${esc(c.shelf)}</span><a href="${esc(href('cat', c.key))}">${esc(c.name)}</a></h3>${ext(gCategory(c.key), `GenRank ${esc(c.name)} 순위 ${I.out}`, 'gr')}
-<ul class="seeds">${d.seeds.filter((x) => x.cat === c.key).map((x) => `<li data-n="${esc(x.name)}" data-slug="${esc(x.slug)}"><a href="${esc(href('seed', x.slug))}"><b>${esc(x.name)}</b><small>짝꿍 ${x.dates.length}곳${x.isNew ? ' · 새로' : ''}</small></a></li>`).join('')}</ul></section>`).join('')}
+<ul class="seeds">${d.seeds.filter((x) => x.cat === c.key).map((x) => `<li data-n="${esc(x.name)}" data-slug="${esc(x.slug)}"><a href="${esc(href('seed', x.slug))}"><b>${esc(x.name)}</b><span class="to">${x.dates.slice(0, 3).map((y) => esc(y.name)).join(', ')}${x.dates.length > 3 ? ` 외 ${x.dates.length - 3}곳` : ''}${x.isNew ? ' · 새로' : ''}</span>${I.arrow ?? ''}</a></li>`).join('')}</ul></section>`).join('')}
 <p class="none" hidden>찾는 브랜드가 아직 없어요. 같은 분야의 다른 브랜드를 골라 보세요. 브랜드는 매주 늘어나요.</p>
 <noscript><p class="note">자바스크립트가 꺼져 있어 찾기와 탭은 안 돼요. 아래 목록에서 바로 고를 수 있어요.</p></noscript>
 </section>
