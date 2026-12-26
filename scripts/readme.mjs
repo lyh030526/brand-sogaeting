@@ -1,7 +1,8 @@
 // README의 숫자를 이번 주 data/matches.json 으로 다시 쓴다. 매주 작업이 사이트를 새로 만들 때 함께 부른다.
 // - <!--n:이름-->값<!--/n--> : 값 하나
+// - <!-- auto:top --> ... <!-- /auto:top --> : 이번 주 가장 의외의 짝꿍 5
 // - <!-- auto:facts --> ... <!-- /auto:facts --> : "숫자로 본 AI의 짝꿍" 본문 전체
-import fs from 'node:fs'; import path from 'node:path'; import { josa } from '../src/render.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { josa, surprises } from '../src/render.mjs';
 const reul = (w) => josa(w, '을', '를');
 
 const d = JSON.parse(fs.readFileSync('data/matches.json')), f = d.facts;
@@ -47,6 +48,8 @@ ${f.regulars.slice(0, 6).map((r) => `- ${r.cat}: **${r.name}** (${r.of}곳 중 $
 
 let s = fs.readFileSync('README.md', 'utf8'), changed = 0;
 s = s.replace(/<!--n:(\w+)-->([\s\S]*?)<!--\/n-->/g, (all, k, old) => { if (!(k in val)) return all; if (String(val[k]) !== old) changed++; return `<!--n:${k}-->${val[k]}<!--/n-->`; });
+const top = surprises(d).map(({ s: a, x, vs, times }, i) => `${i + 1}. AI는 **${a.name}**${reul(a.name).slice(-1)} 말할 때 ${vs.field} ${vs.rank}위 ${vs.name}(답변 ${vs.answers}개)보다 ${x.rank}위 **${x.name}**(${x.answers}개)${reul(x.name).slice(-1)} **${times}배** 더 자주 함께 말함`).join('\n');
+s = s.replace(/(<!-- auto:top -->\n)[\s\S]*?(\n<!-- \/auto:top -->)/, (all, a, b) => { const next = a + top + b; if (next !== all) changed++; return next; });
 s = s.replace(/(<!-- auto:facts -->\n)[\s\S]*?(\n<!-- \/auto:facts -->)/, (all, a, b) => { const next = a + facts + b; if (next !== all) changed++; return next; });
 fs.writeFileSync('README.md', s);
 console.log(`README: ${week}, 바뀐 곳 ${changed}`);

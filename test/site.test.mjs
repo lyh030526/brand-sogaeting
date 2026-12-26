@@ -104,3 +104,11 @@ test('빈 결과: 짝꿍이 없으면 빈 카드 대신 이유와 다른 브랜�
 test('카카오 지도 키는 HTML에 없다', () => {
   for (const p of pages) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /appkey=|kakao-key|name="map" content="[0-9a-f]{32}/, p);
 });
+
+test('첫 화면: 이번 주 가장 의외의 짝꿍 순위와 보내기, 분야·질문 페이지는 자기 공유 그림', () => {
+  const h = fs.readFileSync('dist/index.html', 'utf8');
+  assert.ok(h.includes('id="top"'), '순위 칸');
+  assert.ok((h.match(/<span class="rk">/g) ?? []).length >= 3, '순위 3개 이상');
+  assert.ok(h.includes('class="pill tshare"'), '보내기 버튼');
+  for (const p of pages.filter((x) => /dist\/(c|q)\//.test(x))) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /og\/home\.png/, `${p} 자기 그림`);
+});

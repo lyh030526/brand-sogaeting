@@ -113,9 +113,21 @@ function mountQuiz() {
   });
 }
 
+function mountTop() {
+  const b = document.querySelector('.tshare'), msg = document.querySelector('.tmsg');
+  if (!b) return;
+  b.hidden = false;
+  b.addEventListener('click', async () => {
+    const lines = [...document.querySelectorAll('.top li')].map((li, i) => `${i + 1}. ${li.querySelector('.ln').textContent} ${li.querySelector('.hd').textContent}`);
+    const text = `AI는 유명한 1위보다 이 브랜드를 더 자주 함께 말했어요 (브랜드 소개팅, 출처: GenRank.com)\n${lines.join('\n')}`, url = `${location.origin}${location.pathname}#top`;
+    if (navigator.share) { try { await navigator.share({ title: '이번 주 가장 의외의 짝꿍', text, url }); } catch { /* 닫음 */ } return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = '순위를 복사했어요. 붙여 넣어 보내 주세요.'; } catch { msg.textContent = `이 주소를 보내 주세요: ${url}`; }
+  });
+}
+
 function mountHome() {
   document.querySelector('main.home').classList.add('js');
-  mountQuiz();
+  mountQuiz(); mountTop();
   const input = document.getElementById('find'), tabs = [...document.querySelectorAll('.tabs button')];
   const groups = [...document.querySelectorAll('.pick .cat')], none = document.querySelector('.none');
   let g = '';

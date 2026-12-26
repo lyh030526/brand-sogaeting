@@ -1,6 +1,6 @@
 // data/matches.json -> dist/ (정적 HTML, 검색에 잡히도록 화면을 미리 그린다)
 //   --preview : 주소 뒤 #로 움직이는 한 장짜리 미리보기 preview/index.html
-import fs from 'node:fs'; import { home, seedPage, pairPage, mePage, catPage, questionPage, questionsOf, meta, esc } from '../src/render.mjs';
+import fs from 'node:fs'; import { home, seedPage, pairPage, mePage, catPage, questionPage, questionsOf, ogName, meta, esc } from '../src/render.mjs';
 const d = JSON.parse(fs.readFileSync('data/matches.json'));
 // 지난 받기가 실패했으면 화면에 알린다 (scripts/fetch.mjs 가 남긴 기록)
 d.status = fs.existsSync('data/status.json') ? JSON.parse(fs.readFileSync('data/status.json')) : null;
@@ -46,9 +46,10 @@ for (const s of d.seeds) {
   out(`/b/${s.slug}/`, doc(meta('seed', s), p, `s-${s.id}`, seedPage(d, s, href), { week: d.week, seeds: [s] }));
   for (const x of s.dates) { const q = `${p}${enc(x.slug)}/`; paths.push(q); out(`/b/${s.slug}/${x.slug}/`, doc(meta('pair', s, x), q, `s-${s.id}`, pairPage(d, s, x, href))); }
 }
-// 분야 페이지와 질문 페이지 (검색에서 바로 들어오도록)
-for (const c of d.cats) { const p = `/c/${enc(c.key)}/`; paths.push(p); out(`/c/${c.key}/`, doc(meta('cat', c), p, 'home', catPage(d, c, href))); }
-for (const q of questionsOf(d)) { const p = `/q/${enc(q.slug)}/`; paths.push(p); out(`/q/${q.slug}/`, doc(meta('q', q), p, 'home', questionPage(d, q, href))); }
+// 분야 페이지와 질문 페이지 (검색에서 바로 들어오도록). 공유 그림은 페이지마다 따로(scripts/og.mjs), 아직 없으면 첫 화면 그림
+const ogOr = (k) => (fs.existsSync(`public/og/${k}.png`) ? k : 'home');
+for (const c of d.cats) { const p = `/c/${enc(c.key)}/`; paths.push(p); out(`/c/${c.key}/`, doc(meta('cat', c), p, ogOr(`c-${ogName(c.key)}`), catPage(d, c, href))); }
+for (const q of questionsOf(d)) { const p = `/q/${enc(q.slug)}/`; paths.push(p); out(`/q/${q.slug}/`, doc(meta('q', q), p, ogOr(`q-${ogName(q.slug)}`), questionPage(d, q, href))); }
 // 내 짝꿍: 이 기기 기록을 그리려고 이름·분야·사이트만 담은 작은 데이터를 싣는다 (검색엔진에는 숨긴다)
 const lite = { week: d.week, seeds: d.seeds.map(({ slug, name, shelf, week, dates }) => ({ slug, name, shelf, week, dates: dates.map(({ slug, name, field, rank }) => ({ slug, name, field, rank })) })) };
 out('/me/', doc(meta('me'), '/me/', 'home', mePage(d, href), lite).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'));

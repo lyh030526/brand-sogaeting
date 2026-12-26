@@ -82,6 +82,7 @@ ${weekly(d)}</div>
 <p class="demo-src">예시 출처: ${ext(gEntity(ex.slug), esc(ex.name))}와 ${ext(gEntity(x.slug), esc(x.name))}의 GenRank.com 페이지${x.quote ? ` · 함께 나온 ${ext(gQuestion(x.quote.qslug), 'GenRank 질문')}` : ''} · ${esc(shortWeek(d.week))} 측정</p>
 </section>
 <section class="when"><h2>이럴 때 열어 보세요</h2>${moments(d, href)}</section>
+${topList(d, href)}
 <section class="mine" hidden><h2>이어서 하기</h2><ul></ul><a class="pill" href="${esc(href('me'))}">내 짝꿍 모아 보기</a></section>
 <section class="pick" id="pick"><h2>누구를 좋아하세요?</h2>
 <label class="find" for="find">${I.search}<input id="find" type="search" placeholder="브랜드 이름 찾기" autocomplete="off"></label>
@@ -103,12 +104,31 @@ ${rules(d.week, d)}</section>
 }
 
 // 첫 화면 한 줄 발견: 순위표와 AI의 짝이 다르다는 걸 바로 보여 준다
+// 이번 주 가장 의외의 짝꿍: 분야 순위가 높은 유명 브랜드보다 덜 알려진 짝꿍을 몇 배 더 자주 함께 말했나 (유명 쪽 답변 5개 이상만)
+export function surprises(d, n = 5) {
+  return d.seeds.filter((s) => s.find?.kind === 'beat' && s.find.vs.answers >= 5).map((s) => {
+    const x = s.dates.find((y) => y.slug === s.find.date);
+    return x && { s, x, vs: s.find.vs, times: Math.floor((x.answers / s.find.vs.answers) * 10) / 10 };
+  }).filter(Boolean).sort((a, b) => b.times - a.times || b.x.rank - a.x.rank).slice(0, n);
+}
+function topList(d, href) {
+  const L = surprises(d);
+  if (!L.length) return '';
+  return `<section class="top" id="top"><p class="eye">이번 주 가장 의외의 짝꿍 · ${esc(weekText(d.week))}</p>
+<h2>AI는 유명한 1위보다<br>이 브랜드를 더 자주 함께 말했어요</h2>
+<ol>${L.map(({ s, x, vs, times }, i) => `<li><span class="rk">${i + 1}</span><div><p class="ln">AI는 ${ext(gEntity(s.slug), esc(reul(s.name)))} 말할 때</p>
+<p class="hd">${esc(vs.field)} ${vs.rank}위 ${ext(gEntity(vs.slug), esc(vs.name))}보다 ${x.rank}위 ${ext(gEntity(x.slug), `<b>${esc(reul(x.name))}</b>`)} <em>${times}배</em> 더 자주</p>
+<p class="sm">AI 답변 ${x.answers}개 대 ${vs.answers}개 · <a href="${esc(href('seed', s.slug))}">${esc(s.name)} 소개팅 보기 →</a></p></div></li>`).join('')}</ol>
+<p class="tshare-row"><button type="button" class="pill tshare" hidden>${I.share ?? ''}이 순위 친구에게 보내기</button><span class="tmsg" role="status"></span></p>
+<p class="src">${source(d.week)} · 매주 측정이 바뀌면 순위도 바뀌어요</p></section>`;
+}
+
 // 다시 올 이유: 매주 바뀌는 것을 첫 화면에 날짜와 함께
 function weekly(d) {
   const [y, m, dd] = String(d.week).split('-').map(Number);
   const nx = y ? new Date(Date.UTC(y, m - 1, dd + 7)) : null;
   const fresh = d.seeds.reduce((n, s) => n + s.dates.filter((x) => x.isNew).length, 0);
-  return `<p class="weekly"><b>${fresh ? `이번 주 새 짝꿍 ${fresh}곳` : '매주 새로 바뀌어요'}</b><span>지금은 ${esc(shortWeek(d.week))} AI 답변. ${nx ? `${nx.getUTCMonth() + 1}월 ${nx.getUTCDate()}일 주` : '다음 주'} 측정이 나오면 짝꿍과 퀴즈가 바뀌고, 새로 온 상대에 "이번 주 새 짝꿍" 표시가 붙어요.</span></p>`;
+  return `<p class="weekly"><b>${fresh ? `이번 주 새 짝꿍 ${fresh}곳` : '매주 새로 바뀌어요'}</b><span>지금은 ${esc(shortWeek(d.week))} AI 답변. ${nx ? `${nx.getUTCMonth() + 1}월 ${nx.getUTCDate()}일 주` : '다음 주'} 측정이 나오면 짝꿍·퀴즈·<a href="#top">가장 의외의 짝꿍 순위</a>가 바뀌고, 새로 온 상대에 "이번 주 새 짝꿍" 표시가 붙어요.</span></p>`;
 }
 
 // 이럴 때 열어 보세요: 쓰는 사람이 이 서비스를 여는 순간
@@ -236,6 +256,8 @@ ${qs.length ? `<h2 class="sh">이 분야에서 AI에게 물은 질문</h2><ul cl
 }
 
 // 카드에 인용한 질문 모음 (질문마다 페이지 하나)
+// 공유 그림 파일 이름: 영문·숫자·-만, 나머지는 짧은 해시
+export const ogName = (k) => (/^[a-z0-9-]{1,80}$/.test(k) ? k : [...String(k)].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36));
 export function questionsOf(d) {
   const m = new Map();
   for (const s of d.seeds) for (const x of s.dates) {

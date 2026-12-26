@@ -250,3 +250,18 @@ a.mini{text-decoration:none}a.mini:hover .go,a.mini:focus-visible .go{text-decor
 .when .moments{max-width:none;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .when .moments a{background:var(--soft);color:var(--ink);padding:14px 16px;min-height:72px;justify-content:center}.when .moments span{color:var(--mute)}.when .moments b{color:var(--hot2)}
 @media (max-width:640px){.hero{grid-template-areas:'in' 'demo' 'hact' 'src';row-gap:18px;padding-top:24px}.hero .demo{height:auto;max-width:300px;width:calc(100% - 30px);justify-self:center;margin:4px 0 22px}.hero .demo .mini{position:relative;inset:auto;gap:10px}.hero .hact{justify-self:start}.hero .demo-src{justify-self:start}.mini .mb+.go{margin-top:auto}}
+
+/* 이번 주 가장 의외의 짝꿍 */
+.top{padding:36px max(5vw,16px) 8px;max-width:1080px;margin:0 auto}
+.top h2{font:400 clamp(26px,4.6vw,36px)/1.2 var(--display);margin:4px 0 16px}
+.top ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.top li{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.top .rk{font:400 30px/1 var(--display);color:var(--hot2)}
+.top p{margin:0}.top .ln{font-size:14px;color:var(--mute)}.top .ln a{color:inherit}
+.top .hd{font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all}.top .hd a{color:inherit;text-decoration-thickness:1px}.top .hd b{color:var(--hot2)}
+.top .hd em{font-style:normal;background:var(--sun);color:#15131a;padding:0 5px;border-radius:4px;white-space:nowrap}
+.top .sm{font-size:14px;color:var(--mute);margin-top:4px}.top .sm a{color:var(--ink);font-weight:700}
+.tshare-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}.tmsg{font-size:14px;color:var(--mute)}
+.top .src{font-size:13px;color:var(--mute);margin-top:12px}
+.weekly a{color:#fff;font-weight:700}
+.tshare{min-height:44px}
