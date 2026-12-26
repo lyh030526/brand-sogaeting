@@ -73,6 +73,7 @@ export function home(d, href) {
 <p class="lead">늘 사던 브랜드가 슬슬 질릴 때, 다음에 사 볼 브랜드를 광고 말고 AI 답변으로 찾아 드려요. AI 6곳이 내 브랜드를 말하며 함께 꺼낸, 아직 덜 알려진 곳을 한 장씩 보여 줘요.</p>
 ${hook(d)}
 <div class="ctas"><a class="cta" href="#pick">브랜드 고르기</a><a class="cta2" href="#quiz">이번 주 퀴즈</a></div>
+${weekly(d)}
 ${moments(d, href)}</div>
 <div class="demo" aria-hidden="true"><div class="ghost g2"></div><div class="ghost g1"></div>
 <div class="mini"><p class="tag">${esc(reul(ex.name))} 좋아한다면</p><div class="who"><b>${esc(x.name)}</b></div>
@@ -101,9 +102,21 @@ ${rules(d.week, d)}</section>
 
 // 첫 화면 한 줄 발견: 순위표와 AI의 짝이 다르다는 걸 바로 보여 준다
 function hook(d) {
-  const s = d.seeds.find((x) => x.name === '블루보틀' && x.find?.kind === 'beat') ?? d.seeds.find((x) => x.find?.kind === 'beat');
+  // 첫 화면 머리기사: 누구나 아는 스타벅스로 "몇 배"를 크게 (없으면 블루보틀, 그다음 아무 발견)
+  const pick = (n) => d.seeds.find((x) => x.name === n && x.find?.kind === 'beat');
+  const s = pick('스타벅스') ?? pick('블루보틀') ?? d.seeds.find((x) => x.find?.kind === 'beat');
   const x = s && s.dates.find((y) => y.slug === s.find.date);
-  return x ? `<p class="hook">AI는 ${esc(reul(s.name))} 말할 때 ${esc(s.find.vs.field)} ${s.find.vs.rank}위 ${esc(s.find.vs.name)}보다 ${x.rank}위 <b>${esc(reul(x.name))}</b> 더 자주 꺼내요. 좋아하는 브랜드 ${d.facts.seeds}곳 중 ${d.facts.beat}곳이 이래요.</p>` : '';
+  if (!x) return '';
+  const times = Math.floor((x.answers / s.find.vs.answers) * 10) / 10;
+  return `<div class="hook"><p class="hk">AI는 ${esc(reul(s.name))} 말할 때 ${esc(s.find.vs.field)} ${s.find.vs.rank}위 ${esc(s.find.vs.name)}보다 ${x.rank}위 <b>${esc(reul(x.name))}</b> <em>${times}배</em> 더 자주 꺼내요</p><p class="hs">AI 답변 ${x.answers}개 대 ${s.find.vs.answers}개. 좋아하는 브랜드 ${d.facts.seeds}곳 중 <b>${d.facts.beat}곳</b>이 이렇게, 순위표의 유명한 곳보다 덜 알려진 짝꿍을 더 자주 함께 말해요.</p></div>`;
+}
+
+// 다시 올 이유: 매주 바뀌는 것을 첫 화면에 날짜와 함께
+function weekly(d) {
+  const [y, m, dd] = String(d.week).split('-').map(Number);
+  const nx = y ? new Date(Date.UTC(y, m - 1, dd + 7)) : null;
+  const fresh = d.seeds.reduce((n, s) => n + s.dates.filter((x) => x.isNew).length, 0);
+  return `<p class="weekly"><b>${fresh ? `이번 주 새 짝꿍 ${fresh}곳` : '매주 새로 바뀌어요'}</b><span>지금은 ${esc(shortWeek(d.week))} AI 답변. ${nx ? `${nx.getUTCMonth() + 1}월 ${nx.getUTCDate()}일 주` : '다음 주'} 측정이 나오면 짝꿍과 퀴즈가 바뀌고, 새로 온 상대에 "이번 주 새 짝꿍" 표시가 붙어요.</span></p>`;
 }
 
 // 이럴 때 열어 보세요: 쓰는 사람이 이 서비스를 여는 순간

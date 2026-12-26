@@ -17,6 +17,11 @@ test('페이지마다 제목, 설명, 주소, 공유 그림', () => {
     const og = h.match(/<meta property="og:image" content="https:\/\/example\.com\/og\/([^"]+)">/);
     assert.ok(og && fs.existsSync(`dist/og/${og[1]}`), `${p} 공유 그림`);
   }
+  // 주소마다 제목과 설명이 서로 다르다 (복사해 둔 같은 값이 아니다)
+  const all = pages.filter((x) => !x.endsWith('404.html')).map((p) => fs.readFileSync(p, 'utf8'));
+  const titles = new Set(all.map((h) => h.match(/<title>([^<]+)/)[1])), descs = new Set(all.map((h) => h.match(/name="description" content="([^"]+)/)[1]));
+  assert.equal(titles.size, all.length, '제목이 겹치는 페이지');
+  assert.equal(descs.size, all.length, '설명이 겹치는 페이지');
 });
 
 test('데이터가 나오는 페이지마다 출처와 측정 주', () => {
