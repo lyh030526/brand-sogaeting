@@ -1,6 +1,6 @@
 // data/matches.json -> dist/ (정적 HTML, 검색에 잡히도록 화면을 미리 그린다)
 //   --preview : 주소 뒤 #로 움직이는 한 장짜리 미리보기 preview/index.html
-import fs from 'node:fs'; import { home, seedPage, pairPage, mePage, meta, esc } from '../src/render.mjs';
+import fs from 'node:fs'; import { home, seedPage, pairPage, mePage, catPage, questionPage, questionsOf, meta, esc } from '../src/render.mjs';
 const d = JSON.parse(fs.readFileSync('data/matches.json'));
 // 지난 받기가 실패했으면 화면에 알린다 (scripts/fetch.mjs 가 남긴 기록)
 d.status = fs.existsSync('data/status.json') ? JSON.parse(fs.readFileSync('data/status.json')) : null;
@@ -14,7 +14,7 @@ if (process.argv.includes('--preview')) {
   const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, '');
   const js = `${strip(fs.readFileSync('src/render.mjs', 'utf8'))}\n${strip(fs.readFileSync('src/app.js', 'utf8'))}
 const D = ${safe(d)}, app = document.getElementById('app');
-const href = (k, a, b) => k === 'home' ? '#/' : k === 'me' ? '#/me' : k === 'seed' ? '#/b/' + encodeURIComponent(a) : '#/b/' + encodeURIComponent(a) + '/' + encodeURIComponent(b);
+const href = (k, a, b) => k === 'home' ? '#/' : k === 'me' ? '#/me' : k === 'cat' || k === 'q' ? '#/' : k === 'seed' ? '#/b/' + encodeURIComponent(a) : '#/b/' + encodeURIComponent(a) + '/' + encodeURIComponent(b);
 const route = () => { const p = location.hash.replace(/^#\\/?/, '').split('/').map(decodeURIComponent);
   const s = p[0] === 'b' && D.seeds.find((x) => x.slug === p[1]), x = s && p[2] && s.dates.find((y) => y.slug === p[2]);
   app.innerHTML = x ? pairPage(D, s, x, href) : s ? seedPage(D, s, href) : p[0] === 'me' ? mePage(D, href) : home(D, href); scrollTo(0, 0);
@@ -26,8 +26,8 @@ addEventListener('hashchange', route); route();`.replace(/<\/script/g, '<\\/scri
 
 const site = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/$/, ''), base = new URL(site).pathname.replace(/\/$/, '');
 const enc = encodeURIComponent;
-const href = (k, a, b) => k === 'home' ? `${base}/` : k === 'me' ? `${base}/me/` : k === 'seed' ? `${base}/b/${enc(a)}/` : `${base}/b/${enc(a)}/${enc(b)}/`;
-const doc = ({ title, desc }, path, og, body, data) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(site + path)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="브랜드 소개팅"><meta property="og:url" content="${esc(site + path)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(`${site}/og/${og}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e02a40">${FONT}<style>${css}</style><script>document.documentElement.classList.add('j');setTimeout(()=>{if(!document.querySelector('main.js'))document.documentElement.classList.add('slow')},5000)</script></head><body>${body}${data !== undefined ? `${data ? `<script type="application/json" id="data">${safe(data)}</script>` : ''}<script type="module">const enc=encodeURIComponent;import('${base}/app.js').then(({mount})=>mount({href:(k,a,b)=>k==='home'?'${base}/':k==='me'?'${base}/me/':k==='cat'?'${base}/c/'+enc(a)+'/':k==='seed'?'${base}/b/'+enc(a)+'/':'${base}/b/'+enc(a)+'/'+enc(b)+'/'})).catch(()=>document.documentElement.classList.add('slow'))</script>` : ''}</body></html>`;
+const href = (k, a, b) => k === 'home' ? `${base}/` : k === 'me' ? `${base}/me/` : k === 'cat' ? `${base}/c/${enc(a)}/` : k === 'q' ? `${base}/q/${enc(a)}/` : k === 'seed' ? `${base}/b/${enc(a)}/` : `${base}/b/${enc(a)}/${enc(b)}/`;
+const doc = ({ title, desc }, path, og, body, data) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(site + path)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="브랜드 소개팅"><meta property="og:url" content="${esc(site + path)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(`${site}/og/${og}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e02a40">${FONT}<style>${css}</style><script>document.documentElement.classList.add('j');setTimeout(()=>{if(!document.querySelector('main.js'))document.documentElement.classList.add('slow')},5000)</script></head><body>${body}${data !== undefined ? `${data ? `<script type="application/json" id="data">${safe(data)}</script>` : ''}<script type="module">const enc=encodeURIComponent;import('${base}/app.js').then(({mount})=>mount({href:(k,a,b)=>k==='home'?'${base}/':k==='me'?'${base}/me/':k==='cat'?'${base}/c/'+enc(a)+'/':k==='q'?'${base}/q/'+enc(a)+'/':k==='seed'?'${base}/b/'+enc(a)+'/':'${base}/b/'+enc(a)+'/'+enc(b)+'/'})).catch(()=>document.documentElement.classList.add('slow'))</script>` : ''}</body></html>`;
 
 fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist');
 const out = (p, s) => { fs.mkdirSync(`dist${p}`, { recursive: true }); fs.writeFileSync(`dist${p}index.html`, s); };
@@ -38,6 +38,9 @@ for (const s of d.seeds) {
   out(`/b/${s.slug}/`, doc(meta('seed', s), p, `s-${s.id}`, seedPage(d, s, href), { week: d.week, seeds: [s] }));
   for (const x of s.dates) { const q = `${p}${enc(x.slug)}/`; paths.push(q); out(`/b/${s.slug}/${x.slug}/`, doc(meta('pair', s, x), q, `s-${s.id}`, pairPage(d, s, x, href))); }
 }
+// 분야 페이지와 질문 페이지 (검색에서 바로 들어오도록)
+for (const c of d.cats) { const p = `/c/${enc(c.key)}/`; paths.push(p); out(`/c/${c.key}/`, doc(meta('cat', c), p, 'home', catPage(d, c, href))); }
+for (const q of questionsOf(d)) { const p = `/q/${enc(q.slug)}/`; paths.push(p); out(`/q/${q.slug}/`, doc(meta('q', q), p, 'home', questionPage(d, q, href))); }
 // 내 짝꿍: 이 기기 기록을 그리려고 이름·분야·사이트만 담은 작은 데이터를 싣는다 (검색엔진에는 숨긴다)
 const lite = { week: d.week, seeds: d.seeds.map(({ slug, name, shelf, week, dates }) => ({ slug, name, shelf, week, dates: dates.map(({ slug, name, field, rank }) => ({ slug, name, field, rank })) })) };
 out('/me/', doc(meta('me'), '/me/', 'home', mePage(d, href), lite).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'));

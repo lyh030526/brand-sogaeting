@@ -200,3 +200,19 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .j main.seed:not(.js) .wait{display:block}
 .j:not(.slow) main.seed:not(.js) .deck{display:none}
 .wait .w2,.slow .wait .w1{display:none}.slow .wait .w2{display:inline}
+
+/* 첫 화면 발견, 다음 할 일, 분야·질문 페이지 */
+.hook{margin:0 0 20px;padding:12px 14px;border-radius:14px;background:#fff;color:#15131a;font-size:15px;max-width:30em}.hook b{color:#c8283a}
+.cat h3 a{text-decoration:none}.cat h3 a:hover{text-decoration:underline}
+.next{margin:0 0 20px;padding:16px;border-radius:20px;border:1.5px solid var(--hot);display:grid;gap:10px}
+.next p{margin:0;font-size:17px;display:flex;flex-direction:column}.next p b{font-size:13px;color:var(--hot2)}
+.next .ics{background:var(--hot);border-color:var(--hot);color:#fff}.next small{font-size:13px;color:var(--mute)}
+.catp,.qp{max-width:720px;margin:0 auto;padding:0 16px 24px}
+.catp h1,.qp h1{font:400 clamp(28px,6vw,38px)/1.15 var(--display);margin:4px 0 10px}
+.catp .lead,.qp .lead{color:var(--mute);margin:0 0 18px}.catp .lead a,.qp .lead a{color:var(--ink);font-weight:700}
+.cl,.ql,.qa{list-style:none;margin:0;padding:0}
+.cl>li{padding:16px 0;border-bottom:1px solid var(--line)}.cl h2{margin:0 0 4px;font:400 24px var(--display)}.cl h2 a{text-decoration:none}
+.pk{margin:0 0 10px;color:var(--mute);font-size:15px}.pk a{color:var(--ink)}
+.sh{font:400 24px var(--display);margin:28px 0 8px}
+.ql li a{display:flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qa>li{padding:14px 0;border-bottom:1px solid var(--line)}.pr{margin:0 0 8px;font-weight:700}.pr small{font-weight:400;color:var(--mute);font-size:13px}

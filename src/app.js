@@ -19,6 +19,25 @@ export function savedAll() {
   return out;
 }
 
+// 다음 할 일을 휴대폰 달력에: 다가오는 토요일 오후 2~4시, 고른 곳과 지도(또는 쇼핑) 링크를 메모로
+export function icsText(seed, list, now = new Date()) {
+  const sat = new Date(now); sat.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7 || 7));
+  const day = `${sat.getFullYear()}${String(sat.getMonth() + 1).padStart(2, '0')}${String(sat.getDate()).padStart(2, '0')}`;
+  const store = ['패션', '뷰티', '커피', '리빙', '아웃도어'].includes(seed.shelf);
+  const link = (n) => store ? `https://map.kakao.com/link/search/${encodeURIComponent(n)}` : `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(n)}`;
+  const esc = (t) => String(t).replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
+  const note = [`${seed.name} 좋아하는 내가 고른 짝꿍 (브랜드 소개팅, 출처: GenRank.com)`, ...list.map((x) => `${x.name} (${x.field} ${x.rank}위): ${link(x.name)}`)].join('\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//brand-sogaeting//KO', 'BEGIN:VEVENT', `UID:${day}-${encodeURIComponent(seed.slug)}@brand-sogaeting`, `DTSTAMP:${now.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART:${day}T140000`, `DTEND:${day}T160000`, `SUMMARY:${esc(store ? `${list[0].name} 가 보기` : `${list[0].name} 사 보기`)}${list.length > 1 ? esc(` 외 ${list.length - 1}곳`) : ''}`, `DESCRIPTION:${esc(note)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+function addToCalendar(seed, list) {
+  if (!list.length) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([icsText(seed, list)], { type: 'text/calendar' }));
+  a.download = "brand-sogaeting.ics"; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 // 이번 주 짝꿍 퀴즈: 고르면 바로 정답을 열고, 다 풀면 점수와 보내기
 function mountQuiz() {
   const box = document.getElementById('quiz');
@@ -109,6 +128,7 @@ function mountSeed(data, href) {
     end.hidden = false; end.innerHTML = done(seed, picks, opts, href); main.classList.add('fin');
     end.querySelector('.again')?.addEventListener('click', () => { st = { week: seed.week, i: 0, yes: [] }; save(st); history.replaceState(null, '', location.pathname); main.classList.remove('fin'); show(); });
     end.querySelector('.share')?.addEventListener('click', share);
+    end.querySelector('.ics')?.addEventListener('click', () => addToCalendar(seed, seed.dates.filter((x) => st.yes.includes(x.slug))));
     end.querySelector('.prev')?.addEventListener('click', () => { main.classList.remove('fin'); undo(); });
     paint(); end.focus({ preventScroll: true });
   };
