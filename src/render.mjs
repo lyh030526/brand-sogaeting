@@ -39,7 +39,6 @@ const I = {
   out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>',
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
-  cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5M5 14v6h14v-6"/></svg>',
 };
 const top = (href, title, right = '') => `<header class="bar"><a class="ico" href="${esc(href('home'))}" aria-label="처음으로">${I.back}</a><p class="bt">${title}</p>${right}</header>`;
@@ -94,7 +93,8 @@ ${facts(d)}
 <section class="how"><h2>이렇게 골라요</h2><ol>
 <li><b>AI 답변 모으기</b><span>GenRank.com이 매주 AI 6곳에 묻고 답을 모아요.</span></li>
 <li><b>함께 나온 브랜드 찾기</b><span>내 브랜드와 같은 답변에 나온 브랜드를 세요.</span></li>
-<li><b>유명한 곳은 빼기</b><span>분야 10위 안은 이미 아는 사이라 빼고 소개해요.</span></li></ol>
+<li><b>유명한 곳은 빼기</b><span>분야 10위 안은 이미 아는 사이라 빼고 소개해요.</span></li>
+<li><b>가까운 매장 찾기</b><span>고른 브랜드의 가장 가까운 매장을 내 위치에서 카카오맵으로 찾아 한 지도에 보여 줘요.</span></li></ol>
 ${rules(d.week, d)}</section>
 </main>`;
 }
@@ -209,7 +209,7 @@ export function done(s, picks, { shared = false } = {}, href) {
   const title = shared && !list.length ? '친구가 고른 짝꿍이 이번 주 목록에 없어요' : shared ? `친구가 고른 ${s.name}의 짝꿍` : list.length ? `${list.length}곳과 연결됐어요` : '이번엔 마음에 드는 상대가 없었어요';
   const sub = shared && !list.length ? 'AI 답변이 바뀌어 상대가 달라졌을 수 있어요. 이번 주 소개팅을 직접 해 보세요.' : shared ? `${reul(s.name)} 좋아하는 친구가 만나보고 싶어 한 브랜드예요.` : list.length ? '검색해서 먼저 구경해 보세요.' : '다른 브랜드로 다시 해 보세요.';
   return `<div class="dh"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
-${list.length && !shared ? `<div class="next"><p><b>다음 할 일</b>${hasStores(s) ? '이번 주말에 한 곳 가 보기' : '다음 장 볼 때 하나 담아 보기'}</p>${hasStores(s) ? `<button type="button" class="mapbtn" hidden>${I.map}고른 곳 가까운 매장 지도</button><div class="kmap" hidden></div><p class="mapmsg" role="status" hidden></p><ol class="near" hidden></ol>` : ''}<button type="button" class="ics">${I.cal}${hasStores(s) ? '토요일 오후 일정에 넣기' : '토요일 장보기 일정에 넣기'}</button><small>휴대폰 달력에 고른 곳과 ${hasStores(s) ? '매장 지도' : '쇼핑'} 링크가 함께 들어가요</small></div>` : ''}
+${list.length && !shared && hasStores(s) ? `<div class="next"><button type="button" class="mapbtn" hidden>${I.map}고른 곳 가까운 매장 지도</button><div class="kmap" hidden></div><p class="mapmsg" role="status" hidden></p><ol class="near" hidden></ol><small>내 위치에서 고른 브랜드마다 가장 가까운 매장을 카카오맵으로 찾아요</small></div>` : ''}
 ${list.length ? `<ul class="picked">${list.map((x) => `<li><span class="pn"><b>${esc(x.name)}</b><small>${esc(x.field)} ${x.rank}위</small></span><span class="go">${ext(`https://search.naver.com/search.naver?query=${enc(x.name)}`, `${I.search}<span>검색</span>`, 'pill')}${hasStores(s) ? ext(mapUrl(x.name), `${I.map}<span>매장</span>`, 'pill') : ext(shopUrl(x.name), `${I.cart}<span>사기</span>`, 'pill')}${ext(gEntity(x.slug), 'GenRank', 'pill')}</span></li>`).join('')}</ul>` : ''}
 <div class="row">${list.length && !shared ? `<button type="button" class="share">${I.share}친구에게 보내기</button>` : ''}${!shared ? `<button type="button" class="prev">${I.undo}마지막 카드로 돌아가기</button>` : ''}<button type="button" class="again">${shared ? '나도 해 보기' : '처음부터 다시'}</button><a class="btn" href="${esc(href('home'))}">다른 브랜드 고르기</a></div>`;
 }

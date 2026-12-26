@@ -61,12 +61,3 @@ test('발견: 덜 알려진 짝꿍이 유명 브랜드보다 자주 나왔을 �
   // 유명 브랜드가 더 많으면 그대로 알린다
   assert.equal(findOf(dates, [{ slug: 'sb', name: '스타벅스', rank: 1, field: '커피', answers: 40 }]).kind, 'lose');
 });
-test('달력 일정: 다가오는 토요일 오후, 고른 곳과 링크', async () => {
-  const { icsText } = await import('../src/app.js');
-  const t = icsText({ name: '블루보틀', slug: '블루보틀', shelf: '커피' }, [{ name: '폴바셋', field: '커피', rank: 13 }, { name: '빽다방', field: '커피', rank: 22 }], new Date(2026, 11, 26, 10));
-  assert.match(t, /DTSTART:20270102T140000/); // 12월 26일(토) → 다음 토요일
-  assert.match(t, /SUMMARY:폴바셋 가 보기 외 1곳/);
-  assert.match(t, /map\.kakao\.com\/link\/search\/%ED%8F%B4/);
-  const f = icsText({ name: '새우깡', slug: 'x', shelf: '먹거리' }, [{ name: '먹태깡', field: '과자', rank: 16 }], new Date(2026, 11, 23));
-  assert.match(f, /DTSTART:20261226T140000/); assert.match(f, /사 보기/); assert.match(f, /search\.shopping\.naver\.com/);
-});

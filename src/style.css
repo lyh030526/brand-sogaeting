@@ -205,8 +205,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .hook{margin:0 0 20px;padding:12px 14px;border-radius:14px;background:#fff;color:#15131a;font-size:15px;max-width:30em}.hook b{color:#c8283a}
 .cat h3 a{text-decoration:none}.cat h3 a:hover{text-decoration:underline}
 .next{margin:0 0 20px;padding:16px;border-radius:20px;border:1.5px solid var(--hot);display:grid;gap:10px}
-.next p{margin:0;font-size:17px;display:flex;flex-direction:column}.next p b{font-size:13px;color:var(--hot2)}
-.next .ics{background:var(--hot);border-color:var(--hot);color:#fff}.next small{font-size:13px;color:var(--mute)}
+
+.next small{font-size:13px;color:var(--mute)}
 .catp,.qp{max-width:720px;margin:0 auto;padding:0 16px 24px}
 .catp h1,.qp h1{font:400 clamp(28px,6vw,38px)/1.15 var(--display);margin:4px 0 10px}
 .catp .lead,.qp .lead{color:var(--mute);margin:0 0 18px}.catp .lead a,.qp .lead a{color:var(--ink);font-weight:700}
@@ -218,7 +218,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .qa>li{padding:14px 0;border-bottom:1px solid var(--line)}.pr{margin:0 0 8px;font-weight:700}.pr small{font-weight:400;color:var(--mute);font-size:13px}
 
 /* 가까운 매장 지도 (카카오맵) */
-.mapbtn{border-color:var(--hot)}
+.mapbtn{background:var(--hot);border-color:var(--hot);color:#fff}
 .kmap{height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);color-scheme:light}
 .mapmsg{margin:0;font-size:14px;color:var(--mute)}
 .near{margin:0;padding:0 0 0 20px;display:grid;gap:6px}.near a{display:flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
