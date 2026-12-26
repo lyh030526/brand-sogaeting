@@ -55,7 +55,7 @@ function mountSeed(data, href) {
   const main = document.querySelector('main.seed');
   const seed = main && data.seeds.find((s) => s.slug === main.dataset.seed);
   if (!seed) return;
-  const cards = [...main.querySelectorAll('.deck > li')], act = main.querySelector('.act'), end = main.querySelector('.done');
+  const cards = [...main.querySelectorAll('.deck > li')], act = main.querySelector('.act'), end = main.querySelector('.done'), back = act.querySelector('.back');
   const bars = [...main.querySelectorAll('.prog i')], cnt = main.querySelector('.cnt'), hint = main.querySelector('.hint'), toast = main.querySelector('.toast');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const key = `bs:${seed.slug}`;
@@ -78,12 +78,13 @@ function mountSeed(data, href) {
     end.hidden = false; end.innerHTML = done(seed, picks, opts, href); main.classList.add('fin');
     end.querySelector('.again')?.addEventListener('click', () => { st = { week: seed.week, i: 0, yes: [] }; save(st); history.replaceState(null, '', location.pathname); main.classList.remove('fin'); show(); });
     end.querySelector('.share')?.addEventListener('click', share);
+    end.querySelector('.prev')?.addEventListener('click', () => { main.classList.remove('fin'); undo(); });
     paint(); end.focus({ preventScroll: true });
   };
   const show = () => {
     paint();
     if (st.i >= cards.length) return showEnd(st.yes, {});
-    end.hidden = true; act.hidden = false; hint.hidden = st.i > 0;
+    end.hidden = true; act.hidden = false; hint.hidden = st.i > 0; back.disabled = st.i === 0;
     cards.forEach((c, k) => { c.hidden = k < st.i || k > st.i + 2; c.className = k === st.i ? 'top' : k === st.i + 1 ? 'b1' : 'b2'; c.style.transform = ''; c.inert = k !== st.i; });
   };
   const decide = (yes) => {
@@ -95,6 +96,13 @@ function mountSeed(data, href) {
     if (calm) return show();
     busy = true; li.classList.add(yes ? 'fly-r' : 'fly-l');
     setTimeout(() => { li.classList.remove('fly-r', 'fly-l'); busy = false; show(); }, 260);
+  };
+  // 이전 카드로: 마지막에 넘긴 카드를 다시 보여 주고, 골랐던 것이면 고른 목록에서도 뺀다
+  const undo = () => {
+    if (busy || st.i === 0) return;
+    st.i -= 1; const slug = cards[st.i].querySelector('.card').dataset.slug;
+    st.yes = st.yes.filter((x) => x !== slug); save(st); show();
+    if (!calm) { const li = cards[st.i]; li.classList.add('ret'); setTimeout(() => li.classList.remove('ret'), 300); }
   };
   async function share() {
     const url = `${location.origin}${location.pathname}#yes=${st.yes.map(encodeURIComponent).join(',')}`;
@@ -127,10 +135,11 @@ function mountSeed(data, href) {
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   addEventListener('keydown', (e) => {
     if (act.hidden || e.target.closest('input,textarea')) return;
-    if (e.key === 'ArrowRight') decide(true); else if (e.key === 'ArrowLeft') decide(false);
+    if (e.key === 'ArrowRight') decide(true); else if (e.key === 'ArrowLeft') decide(false); else if (e.key === 'Backspace' || e.key === 'ArrowUp') { e.preventDefault(); undo(); }
   });
   act.querySelector('.no').addEventListener('click', () => decide(false));
   act.querySelector('.yes').addEventListener('click', () => decide(true));
+  back.addEventListener('click', undo);
 
   const m = location.hash.match(/^#yes=(.*)$/);
   if (m) {

@@ -28,6 +28,7 @@ const mapUrl = (name) => `https://map.kakao.com/link/search/${enc(name)}`;
 const STORE_SHELVES = new Set(['패션', '뷰티', '커피', '리빙', '아웃도어']);
 export const hasStores = (seed) => STORE_SHELVES.has(seed.shelf);
 const I = {
+  undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   yes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
@@ -68,18 +69,18 @@ export function home(d, href) {
 <a class="cta" href="#pick">브랜드 고르기</a></div>
 <div class="demo" aria-hidden="true"><div class="ghost g2"></div><div class="ghost g1"></div>
 <div class="mini"><p class="tag">${esc(reul(ex.name))} 좋아한다면</p><div class="who"><b>${esc(x.name)}</b></div>
-<p class="met"><span><b>AI 답변 ${x.answers}개</b>에서 함께 나왔어요</span></p><div class="mb"><span>${I.x}</span><span class="y">${I.yes}</span></div></div></div>
+<p class="met"><span><b>AI 답변 ${x.answers}개</b>에서 함께 나왔어요</span></p>${x.quote ? `<p class="mq"><small>${esc(x.quote.model)}</small><span>${esc(x.quote.text)}</span></p>` : ''}<div class="mb"><span>${I.x}</span><span class="y">${I.yes}</span></div></div></div>
 </section>
 <section class="mine" hidden><h2>이어서 하기</h2><ul></ul><a class="pill" href="${esc(href('me'))}">내 짝꿍 모아 보기</a></section>
 <section class="pick" id="pick"><h2>누구를 좋아하세요?</h2>
 <label class="find" for="find">${I.search}<input id="find" type="search" placeholder="브랜드 이름 찾기" autocomplete="off"></label>
 <div class="tabs" role="tablist" aria-label="분류"><button type="button" role="tab" aria-selected="true" data-g="">전체</button>${d.shelves.map((g) => `<button type="button" role="tab" aria-selected="false" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-${d.cats.map((c) => `<section class="cat" data-g="${esc(c.shelf)}"><h3><span>${esc(c.shelf)}</span>${esc(c.name)}</h3><a class="all" href="${esc(href('cat', c.key))}">분야 짝꿍 보기</a>
-<ul class="seeds">${d.seeds.filter((x) => x.cat === c.key).map((x) => `<li data-n="${esc(x.name)}" data-slug="${esc(x.slug)}"><a href="${esc(href('seed', x.slug))}"><span><b>${esc(x.name)}</b><small>${esc(c.name)} · 짝꿍 ${x.dates.length}곳${x.isNew ? ' · 새로 들어옴' : ''}</small></span></a></li>`).join('')}</ul></section>`).join('')}
+${d.cats.map((c) => `<section class="cat" data-g="${esc(c.shelf)}"><h3><span>${esc(c.shelf)}</span>${esc(c.name)}</h3>
+<ul class="seeds">${d.seeds.filter((x) => x.cat === c.key).map((x) => `<li data-n="${esc(x.name)}" data-slug="${esc(x.slug)}"><a href="${esc(href('seed', x.slug))}"><b>${esc(x.name)}</b><small>짝꿍 ${x.dates.length}곳${x.isNew ? ' · 새로' : ''}</small></a></li>`).join('')}</ul></section>`).join('')}
 <p class="none" hidden>찾는 브랜드가 아직 없어요. 같은 분야의 다른 브랜드를 골라 보세요. 브랜드는 매주 늘어나요.</p>
 <noscript><p class="note">자바스크립트가 꺼져 있어 찾기와 탭은 안 돼요. 아래 목록에서 바로 고를 수 있어요.</p></noscript>
 </section>
-${facts(d, href)}
+${facts(d)}
 <section class="how"><h2>이렇게 골라요</h2><ol>
 <li><b>AI 답변 모으기</b><span>GenRank.com이 매주 AI 6곳에 묻고 답을 모아요.</span></li>
 <li><b>함께 나온 브랜드 찾기</b><span>내 브랜드와 같은 답변에 나온 브랜드를 세요.</span></li>
@@ -90,15 +91,15 @@ ${rules(d.week, d)}</section>
 
 // 데이터에서 찾은 것: 숫자는 scripts/match.mjs 가 새 주마다 다시 센다
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-export function facts(d, href) {
+export function facts(d) {
   const f = d.facts;
   if (!f) return '';
   const pct = (a, b) => Math.round((a / b) * 100);
   return `<section class="facts"><p class="eye">데이터에서 찾은 것 · ${esc(weekText(d.week))}</p>
-<h2>AI가 함께 말한 ${num(f.pairs)}쌍 중 ${num(f.introduced)}쌍만 소개해요</h2>
-<p class="lead">분야 10위 안의 유명한 짝 ${num(f.known)}쌍은 뺐어요. 소개하는 짝꿍의 분야 순위는 평균 ${f.avgRank}위이고, ${pct(f.wide, f.introduced)}%는 AI 서비스 4곳 이상이 함께 말했어요.</p>
+<h2>AI가 함께 말한 <span class="n">${num(f.pairs)}</span>쌍 중<br><span class="n">${num(f.introduced)}</span>쌍만 소개해요</h2>
+<dl class="stats"><div><dt>이미 아는 사이라 뺀 짝</dt><dd>${num(f.known)}<small>쌍</small></dd></div><div><dt>소개하는 짝꿍의 평균 분야 순위</dt><dd>${f.avgRank}<small>위</small></dd></div><div><dt>AI 4곳 이상이 함께 말한 짝</dt><dd>${pct(f.wide, f.introduced)}<small>%</small></dd></div></dl>
 <h3>분야마다 단골 짝꿍이 있어요</h3>
-<ul class="bars">${f.regulars.slice(0, 6).map((r) => `<li><a href="${esc(href('cat', r.key))}"><span class="bl">${esc(r.cat)} 브랜드 ${r.of}곳 중 <b>${r.n}곳</b>의 짝꿍 3위 안에 <b>${esc(r.name)}</b></span><span class="meter"><i style="width:${pct(r.n, r.of)}%"></i></span></a></li>`).join('')}</ul>
+<ul class="regs">${f.regulars.slice(0, 5).map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r.cat)} 브랜드 ${r.of}곳 중 ${r.n}곳의 짝꿍 3위 안</span></li>`).join('')}</ul>
 </section>`;
 }
 
@@ -109,7 +110,7 @@ ${top(href, `<b>${esc(s.name)}</b>의 소개팅`, `<span class="cnt" aria-live="
 <noscript><p class="note">자바스크립트가 꺼져 있어 카드가 한 번에 모두 보여요. 넘기기와 저장은 안 되고, 링크는 모두 열려요.</p></noscript>
 <h1 class="sr">${esc(reul(s.name))} 좋아하는 분께 소개할 브랜드 ${s.dates.length}곳</h1>
 <ol class="deck">${s.dates.map((x, i) => `<li>${card(s, x, i, s.dates.length, href)}</li>`).join('')}</ol>
-<div class="act" hidden><button type="button" class="no"><i>${I.x}</i><span>다음</span></button><button type="button" class="yes"><i>${I.yes}</i><span>만나볼래요</span></button></div>
+<div class="act" hidden><button type="button" class="back" aria-label="이전 카드" disabled><i>${I.undo}</i><span>이전</span></button><button type="button" class="no"><i>${I.x}</i><span>다음</span></button><button type="button" class="yes"><i>${I.yes}</i><span>만나볼래요</span></button></div>
 <p class="hint" hidden>카드를 옆으로 밀어도 돼요</p>
 <section class="done" hidden tabindex="-1"></section>
 <div class="tail">${s.known.length ? `<p class="known"><b>이미 아는 사이라 뺐어요</b>${s.known.map((k) => `<span>${esc(k.name)}</span>`).join('')}</p>` : ''}${rules(s.week, d)}</div>
@@ -134,21 +135,8 @@ export function done(s, picks, { shared = false } = {}, href) {
   const title = shared && !list.length ? '친구가 고른 짝꿍이 이번 주 목록에 없어요' : shared ? `친구가 고른 ${s.name}의 짝꿍` : list.length ? `${list.length}곳과 연결됐어요` : '이번엔 마음에 드는 상대가 없었어요';
   const sub = shared && !list.length ? 'AI 답변이 바뀌어 상대가 달라졌을 수 있어요. 이번 주 소개팅을 직접 해 보세요.' : shared ? `${reul(s.name)} 좋아하는 친구가 만나보고 싶어 한 브랜드예요.` : list.length ? '검색해서 먼저 구경해 보세요.' : '다른 브랜드로 다시 해 보세요.';
   return `<div class="dh"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
-${list.length ? `<ul class="picked">${list.map((x) => `<li><span class="pn"><b>${esc(x.name)}</b><small>${esc(x.field)} ${x.rank}위</small></span>
-<span class="go">${ext(`https://search.naver.com/search.naver?query=${enc(x.name)}`, `${I.search}<span>검색</span>`, 'pill')}${hasStores(s) ? ext(mapUrl(x.name), `${I.map}<span>매장</span>`, 'pill') : ''}${ext(gEntity(x.slug), 'GenRank', 'pill')}</span></li>`).join('')}</ul>` : ''}
-<div class="row">${list.length && !shared ? `<button type="button" class="share">${I.share}친구에게 보내기</button>` : ''}<button type="button" class="again">${shared ? '나도 해 보기' : '처음부터 다시'}</button><a class="btn" href="${esc(href('home'))}">다른 브랜드 고르기</a></div>`;
-}
-
-export function catPage(d, c, href) {
-  const list = d.seeds.filter((x) => x.cat === c.key);
-  return `<main class="catp">
-${top(href, `<b>${esc(c.name)}</b> 짝꿍 지도`)}
-<h1>${esc(c.name)} 브랜드마다 AI가 함께 꺼낸 짝꿍</h1>
-<p class="lead">${esc(c.shelf)} · 브랜드 ${list.length}곳 · ${ext(gCategory(c.key), `GenRank ${esc(c.name)} 순위 보기`)}</p>
-<ul class="pairs">${list.map((x) => `<li><a class="me" href="${esc(href('seed', x.slug))}"><b>${esc(x.name)}</b></a>
-<span class="to">${x.dates.slice(0, 4).map((y) => `<a class="chip" href="${esc(href('pair', x.slug, y.slug))}">${esc(y.name)}<small>${y.answers}</small></a>`).join('')}</span></li>`).join('')}</ul>
-<p class="note">숫자는 최근 4주 AI 답변 중 두 브랜드가 함께 나온 답변 수예요.</p>
-<div class="tail">${rules(d.week, d)}</div></main>`;
+${list.length ? `<ul class="picked">${list.map((x) => `<li><span class="pn"><b>${esc(x.name)}</b><small>${esc(x.field)} ${x.rank}위</small></span><span class="go">${ext(`https://search.naver.com/search.naver?query=${enc(x.name)}`, `${I.search}<span>검색</span>`, 'pill')}${hasStores(s) ? ext(mapUrl(x.name), `${I.map}<span>매장</span>`, 'pill') : ''}${ext(gEntity(x.slug), 'GenRank', 'pill')}</span></li>`).join('')}</ul>` : ''}
+<div class="row">${list.length && !shared ? `<button type="button" class="share">${I.share}친구에게 보내기</button>` : ''}${!shared ? `<button type="button" class="prev">${I.undo}마지막 카드로 돌아가기</button>` : ''}<button type="button" class="again">${shared ? '나도 해 보기' : '처음부터 다시'}</button><a class="btn" href="${esc(href('home'))}">다른 브랜드 고르기</a></div>`;
 }
 
 export function mePage(d, href) {
@@ -170,7 +158,6 @@ export function meList(d, saved, href) {
 }
 
 export function meta(kind, s, x) {
-  if (kind === 'cat') return { title: `${s.name} 브랜드의 AI 짝꿍 | 브랜드 소개팅`, desc: `${s.name} 분야 브랜드마다 AI 답변에서 함께 나온 덜 알려진 브랜드를 모았어요. GenRank.com 데이터.` };
   if (kind === 'me') return { title: '내 짝꿍 | 브랜드 소개팅', desc: '브랜드 소개팅에서 만나보기로 한 브랜드를 모아 봐요.' };
   if (kind === 'seed') return { title: `${s.name} 좋아하면 만나볼 브랜드 ${s.dates.length}곳 | 브랜드 소개팅`, desc: `AI가 ${s.name} 이야기를 할 때 함께 꺼낸 브랜드 중 아직 덜 알려진 곳: ${s.dates.slice(0, 4).map((d) => d.name).join(', ')}. ${weekText(s.week)} GenRank.com 측정.` };
   return { title: `${s.name} 좋아하면 ${x.name} | 브랜드 소개팅`, desc: `${x.name}: 최근 ${s.weeks}주 AI 답변 ${x.answers}개에 ${wa(s.name)} 함께 나왔어요. ${x.about}`.slice(0, 155) };

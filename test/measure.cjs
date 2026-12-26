@@ -4,7 +4,7 @@ const srv = http.createServer((q, r) => { let f = path.join('dist', decodeURICom
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css' }[path.extname(f)] ?? 'application/octet-stream' }); r.end(fs.readFileSync(f)); }).listen(4175);
 const B = 'http://localhost:4175', e = encodeURIComponent;
 const d = JSON.parse(fs.readFileSync('data/matches.json')); const s = d.seeds.find((x) => x.name === '블루보틀') ?? d.seeds[0];
-const SCREENS = [['첫 화면', '/'], ['소개팅', `/b/${e(s.slug)}/`], ['짝 하나', `/b/${e(s.slug)}/${e(s.dates[0].slug)}/`], ['분야', `/c/${s.cat}/`], ['내 짝꿍', '/me/']];
+const SCREENS = [['첫 화면', '/'], ['소개팅', `/b/${e(s.slug)}/`], ['짝 하나', `/b/${e(s.slug)}/${e(s.dates[0].slug)}/`], ['내 짝꿍', '/me/']];
 const WIDTHS = [320, 360, 390, 412, 768, 1280];
 const probe = () => {
   const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); const [r, g, b] = m.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -26,7 +26,7 @@ const probe = () => {
       if (m.over) over++; for (const k of ['tap', 'font']) if (m[k][0] < worst[k][0]) worst[k] = m[k]; if (m.con[0] < worst.con[0]) worst.con = m.con; }
     await p.close(); }
   await b.close(); srv.close();
-  const md = `# 폭마다 잰 화면\n\n\`node test/measure.cjs\`가 쓴 표입니다 (${new Date().toISOString().slice(0, 10)}). 폭 ${WIDTHS.join(', ')}, 밝은 화면과 어두운 화면에서 다섯 화면씩 쟀습니다.\n\n- 옆으로 넘친 화면: ${over}개\n- 가장 낮은 누르는 곳: ${Math.round(worst.tap[0])}px (${worst.tap[1]})\n- 가장 작은 글자: ${worst.font[0]}px\n- 가장 낮은 글자 대비: ${worst.con[0].toFixed(1)}:1 (${worst.con[1]})\n\n| 폭 | 화면 | 옆으로 넘침 | 가장 낮은 누르는 곳 | 가장 작은 글자 | 가장 낮은 대비 |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
+  const md = `# 폭마다 잰 화면\n\n\`node test/measure.cjs\`가 쓴 표입니다 (${new Date().toISOString().slice(0, 10)}). 폭 ${WIDTHS.join(', ')}, 밝은 화면과 어두운 화면에서 네 화면씩 쟀습니다.\n\n- 옆으로 넘친 화면: ${over}개\n- 가장 낮은 누르는 곳: ${Math.round(worst.tap[0])}px (${worst.tap[1]})\n- 가장 작은 글자: ${worst.font[0]}px\n- 가장 낮은 글자 대비: ${worst.con[0].toFixed(1)}:1 (${worst.con[1]})\n\n| 폭 | 화면 | 옆으로 넘침 | 가장 낮은 누르는 곳 | 가장 작은 글자 | 가장 낮은 대비 |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
   fs.writeFileSync('docs/phone.md', md); console.log(md.split('\n').slice(4, 9).join('\n'));
   const bad = rows.filter((r) => /있음|\| [0-3]\.\d:1|\| (1\d|[0-9])px \(/.test(r)); if (bad.length) console.log(bad.join('\n'));
 })();
