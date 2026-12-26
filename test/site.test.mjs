@@ -44,6 +44,17 @@ test('안쪽 링크가 모두 있는 페이지로 간다', () => {
   }
 });
 
+test('스타일 파일의 괄호가 짝이 맞다', () => {
+  const css = fs.readFileSync('dist/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0;
+  for (const [i, line] of css.split('\n').entries()) {
+    for (const c of line) { if (c === '{') depth++; else if (c === '}') depth--; assert.ok(depth >= 0, `${i + 1}째 줄에 여는 괄호 없이 닫음`); }
+    // 맨 바깥 줄 끝에서 @media 안에 머물러 있으면 뒤의 규칙이 좁은 화면에만 걸린다
+    if (/^@media/.test(line)) assert.equal(depth, 0, `${i + 1}째 줄 @media 가 같은 줄에서 닫히지 않음`);
+  }
+  assert.equal(depth, 0, '괄호가 남음');
+});
+
 test('API 키가 사이트에 없다', () => {
   const key = process.env.GENRANK_API_KEY;
   for (const p of fs.readdirSync('dist', { recursive: true })) {

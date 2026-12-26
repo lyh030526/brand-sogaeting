@@ -126,9 +126,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .mep{max-width:720px;margin:0 auto;padding:0 16px}
 .mep h1{font:400 clamp(28px,6vw,40px)/1.1 var(--display);margin:4px 0 8px}
 .mep .lead{color:var(--mute);margin:0 0 16px}
-.to{display:flex;flex-wrap:wrap;gap:6px}
 .note{font-size:13px;color:var(--mute)}
-@media (max-width:520px){/* 내 짝꿍 */
+/* 내 짝꿍 */
 .grp{margin:20px 0 28px}.grp h2{display:flex;align-items:center;gap:10px;font:400 24px var(--display);margin:0 0 4px}
 .empty{padding:24px 0;color:var(--mute)}.empty a{color:var(--hot2);font-weight:700}
 /* 데이터에서 찾은 것 */
