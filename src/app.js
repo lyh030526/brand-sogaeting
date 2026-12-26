@@ -39,9 +39,13 @@ const here = () => new Promise((ok) => {
   navigator.geolocation.getCurrentPosition((p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }), () => ok(null), { timeout: 8000, maximumAge: 600000 });
 });
 export const meters = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math.round(m / 10) * 10}m`);
-function mountMap(end, seed, list) {
-  const key = document.querySelector('meta[name="kakao-key"]')?.content, btn = end.querySelector('.mapbtn');
-  if (!key || !btn || !list.length) return;
+async function mountMap(end, seed, list) {
+  const src = document.querySelector('meta[name="map"]')?.content, btn = end.querySelector('.mapbtn');
+  if (!src || !btn || !list.length) return;
+  // 지도 키는 HTML에 없고, 끝 화면에서만 map.json으로 읽는다. 못 읽으면 지도 칸을 아예 보이지 않는다
+  let key = '';
+  try { key = (await (await fetch(src)).json()).kakao ?? ''; } catch { /* 지도 없이 매장 링크만 */ }
+  if (!key || !end.isConnected) return;
   btn.closest('.next').hidden = false;
   const box = end.querySelector('.kmap'), msg = end.querySelector('.mapmsg'), ol = end.querySelector('.near');
   const say = (t) => { msg.textContent = t; msg.hidden = !t; };

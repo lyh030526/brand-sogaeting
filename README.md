@@ -4,7 +4,21 @@
 
 좋아하는 브랜드 하나를 고르면, AI 6곳이 그 브랜드를 말할 때 **같은 답변에 함께 꺼낸 덜 알려진 브랜드**를 소개팅 상대처럼 한 장씩 보여 드립니다. 마음에 들면 하트, 아니면 넘기기.
 
-**[사이트 열기](https://lyh030526.github.io/brand-sogaeting/)** · **[시연 영상 30초](https://youtube.com/shorts/um1armE0vAk)** · 데이터 [GenRank.com](https://www.genrank.com)
+**[사이트 열기](https://lyh030526.github.io/brand-sogaeting/)** · **[시연 영상 49초](https://youtube.com/watch?v=Nk6a_FPyFKs)** · 데이터 [GenRank.com](https://www.genrank.com)
+
+### 실행 방법 · 쓴 API · 키 · 오류 처리 (요약)
+
+```bash
+# Node 20 이상, 설치할 패키지 없음
+GENRANK_API_KEY=발급받은_키 node scripts/fetch.mjs --budget 900   # GenRank.com API → data/raw
+node scripts/match.mjs                                             # 소개 상대·발견·퀴즈 계산 → data/matches.json
+node scripts/build.mjs && python3 -m http.server 4173 -d dist      # 정적 페이지 → http://localhost:4173
+npm test && node test/trouble.cjs                                  # 규칙·페이지 검사, 오류 상황 13가지
+```
+
+- **쓴 GenRank.com API** (`https://www.genrank.com/api/v2`, [scripts/fetch.mjs](scripts/fetch.mjs)): `/entities/{id}/graph`(함께 언급 = 소개 상대) · `/categories/{key}/rankings`(분야 순위 = "이미 아는 사이" 거름망) · `/questions/results?slugs=`(AI 답변 원문 = 카드 근거) · `/entities/search`, `/entities/{id}/overview`, `/entities/{id}`(분야·설명). 자세히는 [아래](#genrank-api는-이렇게-씁니다)
+- **키**: GenRank 키는 GitHub Actions 비밀값에만 있고 저장소·HTML·브라우저 코드에 없습니다. 카카오 지도 키도 HTML에 넣지 않고, 끝 화면에서 지도 버튼이 보일 때만 `map.json`에서 읽습니다(사이트 주소로만 쓰이게 카카오에 묶인 브라우저용 JavaScript 키)
+- **빈 결과·느린 응답·API 오류**: 짝꿍이 없으면 "이번 주엔 ○○의 짝꿍이 없어요, 다른 브랜드 고르기", 찾는 브랜드가 없으면 "같은 분야의 다른 브랜드를 골라 보세요", 화면이 늦으면 "카드를 준비하고 있어요…"→5초 뒤 "생각보다 오래 걸려요"와 함께 카드를 모두 펼침, API가 실패한 날은 "새 AI 답변을 못 받았어요, 지난 주 답변으로 보여 드려요", 지도를 못 불러오면 "아래 매장 링크로 찾아 주세요". 모두 [`test/trouble.cjs`](test/trouble.cjs)가 브라우저로 확인
 
 ![휴대폰에서 본 화면 넷: 첫 화면, 소개 카드, 가까운 매장 지도, 이번 주 퀴즈](docs/screens.png)
 
@@ -186,6 +200,7 @@ API는 브라우저가 아니라 매일 GitHub Actions에서 부릅니다. 그�
 | 이럴 때 | 이렇게 알려 드려요 |
 |---|---|
 | 측정 주가 10일 넘게 지났는데 새 AI 답변을 못 받음 | "1월 2일에 새 AI 답변을 못 받았어요(한도 초과). 12월 20일 주 답변으로 보여 드려요." (하루 한도를 다 쓴 날은 실패로 치지 않고 다음 날 다시 확인) |
+| 고른 브랜드의 이번 주 짝꿍이 없음(빈 결과) | "이번 주엔 ○○의 짝꿍이 없어요. 다음 측정 주에 다시 찾아요"와 "다른 브랜드 고르기" |
 | 찾는 브랜드가 없음 | 같은 분야의 다른 브랜드를 권함 |
 | 사생활 보호 모드라 저장 불가 | 고른 것은 그대로 두고, 창을 닫으면 사라진다고 알림 |
 | 공유 창도 복사도 안 됨 | 주소창에 공유 주소를 넣고 그 주소를 보내라고 알림 |
@@ -229,7 +244,7 @@ API는 브라우저가 아니라 매일 GitHub Actions에서 부릅니다. 그�
 | 키 | 어디에 | 브라우저에 가나 |
 |---|---|---|
 | GenRank API 키 | GitHub 비밀값 `GENRANK_API_KEY`, Actions 안에서만 | **가지 않음**. 저장소·화면 어디에도 없음(`npm test`가 검사) |
-| 카카오맵 JavaScript 키 | GitHub 비밀값 `KAKAO_JS_KEY`, 빌드 때 소개팅 화면에만 넣음 | 감. 카카오 지도는 브라우저에서 그려야 해서 원래 공개용 키이고, 카카오 개발자 설정에서 **이 사이트 주소에서만** 쓰이게 묶어 둠 |
+| 카카오맵 JavaScript 키 | GitHub 비밀값 `KAKAO_JS_KEY` → 빌드 때 `map.json` 한 파일에만 씀. **HTML과 저장소에는 없음** | 끝 화면에서 지도 버튼을 보여 줄 때만 브라우저가 `map.json`을 읽음. 카카오 지도는 브라우저에서 그려야 해서 카카오가 정한 브라우저용 키이고, 카카오 개발자 설정에서 이 사이트 주소에서만 쓰이게 묶어 두었습니다 |
 
 키가 없으면 지도 버튼만 숨고 나머지는 그대로 돌아갑니다.
 

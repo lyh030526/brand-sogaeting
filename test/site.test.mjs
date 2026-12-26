@@ -93,3 +93,14 @@ test('흔한 AI 디자인을 쓰지 않는다', () => {
   const html = fs.readFileSync('dist/index.html', 'utf8').replace(/<style>[\s\S]*?<\/style>/, '');
   assert.doesNotMatch(html, /\p{Extended_Pictographic}/u, '이모지 아이콘');
 });
+
+test('빈 결과: 짝꿍이 없으면 빈 카드 대신 이유와 다른 브랜드 고르기', async () => {
+  const { seedPage } = await import('../src/render.mjs');
+  const d = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+  const h = seedPage(d, { ...d.seeds[0], dates: [] }, (k) => `/${k}/`);
+  assert.match(h, /짝꿍이 없어요/); assert.match(h, /다른 브랜드 고르기/); assert.match(h, /출처: GenRank\.com/);
+});
+
+test('카카오 지도 키는 HTML에 없다', () => {
+  for (const p of pages) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /appkey=|kakao-key|name="map" content="[0-9a-f]{32}/, p);
+});

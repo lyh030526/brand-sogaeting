@@ -181,6 +181,8 @@ export function facts(d) {
 }
 
 export function seedPage(d, s, href) {
+  // 빈 결과: 이번 주 짝꿍이 없으면 빈 카드 대신 이유와 다음 할 일을 알린다 (보통은 match.mjs에서 3곳 미만인 브랜드를 빼 둔다)
+  if (!s.dates?.length) return `<main class="seed"><section class="done"><h1>이번 주엔 ${esc(s.name)}의 짝꿍이 없어요</h1><p class="note" role="status">${esc(shortWeek(d.week))} AI 답변에서 ${esc(reul(s.name))} 함께 말한 덜 알려진 브랜드를 찾지 못했어요. 다음 측정 주에 다시 찾아요.</p><a class="cta" href="${esc(href('home'))}#pick">다른 브랜드 고르기</a><p class="src">${source(d.week)}</p></section></main>`;
   return `<main class="seed" data-seed="${esc(s.slug)}" data-week="${esc(s.week)}">
 ${top(href, `<b>${esc(s.name)}</b>의 소개팅`, `<span class="cnt" aria-live="polite">${s.dates.length}곳</span>`)}
 <div class="prog" aria-hidden="true">${s.dates.map(() => '<i></i>').join('')}</div>

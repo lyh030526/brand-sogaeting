@@ -26,11 +26,13 @@ addEventListener('hashchange', route); route();`.replace(/<\/script/g, '<\\/scri
 
 // 카카오맵 JavaScript 키 (사이트 주소로 묶인 공개용 키). 없으면 지도 버튼을 숨기고 매장 링크만 쓴다.
 const KAKAO = (process.env.KAKAO_JS_KEY || '').trim();
-const kakaoMeta = KAKAO && /^[0-9a-f]{32}$/i.test(KAKAO) ? `<meta name="kakao-key" content="${KAKAO}">` : '';
+// 카카오 지도 키는 HTML에 넣지 않는다: 지도 버튼을 누를 때만 map.json에서 읽는다 (도메인으로 묶인 브라우저용 키)
+const hasMap = !!KAKAO && /^[0-9a-f]{32}$/i.test(KAKAO);
 // 화면 동작 파일 버전: 내용이 바뀌면 주소가 바뀌어 브라우저가 옛 파일을 쓰지 않게 한다
 import crypto from 'node:crypto';
 const VER = crypto.createHash('sha1').update(fs.readFileSync('src/app.js')).update(fs.readFileSync('src/render.mjs')).digest('hex').slice(0, 8);
 const site = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/$/, ''), base = new URL(site).pathname.replace(/\/$/, '');
+const kakaoMeta = hasMap ? `<meta name="map" content="${base}/map.json">` : '';
 const enc = encodeURIComponent;
 const href = (k, a, b) => k === 'home' ? `${base}/` : k === 'me' ? `${base}/me/` : k === 'cat' ? `${base}/c/${enc(a)}/` : k === 'q' ? `${base}/q/${enc(a)}/` : k === 'seed' ? `${base}/b/${enc(a)}/` : `${base}/b/${enc(a)}/${enc(b)}/`;
 const doc = ({ title, desc }, path, og, body, data) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(site + path)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="브랜드 소개팅"><meta property="og:url" content="${esc(site + path)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(`${site}/og/${og}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e02a40">${data && data.seeds?.length === 1 ? kakaoMeta : ''}${FONT}<style>${css}</style><script>document.documentElement.classList.add('j');setTimeout(()=>{if(!document.querySelector('main.js'))document.documentElement.classList.add('slow')},5000)</script></head><body>${body}${data !== undefined ? `${data ? `<script type="application/json" id="data">${safe(data)}</script>` : ''}<script type="module">const enc=encodeURIComponent;import('${base}/app.js?v=${VER}').then(({mount})=>mount({href:(k,a,b)=>k==='home'?'${base}/':k==='me'?'${base}/me/':k==='cat'?'${base}/c/'+enc(a)+'/':k==='q'?'${base}/q/'+enc(a)+'/':k==='seed'?'${base}/b/'+enc(a)+'/':'${base}/b/'+enc(a)+'/'+enc(b)+'/'})).catch(()=>document.documentElement.classList.add('slow'))</script>` : ''}</body></html>`;
@@ -51,6 +53,7 @@ for (const q of questionsOf(d)) { const p = `/q/${enc(q.slug)}/`; paths.push(p);
 const lite = { week: d.week, seeds: d.seeds.map(({ slug, name, shelf, week, dates }) => ({ slug, name, shelf, week, dates: dates.map(({ slug, name, field, rank }) => ({ slug, name, field, rank })) })) };
 out('/me/', doc(meta('me'), '/me/', 'home', mePage(d, href), lite).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'));
 fs.writeFileSync('dist/style.css', css);
+if (hasMap) fs.writeFileSync('dist/map.json', JSON.stringify({ kakao: KAKAO }));
 fs.writeFileSync('dist/app.js', fs.readFileSync('src/app.js', 'utf8').replace("from './render.mjs'", `from './render.mjs?v=${VER}'`));
 fs.copyFileSync('src/render.mjs', 'dist/render.mjs');
 if (fs.existsSync('public')) fs.cpSync('public', 'dist', { recursive: true });
