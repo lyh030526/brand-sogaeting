@@ -63,23 +63,25 @@ ${q ? `<figure class="say"><figcaption>${esc(q.model)}</figcaption><blockquote>$
 
 export function home(d, href) {
   const groups = [...new Set(d.seeds.map((s) => s.group))];
-  // 첫 화면 예시 카드: 유니클로를 좋아한다면 아디다스 (없으면 첫 브랜드의 첫 짝꿍)
-  const ex = d.seeds.find((s) => s.name === '유니클로' && s.dates.some((y) => y.name === '아디다스')) ?? d.seeds[0];
-  const x = ex.dates.find((y) => y.name === '아디다스') ?? ex.dates[0];
+  // 첫 화면 예시 카드 = 발견 머리기사: 스타벅스를 좋아한다면 투썸 (없으면 블루보틀, 그다음 아무 발견)
+  const pick = (n) => d.seeds.find((y) => y.name === n && y.find?.kind === 'beat');
+  const ex = pick('스타벅스') ?? pick('블루보틀') ?? d.seeds.find((y) => y.find?.kind === 'beat') ?? d.seeds[0];
+  const x = (ex.find && ex.dates.find((y) => y.slug === ex.find.date)) ?? ex.dates[0];
+  const vs = ex.find?.kind === 'beat' ? ex.find.vs : null, times = vs ? Math.floor((x.answers / vs.answers) * 10) / 10 : 0;
   return `<main class="home">
 <section class="hero"><div class="in">
 <p class="logo">브랜드 소개팅</p>
 <h1>좋아하는 브랜드의<br>AI 짝꿍을 소개해 드려요</h1>
-<p class="lead">늘 사던 브랜드가 슬슬 질릴 때, 다음에 사 볼 브랜드를 광고 말고 AI 답변으로 찾아 드려요. AI 6곳이 내 브랜드를 말하며 함께 꺼낸, 아직 덜 알려진 곳을 한 장씩 보여 줘요.</p>
-${hook(d)}
+<p class="lead">늘 사던 브랜드가 질릴 때, 광고 말고 AI 답변에서 다음 브랜드를 찾아요. AI 6곳이 내 브랜드와 함께 꺼낸 덜 알려진 곳을 한 장씩 소개해요.</p></div>
+<div class="demo"><div class="ghost g2"></div><div class="ghost g1"></div>
+<a class="mini" href="${esc(href('seed', ex.slug))}"><p class="tag">${esc(reul(ex.name))} 좋아한다면 · ${esc(x.field)} ${x.rank}위</p><div class="who"><b>${esc(x.name)}</b></div>
+<p class="met"><span><b>AI 답변 ${x.answers}개</b>에서 ${esc(josa(ex.name, '과', '와'))} 함께 나왔어요</span></p>${vs ? `<p class="vs">${esc(vs.field)} ${vs.rank}위 ${esc(vs.name)}보다 <em>${times}배</em> 더 자주</p>` : ''}<div class="mb"><span>${I.x}</span><span class="y">${I.yes}</span></div><span class="go">${esc(ex.name)} 소개팅 시작 →</span></a></div>
+<div class="hact">${vs ? `<p class="hs">좋아하는 브랜드 <b>${d.facts.seeds}곳 중 ${d.facts.beat}곳</b>이 이래요. AI는 순위표의 유명한 곳보다 덜 알려진 짝꿍을 더 자주 함께 말해요.</p>` : ''}
 <div class="ctas"><a class="cta" href="#pick">브랜드 고르기</a><a class="cta2" href="#quiz">이번 주 퀴즈</a></div>
-${weekly(d)}
-${moments(d, href)}</div>
-<div class="demo" aria-hidden="true"><div class="ghost g2"></div><div class="ghost g1"></div>
-<div class="mini"><p class="tag">${esc(reul(ex.name))} 좋아한다면</p><div class="who"><b>${esc(x.name)}</b></div>
-<p class="met"><span><b>AI 답변 ${x.answers}개</b>에서 함께 나왔어요</span></p>${x.quote ? `<p class="mq"><small>${esc(x.quote.model)}</small><span>${esc(x.quote.text)}</span></p>` : ''}<div class="mb"><span>${I.x}</span><span class="y">${I.yes}</span></div></div></div>
-<p class="demo-src">예시: ${ext(gEntity(ex.slug), esc(ex.name))}의 짝꿍 ${ext(gEntity(x.slug), esc(x.name))}${x.quote ? ` · 답변 출처 ${ext(gQuestion(x.quote.qslug), 'GenRank 질문')}` : ''}</p>
+${weekly(d)}</div>
+<p class="demo-src">예시 출처: ${ext(gEntity(ex.slug), esc(ex.name))}와 ${ext(gEntity(x.slug), esc(x.name))}의 GenRank.com 페이지${x.quote ? ` · 함께 나온 ${ext(gQuestion(x.quote.qslug), 'GenRank 질문')}` : ''} · ${esc(shortWeek(d.week))} 측정</p>
 </section>
+<section class="when"><h2>이럴 때 열어 보세요</h2>${moments(d, href)}</section>
 <section class="mine" hidden><h2>이어서 하기</h2><ul></ul><a class="pill" href="${esc(href('me'))}">내 짝꿍 모아 보기</a></section>
 <section class="pick" id="pick"><h2>누구를 좋아하세요?</h2>
 <label class="find" for="find">${I.search}<input id="find" type="search" placeholder="브랜드 이름 찾기" autocomplete="off"></label>
@@ -101,16 +103,6 @@ ${rules(d.week, d)}</section>
 }
 
 // 첫 화면 한 줄 발견: 순위표와 AI의 짝이 다르다는 걸 바로 보여 준다
-function hook(d) {
-  // 첫 화면 머리기사: 누구나 아는 스타벅스로 "몇 배"를 크게 (없으면 블루보틀, 그다음 아무 발견)
-  const pick = (n) => d.seeds.find((x) => x.name === n && x.find?.kind === 'beat');
-  const s = pick('스타벅스') ?? pick('블루보틀') ?? d.seeds.find((x) => x.find?.kind === 'beat');
-  const x = s && s.dates.find((y) => y.slug === s.find.date);
-  if (!x) return '';
-  const times = Math.floor((x.answers / s.find.vs.answers) * 10) / 10;
-  return `<div class="hook"><p class="hk">AI는 ${esc(reul(s.name))} 말할 때 ${esc(s.find.vs.field)} ${s.find.vs.rank}위 ${esc(s.find.vs.name)}보다 ${x.rank}위 <b>${esc(reul(x.name))}</b> <em>${times}배</em> 더 자주 꺼내요</p><p class="hs">AI 답변 ${x.answers}개 대 ${s.find.vs.answers}개. 좋아하는 브랜드 ${d.facts.seeds}곳 중 <b>${d.facts.beat}곳</b>이 이렇게, 순위표의 유명한 곳보다 덜 알려진 짝꿍을 더 자주 함께 말해요.</p></div>`;
-}
-
 // 다시 올 이유: 매주 바뀌는 것을 첫 화면에 날짜와 함께
 function weekly(d) {
   const [y, m, dd] = String(d.week).split('-').map(Number);

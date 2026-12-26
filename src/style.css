@@ -19,11 +19,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 
 
 /* 첫 화면 */
-.hero{background:var(--hot);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:28px max(5vw,16px) 40px;overflow:hidden}
-.hero .in{max-width:520px;justify-self:end}
+.hero{background:var(--hot);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'in demo' 'hact demo' 'src src';column-gap:48px;row-gap:20px;align-items:center;padding:32px max(5vw,16px) 28px;overflow:hidden}.hero .in{grid-area:in;align-self:end}.hero .hact{grid-area:hact;align-self:start;max-width:520px;justify-self:end;width:100%}.hero .demo{grid-area:demo}.hero .demo-src{grid-area:src}
+.hero .in{max-width:520px;justify-self:end;width:100%}
 .logo{margin:0 0 20px;font:400 22px var(--display)}
 .hero h1{font:400 clamp(36px,6.4vw,56px)/1.08 var(--display);margin:0 0 14px}
-.hero .lead{margin:0 0 24px;font-size:17px;max-width:30em;opacity:.95}
+.hero .lead{margin:0;font-size:17px;max-width:30em;opacity:.95}
 .hero .cta{background:#15131a;border-color:#15131a;color:#fff}
 .demo{position:relative;height:330px;max-width:320px;width:100%}
 .demo{color-scheme:light}.demo .ghost,.demo .mini{position:absolute;inset:0;border-radius:24px;background:#fff}
@@ -237,3 +237,16 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .hook .hs{margin:8px 0 0;font-size:14px;line-height:1.5;color:#4a4550}
 .weekly{margin:12px 0 0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.5;border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
 .weekly b{font-size:15px}
+
+/* 첫 화면: 예시 카드가 곧 발견 (누르면 그 소개팅으로) */
+.demo{height:350px;max-width:340px}
+a.mini{text-decoration:none}a.mini:hover .go,a.mini:focus-visible .go{text-decoration:underline}
+.mini .vs{margin:0;font-size:15px;font-weight:700;line-height:1.4}.mini .vs em{font-style:normal;background:#ffe14d;padding:0 5px;border-radius:4px}
+.mini .go{margin-top:auto;font-size:14px;font-weight:700;color:#c8283a;text-align:center}
+.mini .mb{margin-top:auto}.mini .mb+.go{margin-top:0}
+.hero .hs{margin:0 0 16px;font-size:15px;line-height:1.5;max-width:30em}.hero .hs b{background:#fff;color:#c8283a;padding:0 5px;border-radius:4px}
+.hero .weekly{max-width:30em}
+.when{padding:28px max(5vw,16px) 8px;max-width:1080px;margin:0 auto}.when h2{font:400 26px var(--display);margin:0 0 12px}
+.when .moments{max-width:none;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.when .moments a{background:var(--soft);color:var(--ink);padding:14px 16px;min-height:72px;justify-content:center}.when .moments span{color:var(--mute)}.when .moments b{color:var(--hot2)}
+@media (max-width:640px){.hero{grid-template-areas:'in' 'demo' 'hact' 'src';row-gap:18px;padding-top:24px}.hero .demo{height:auto;max-width:300px;width:calc(100% - 30px);justify-self:center;margin:4px 0 22px}.hero .demo .mini{position:relative;inset:auto;gap:10px}.hero .hact{justify-self:start}.hero .demo-src{justify-self:start}.mini .mb+.go{margin-top:auto}}
