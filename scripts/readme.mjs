@@ -15,7 +15,7 @@ if (fs.existsSync('dist')) { pages = 0; const walk = (p) => { for (const x of fs
 // 예로 드는 브랜드: 블루보틀 (없으면 그 자리는 그대로 둔다)
 const ex = d.seeds.find((s) => s.name === '블루보틀');
 const val = {
-  week, avgRank: f.avgRank, seeds: d.seeds.length,
+  week, avgRank: f.avgRank, seeds: d.seeds.length, pairs: num(f.pairs), introduced: num(f.introduced),
   ...(pages ? { pages } : {}),
   ...(ex ? { exAnswers: ex.dates[0].answers, exDates: ((n) => [...n.slice(0, -1), josa(n.at(-1), '을', '를')].join(', '))(ex.dates.slice(0, 3).map((x) => x.name)) } : {}),
 };
